@@ -1540,6 +1540,237 @@ try { (function () { var d = document.documentElement, L = localStorage;
   try { if (sessionStorage.getItem("ecc.intro")) d.classList.add("intro-quick"); sessionStorage.setItem("ecc.intro", "1"); } catch (e) { }
 })(); } catch (e) { }
 </script>
+<style id="sk-css">
+/* =====================================================================
+   Themes ("skins"): GTA VI, RDR2, Dragon, Cyber and AI look.
+   A theme sits on top of formal mode's clean layout (html.formal.skin) and swaps the colours,
+   fonts and backdrop. Chosen per device (ecc.skin); never touches progress.
+   All artwork here is drawn in CSS and SVG for this site: no game logos or game art.
+   ===================================================================== */
+html.formal.skin { --sk-glow: none; --sk-radius: 12px; }
+html.formal.skin body { background: var(--sk-bg); background-attachment: fixed; font-family: var(--font); font-size: var(--sk-size, 15px); }
+html.formal.skin body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--sk-deco, none); }
+html.formal.skin body::after { content: ""; position: fixed; inset: 0; z-index: 3000; pointer-events: none; background: var(--sk-over, none); }
+html.formal.skin h1, html.formal.skin h2, html.formal.skin h3, html.formal.skin h4,
+html.formal.skin .brand-t, html.formal.skin .cd-unit b, html.formal.skin .stat .v { font-family: var(--display); }
+html.formal.skin .card, html.formal.skin .acc, html.formal.skin .session-row, html.formal.skin .modal, html.formal.skin .week-col, html.formal.skin .cal-cell, html.formal.skin .ss-card {
+  background-color: var(--panel); border-radius: var(--sk-radius); box-shadow: var(--sk-card-shadow, var(--shadow)); }
+html.formal.skin .card { -webkit-backdrop-filter: var(--sk-blur, none); backdrop-filter: var(--sk-blur, none); }
+html.formal.skin .page-head h1 { background: var(--sk-h1, none); -webkit-background-clip: text; background-clip: text; color: var(--sk-h1-ink, var(--text)); text-shadow: var(--sk-h1-shadow, none); }
+html.formal.skin .btn.primary { background: var(--sk-btn); color: var(--sk-btn-ink); border-color: transparent; box-shadow: var(--sk-glow); }
+html.formal.skin .btn.primary:hover { background: var(--sk-btn); filter: brightness(1.1); color: var(--sk-btn-ink); }
+html.formal.skin .formal-switch, html.formal.skin .sk-btn { background: var(--panel-solid); color: var(--text); border-color: var(--line-2); }
+html.formal.skin ::selection { background: var(--accent); color: var(--accent-ink); }
+html.formal.skin :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- GTA VI: Vice-style sunset, neon pink and teal, palm silhouettes ---------- */
+html.formal.skin[data-skin="gta"] {
+  --paper: #1a0b2e; --paper-2: #13071f; --panel: rgba(28, 10, 46, 0.74); --panel-solid: #240f3a; --panel-hi: rgba(255, 61, 139, 0.1);
+  --ink: rgba(255, 61, 139, 0.35); --text: #fff1fb; --muted: #e0bfe6; --faint: #b48fc0;
+  --line: rgba(255, 255, 255, 0.1); --line-2: rgba(255, 120, 190, 0.45);
+  --accent: #ff3d8b; --accent-ink: #ffffff; --accent-soft: rgba(255, 61, 139, 0.18);
+  --hi: #ffd166; --hi-soft: rgba(255, 209, 102, 0.2);
+  --good: #3ee6c0; --warn: #ffb347; --bad: #ff5470; --rest: #b28cff;
+  --good-soft: rgba(62, 230, 192, 0.15); --warn-soft: rgba(255, 179, 71, 0.16); --bad-soft: rgba(255, 84, 112, 0.16); --rest-soft: rgba(178, 140, 255, 0.16);
+  --navy: rgba(16, 5, 30, 0.92); --navy-2: rgba(40, 8, 52, 0.92); --on-navy: #ffe3f3; --on-navy-dim: #d49cc4; --brass: #2de2e6;
+  --font: "Inter", "Segoe UI", system-ui, sans-serif; --display: "Anton", "Bebas Neue", Impact, "Arial Narrow", sans-serif; --serif: var(--display);
+  --sk-size: 15px; --sk-radius: 14px; --sk-blur: blur(12px) saturate(1.3);
+  --sk-bg: linear-gradient(180deg, #12061f 0%, #2c0b45 30%, #7a1a6a 55%, #e0386f 74%, #ff8a3d 88%, #ffc15e 100%);
+  --sk-deco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe066'/%3E%3Cstop offset='1' stop-color='%23ff4f8b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg opacity='.55'%3E%3Ccircle cx='800' cy='700' r='230' fill='url(%23s)'/%3E%3Cg fill='%23e0386f'%3E%3Crect x='560' y='640' width='480' height='10'/%3E%3Crect x='560' y='672' width='480' height='14'/%3E%3Crect x='560' y='706' width='480' height='18'/%3E%3Crect x='560' y='744' width='480' height='22'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%230d0418'%3E%3Cpath d='M0 860 L1600 860 L1600 900 L0 900Z'/%3E%3Cpath d='M180 900 C190 780 205 680 236 600 L246 604 C218 682 206 784 200 900Z'/%3E%3Cpath d='M240 600 C200 560 140 560 92 590 C150 572 196 582 238 610Z M240 600 C270 548 330 530 384 548 C330 552 284 572 246 610Z M240 600 C226 540 186 506 130 500 C184 520 214 552 234 606Z M240 600 C292 584 344 600 372 640 C334 612 290 604 246 608Z M240 600 C210 600 170 624 150 668 C184 632 214 618 242 612Z'/%3E%3Cpath d='M1380 900 C1372 760 1360 660 1330 580 L1340 576 C1372 656 1386 760 1396 900Z'/%3E%3Cpath d='M1334 580 C1296 540 1236 534 1186 560 C1242 548 1290 562 1330 590Z M1334 580 C1368 530 1430 516 1482 536 C1428 538 1384 556 1342 590Z M1334 580 C1322 520 1286 484 1230 474 C1284 498 1312 530 1328 586Z M1334 580 C1384 568 1436 586 1462 628 C1424 598 1380 588 1340 590Z M1334 580 C1304 582 1264 606 1246 650 C1278 614 1308 600 1338 594Z'/%3E%3Cpath d='M1490 900 C1486 820 1478 760 1462 712 L1470 710 C1488 756 1498 820 1502 900Z M1466 712 C1440 688 1402 686 1372 702 C1408 696 1436 704 1462 720Z M1466 712 C1490 680 1530 672 1566 686 C1530 688 1500 700 1472 722Z M1466 712 C1500 708 1534 722 1550 752 C1524 732 1496 724 1470 724Z'/%3E%3C/g%3E%3C/svg%3E") center bottom / cover no-repeat;
+  --sk-h1: linear-gradient(90deg, #ff3d8b, #ff8a3d 55%, #ffd166); --sk-h1-ink: transparent; --sk-h1-shadow: none;
+  --sk-btn: linear-gradient(90deg, #ff3d8b, #ff7a3d); --sk-btn-ink: #ffffff; --sk-glow: 0 0 18px rgba(255, 61, 139, 0.45);
+  --shadow: 0 8px 28px rgba(10, 0, 20, 0.45); --sk-card-shadow: 0 10px 30px rgba(10, 0, 20, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color-scheme: dark;
+}
+html.formal.skin[data-skin="gta"] h1, html.formal.skin[data-skin="gta"] h2, html.formal.skin[data-skin="gta"] .brand-t { text-transform: uppercase; letter-spacing: 0.03em; font-weight: 400; }
+html.formal.skin[data-skin="gta"] .page-head h1 { font-size: 44px; font-style: italic; transform: skewX(-6deg); display: inline-block; filter: drop-shadow(0 2px 12px rgba(255, 61, 139, 0.5)); }
+html.formal.skin[data-skin="gta"] .card h2 { color: #2de2e6; }
+
+/* ---------- RDR2: frontier parchment, leather and blood-red ink ---------- */
+html.formal.skin[data-skin="rdr"] {
+  --paper: #e9d9b5; --paper-2: #dcc79c; --panel: #f5e9cf; --panel-solid: #f5e9cf; --panel-hi: #efe0bf;
+  --ink: #8a6a45; --text: #2a1c11; --muted: #5c4630; --faint: #85694c;
+  --line: rgba(90, 62, 36, 0.2); --line-2: rgba(90, 62, 36, 0.5);
+  --accent: #8f1d14; --accent-ink: #f8ecd2; --accent-soft: rgba(143, 29, 20, 0.1);
+  --hi: #c99a3b; --hi-soft: rgba(201, 154, 59, 0.22);
+  --good: #3d6b2e; --warn: #a8641a; --bad: #8f1d14; --rest: #5b4a7a;
+  --good-soft: rgba(61, 107, 46, 0.12); --warn-soft: rgba(168, 100, 26, 0.14); --bad-soft: rgba(143, 29, 20, 0.1); --rest-soft: rgba(91, 74, 122, 0.12);
+  --navy: #2b1c12; --navy-2: #1a1009; --on-navy: #f0dfbd; --on-navy-dim: #b99a72; --brass: #c99a3b;
+  --font: "Libre Baskerville", Georgia, "Times New Roman", serif; --display: "Rye", "Rockwell Extra Bold", Rockwell, Georgia, serif; --serif: var(--display);
+  --sk-size: 14.5px; --sk-radius: 4px;
+  --sk-bg: radial-gradient(ellipse at 50% 40%, #f2e4c4 0%, #e4cfa4 55%, #bf9d69 100%);
+  --sk-deco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 900 L0 760 L120 700 L210 735 L330 640 L430 700 L520 660 L640 720 L760 650 L860 690 L990 600 L1100 680 L1210 640 L1330 705 L1450 650 L1600 720 L1600 900Z' fill='%23a5835a' opacity='.35'/%3E%3Cpath d='M0 900 L0 820 L160 790 L300 815 L460 770 L620 805 L800 775 L980 812 L1160 780 L1340 810 L1600 785 L1600 900Z' fill='%237a5a38' opacity='.35'/%3E%3C/svg%3E") center bottom / cover no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --sk-over: radial-gradient(ellipse at center, transparent 55%, rgba(60, 35, 15, 0.28) 100%);
+  --sk-h1: none; --sk-h1-ink: #2a1c11; --sk-h1-shadow: 1px 1px 0 rgba(201, 154, 59, 0.6);
+  --sk-btn: #8f1d14; --sk-btn-ink: #f8ecd2; --sk-glow: inset 0 0 0 2px #8f1d14, inset 0 0 0 3px rgba(248, 236, 210, 0.5);
+  --shadow: 0 2px 6px rgba(60, 35, 15, 0.2); --sk-card-shadow: 0 2px 8px rgba(60, 35, 15, 0.18), inset 0 0 0 3px #f5e9cf, inset 0 0 0 4px rgba(138, 106, 69, 0.55);
+  color-scheme: light;
+}
+html.formal.skin[data-skin="rdr"] h1, html.formal.skin[data-skin="rdr"] h2 { letter-spacing: 0.04em; font-weight: 400; }
+html.formal.skin[data-skin="rdr"] .page-head h1 { font-size: 40px; }
+html.formal.skin[data-skin="rdr"] .page-head h1::after { content: ""; display: block; height: 3px; margin-top: 6px; background: linear-gradient(90deg, #8f1d14, #8f1d14 40%, transparent); }
+
+/* ---------- Dragon: obsidian scales, ember glow and gold ---------- */
+html.formal.skin[data-skin="dragon"] {
+  --paper: #120607; --paper-2: #0b0304; --panel: rgba(26, 10, 10, 0.88); --panel-solid: #1c0b0b; --panel-hi: rgba(226, 176, 74, 0.08);
+  --ink: rgba(226, 176, 74, 0.32); --text: #f6e9d0; --muted: #cdb08a; --faint: #957a5a;
+  --line: rgba(226, 176, 74, 0.14); --line-2: rgba(226, 176, 74, 0.42);
+  --accent: #e8b44f; --accent-ink: #1a0707; --accent-soft: rgba(232, 180, 79, 0.14);
+  --hi: #ff7b2e; --hi-soft: rgba(255, 123, 46, 0.18);
+  --good: #8fd47a; --warn: #ffb04a; --bad: #ff4d4d; --rest: #c79bff;
+  --good-soft: rgba(143, 212, 122, 0.13); --warn-soft: rgba(255, 176, 74, 0.14); --bad-soft: rgba(255, 77, 77, 0.14); --rest-soft: rgba(199, 155, 255, 0.13);
+  --navy: #160606; --navy-2: #2a0909; --on-navy: #f6e2bf; --on-navy-dim: #b99468; --brass: #e8b44f;
+  --font: "EB Garamond", "Cormorant Garamond", Georgia, serif; --display: "Cinzel", "Trajan Pro", Georgia, serif; --serif: var(--display);
+  --sk-size: 16.5px; --sk-radius: 6px;
+  --sk-bg: radial-gradient(circle at 50% 115%, #7a1408 0%, #3a0909 28%, #160506 60%, #080203 100%);
+  --sk-deco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='28'%3E%3Cpath d='M0 28 A24 24 0 0 1 48 28 M-24 14 A24 24 0 0 1 24 14 M24 14 A24 24 0 0 1 72 14 M0 0 A24 24 0 0 1 48 0' fill='none' stroke='%23e8b44f' stroke-opacity='.07' stroke-width='1.2'/%3E%3C/svg%3E");
+  --sk-h1: linear-gradient(180deg, #fff1c7 0%, #e8b44f 45%, #a8601b 100%); --sk-h1-ink: transparent;
+  --sk-btn: linear-gradient(180deg, #d4321f, #7a0a10); --sk-btn-ink: #fff1d6; --sk-glow: 0 0 0 1px #e8b44f, 0 0 16px rgba(255, 123, 46, 0.45);
+  --shadow: 0 6px 22px rgba(0, 0, 0, 0.55); --sk-card-shadow: 0 8px 26px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(232, 180, 79, 0.18), inset 0 -40px 60px -50px rgba(255, 90, 30, 0.25);
+  color-scheme: dark;
+}
+html.formal.skin[data-skin="dragon"] h1, html.formal.skin[data-skin="dragon"] h2 { letter-spacing: 0.06em; font-weight: 700; }
+html.formal.skin[data-skin="dragon"] .page-head h1 { font-size: 40px; filter: drop-shadow(0 0 14px rgba(255, 123, 46, 0.35)); }
+html.formal.skin[data-skin="dragon"] .card h2 { color: #e8b44f; }
+html.formal.skin[data-skin="dragon"] body::after {
+  background: radial-gradient(2px 2px at 12% 90%, rgba(255, 150, 60, .9), transparent), radial-gradient(1.5px 1.5px at 30% 80%, rgba(255, 190, 90, .8), transparent),
+    radial-gradient(2px 2px at 55% 95%, rgba(255, 120, 40, .9), transparent), radial-gradient(1.5px 1.5px at 72% 85%, rgba(255, 200, 100, .8), transparent),
+    radial-gradient(2px 2px at 88% 92%, rgba(255, 140, 50, .9), transparent), radial-gradient(1.5px 1.5px at 42% 70%, rgba(255, 170, 70, .7), transparent);
+  animation: skEmbers 9s linear infinite; opacity: .8;
+}
+@keyframes skEmbers { from { transform: translateY(0); opacity: 0; } 15% { opacity: .85; } to { transform: translateY(-85vh); opacity: 0; } }
+
+/* ---------- Cyber: night-city neon, yellow and cyan, scanlines ---------- */
+html.formal.skin[data-skin="cyber"] {
+  --paper: #05060a; --paper-2: #030407; --panel: rgba(10, 12, 20, 0.92); --panel-solid: #0b0d16; --panel-hi: rgba(0, 240, 255, 0.07);
+  --ink: rgba(0, 240, 255, 0.35); --text: #e9fbff; --muted: #93a9bd; --faint: #61768a;
+  --line: rgba(0, 240, 255, 0.14); --line-2: rgba(0, 240, 255, 0.45);
+  --accent: #00f0ff; --accent-ink: #001014; --accent-soft: rgba(0, 240, 255, 0.12);
+  --hi: #fcee0a; --hi-soft: rgba(252, 238, 10, 0.16);
+  --good: #05ffa1; --warn: #fcee0a; --bad: #ff2a6d; --rest: #b967ff;
+  --good-soft: rgba(5, 255, 161, 0.12); --warn-soft: rgba(252, 238, 10, 0.12); --bad-soft: rgba(255, 42, 109, 0.14); --rest-soft: rgba(185, 103, 255, 0.14);
+  --navy: #07080f; --navy-2: #0a0c16; --on-navy: #dff9ff; --on-navy-dim: #6f8aa0; --brass: #fcee0a;
+  --font: "Rajdhani", "Segoe UI", system-ui, sans-serif; --display: "Orbitron", "Eurostile", "Arial Black", sans-serif; --serif: var(--display);
+  --sk-size: 16.5px; --sk-radius: 2px;
+  --sk-bg: linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px) 0 0 / 44px 44px, linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px) 0 0 / 44px 44px, radial-gradient(ellipse at 80% 0%, rgba(255, 42, 109, 0.22), transparent 55%), radial-gradient(ellipse at 0% 100%, rgba(0, 240, 255, 0.16), transparent 55%), #05060a;
+  --sk-over: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 3px);
+  --sk-h1: none; --sk-h1-ink: #fcee0a; --sk-h1-shadow: 2px 0 0 rgba(255, 42, 109, 0.85), -2px 0 0 rgba(0, 240, 255, 0.85);
+  --sk-btn: #fcee0a; --sk-btn-ink: #05060a; --sk-glow: 0 0 14px rgba(252, 238, 10, 0.45);
+  --shadow: 0 0 0 1px rgba(0, 240, 255, 0.2); --sk-card-shadow: 0 0 0 1px rgba(0, 240, 255, 0.22), 0 0 24px rgba(0, 240, 255, 0.07), inset 3px 0 0 #fcee0a;
+  color-scheme: dark;
+}
+html.formal.skin[data-skin="cyber"] h1, html.formal.skin[data-skin="cyber"] h2, html.formal.skin[data-skin="cyber"] h3 { text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+html.formal.skin[data-skin="cyber"] .page-head h1 { font-size: 34px; }
+html.formal.skin[data-skin="cyber"] .page-head h1:hover { animation: skGlitch .35s steps(2) 2; }
+html.formal.skin[data-skin="cyber"] .btn.primary { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+html.formal.skin[data-skin="cyber"] .card h2 { color: #00f0ff; }
+@keyframes skGlitch { 0% { transform: translate(0); } 25% { transform: translate(-2px, 1px); } 50% { transform: translate(2px, -1px); } 75% { transform: translate(-1px, -1px); } 100% { transform: translate(0); } }
+
+/* ---------- AI look: mesh gradients, glass, neon glow everywhere ---------- */
+html.formal.skin[data-skin="ai"] {
+  --paper: #07071a; --paper-2: #05051a; --panel: rgba(255, 255, 255, 0.055); --panel-solid: #13132e; --panel-hi: rgba(168, 85, 247, 0.12);
+  --ink: rgba(168, 85, 247, 0.4); --text: #f1f0ff; --muted: #b3b0dc; --faint: #7f7cab;
+  --line: rgba(255, 255, 255, 0.09); --line-2: rgba(168, 85, 247, 0.5);
+  --accent: #a78bfa; --accent-ink: #0b0820; --accent-soft: rgba(167, 139, 250, 0.16);
+  --hi: #22d3ee; --hi-soft: rgba(34, 211, 238, 0.16);
+  --good: #34f5c5; --warn: #fbbf24; --bad: #fb7185; --rest: #c084fc;
+  --good-soft: rgba(52, 245, 197, 0.13); --warn-soft: rgba(251, 191, 36, 0.13); --bad-soft: rgba(251, 113, 133, 0.14); --rest-soft: rgba(192, 132, 252, 0.14);
+  --navy: rgba(10, 8, 30, 0.72); --navy-2: rgba(20, 10, 45, 0.72); --on-navy: #eeeaff; --on-navy-dim: #a39fd6; --brass: #22d3ee;
+  --font: "Inter", "Segoe UI", system-ui, sans-serif; --display: "Space Grotesk", "Inter", system-ui, sans-serif; --serif: var(--display);
+  --sk-size: 15px; --sk-radius: 18px; --sk-blur: blur(18px) saturate(1.4);
+  --sk-bg: #07071a;
+  --sk-deco: radial-gradient(40vw 40vw at 12% 18%, rgba(124, 58, 237, 0.55), transparent 60%), radial-gradient(36vw 36vw at 88% 12%, rgba(236, 72, 153, 0.42), transparent 60%), radial-gradient(44vw 44vw at 75% 88%, rgba(6, 182, 212, 0.42), transparent 60%), radial-gradient(38vw 38vw at 18% 92%, rgba(59, 130, 246, 0.38), transparent 60%);
+  --sk-h1: linear-gradient(90deg, #c084fc, #f472b6 40%, #22d3ee 80%, #c084fc); --sk-h1-ink: transparent;
+  --sk-btn: linear-gradient(90deg, #8b5cf6, #ec4899, #06b6d4, #8b5cf6); --sk-btn-ink: #ffffff; --sk-glow: 0 0 22px rgba(168, 85, 247, 0.55), 0 0 44px rgba(236, 72, 153, 0.25);
+  --shadow: 0 0 30px rgba(168, 85, 247, 0.12); --sk-card-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 40px rgba(139, 92, 246, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color-scheme: dark;
+}
+html.formal.skin[data-skin="ai"] body::before { animation: skDrift 18s ease-in-out infinite alternate; filter: blur(20px); inset: -10%; }
+@keyframes skDrift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-3%, 2%) scale(1.06) rotate(2deg); } 100% { transform: translate(3%, -2%) scale(1.02) rotate(-2deg); } }
+html.formal.skin[data-skin="ai"] .page-head h1 { font-size: 42px; font-weight: 700; letter-spacing: -0.02em; background-size: 200% 100%; animation: skShine 6s linear infinite; filter: drop-shadow(0 0 18px rgba(192, 132, 252, 0.45)); }
+html.formal.skin[data-skin="ai"] h2, html.formal.skin[data-skin="ai"] h3 { font-weight: 600; letter-spacing: -0.01em; }
+html.formal.skin[data-skin="ai"] .card h2 { background: linear-gradient(90deg, #e9d5ff, #f9a8d4 50%, #67e8f9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html.formal.skin[data-skin="ai"] .card { border: 1px solid transparent; background: linear-gradient(rgba(16, 14, 40, 0.72), rgba(16, 14, 40, 0.72)) padding-box, linear-gradient(135deg, rgba(192, 132, 252, 0.7), rgba(244, 114, 182, 0.35), rgba(34, 211, 238, 0.7)) border-box; }
+html.formal.skin[data-skin="ai"] .card::before { display: none; }
+html.formal.skin[data-skin="ai"] .btn.primary { background-size: 300% 100%; animation: skShine 5s linear infinite; }
+html.formal.skin[data-skin="ai"] .btn:not(.primary):hover { box-shadow: 0 0 14px rgba(167, 139, 250, 0.45); }
+html.formal.skin[data-skin="ai"] .chip { box-shadow: 0 0 10px rgba(167, 139, 250, 0.18); }
+@keyframes skShine { to { background-position: -200% 0; } }
+
+/* ---------- theme picker (next to the formal switch) ---------- */
+.sk-btn { position: fixed; top: 10px; z-index: 65; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; background-color: var(--panel); border: 2px solid var(--ink); border-radius: var(--wob-pill); box-shadow: 2px 2px 0 var(--ink); font-family: var(--display); font-size: 15px; color: var(--text); cursor: pointer; }
+html.formal .sk-btn { box-shadow: var(--shadow); border-width: 1px; }
+.sk-menu { position: fixed; top: 52px; z-index: 300; width: 260px; max-width: calc(100vw - 20px); padding: 8px; background: var(--panel-solid); color: var(--text); border: 1px solid var(--line-2); border-radius: 14px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3); }
+.sk-menu h4 { font-family: var(--display); font-size: 15px; margin: 4px 8px 6px; color: var(--muted); font-weight: 400; }
+.sk-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 8px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.sk-item:hover, .sk-item:focus-visible { background: var(--panel-hi); }
+.sk-item[aria-checked="true"] { background: var(--accent-soft); font-weight: 600; }
+.sk-sw { flex: none; width: 34px; height: 24px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2); }
+.sk-item small { display: block; color: var(--muted); font-size: 12.5px; font-weight: 400; }
+@media (prefers-reduced-motion: reduce) {
+  html.formal.skin body::before, html.formal.skin body::after, html.formal.skin .page-head h1, html.formal.skin .btn.primary { animation: none !important; }
+}
+@media (max-width: 860px) {
+  .sk-btn .sk-t { display: none; }
+  html.formal.skin[data-skin="gta"] .page-head h1, html.formal.skin[data-skin="ai"] .page-head h1 { font-size: 32px; }
+}
+@media print { html.formal.skin body::before, html.formal.skin body::after, .sk-btn, .sk-menu { display: none !important; } }
+
+/* ---------- fixes and extra neon ---------- */
+html.formal.skin .pip-btn { background: var(--navy-2); border-color: var(--brass); }
+html.formal.skin .pip-btn::after { color: var(--on-navy); font-family: var(--display); }
+html.formal.skin #theme-btn { display: none; } /* Chalkboard mode does nothing while a theme is on */
+html.formal.skin .nav-btn.active { box-shadow: inset 3px 0 0 var(--brass); }
+
+/* AI look: more neon, more glow, more gradients */
+html.formal.skin[data-skin="ai"] {
+  --sk-deco: radial-gradient(42vw 42vw at 10% 15%, rgba(139, 92, 246, 0.85), transparent 62%), radial-gradient(38vw 38vw at 90% 10%, rgba(236, 72, 153, 0.7), transparent 62%), radial-gradient(46vw 46vw at 78% 90%, rgba(6, 182, 212, 0.7), transparent 62%), radial-gradient(40vw 40vw at 15% 95%, rgba(59, 130, 246, 0.65), transparent 62%), radial-gradient(30vw 30vw at 50% 50%, rgba(217, 70, 239, 0.35), transparent 65%);
+  --sk-card-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 32px rgba(139, 92, 246, 0.32), 0 0 64px rgba(236, 72, 153, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+html.formal.skin[data-skin="ai"] body::after { background: radial-gradient(1.5px 1.5px at 20% 30%, rgba(255, 255, 255, .9), transparent), radial-gradient(1.5px 1.5px at 70% 20%, rgba(255, 255, 255, .8), transparent), radial-gradient(1px 1px at 40% 70%, rgba(255, 255, 255, .8), transparent), radial-gradient(1.5px 1.5px at 85% 60%, rgba(255, 255, 255, .9), transparent), radial-gradient(1px 1px at 10% 80%, rgba(255, 255, 255, .7), transparent), radial-gradient(1.5px 1.5px at 60% 45%, rgba(255, 255, 255, .7), transparent); animation: skTwinkle 3.5s ease-in-out infinite alternate; }
+@keyframes skTwinkle { from { opacity: .25; } to { opacity: .9; } }
+html.formal.skin[data-skin="ai"] .sidebar { box-shadow: inset -1px 0 0 rgba(192, 132, 252, 0.6), 8px 0 40px rgba(139, 92, 246, 0.25); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+html.formal.skin[data-skin="ai"] .nav-btn.active { background: linear-gradient(90deg, rgba(139, 92, 246, 0.55), rgba(236, 72, 153, 0.35)); box-shadow: 0 0 18px rgba(168, 85, 247, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.18); border-radius: 12px; }
+html.formal.skin[data-skin="ai"] .nav-btn:hover { box-shadow: 0 0 14px rgba(34, 211, 238, 0.35); border-radius: 12px; }
+html.formal.skin[data-skin="ai"] .brand-t { background: linear-gradient(90deg, #e9d5ff, #f9a8d4, #67e8f9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html.formal.skin[data-skin="ai"] .page-head h1 { font-size: 46px; filter: drop-shadow(0 0 22px rgba(192, 132, 252, 0.7)) drop-shadow(0 0 40px rgba(236, 72, 153, 0.35)); }
+html.formal.skin[data-skin="ai"] .page-head { border-image: linear-gradient(90deg, #8b5cf6, #ec4899, #06b6d4, transparent) 1; }
+html.formal.skin[data-skin="ai"] .card:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 44px rgba(139, 92, 246, 0.5), 0 0 80px rgba(34, 211, 238, 0.2); transition: box-shadow .3s; }
+html.formal.skin[data-skin="ai"] .chip { border-color: rgba(192, 132, 252, 0.6); box-shadow: 0 0 12px rgba(167, 139, 250, 0.35); }
+html.formal.skin[data-skin="ai"] .btn:not(.primary) { box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.45), 0 0 14px rgba(139, 92, 246, 0.25); }
+html.formal.skin[data-skin="ai"] .stat .v, html.formal.skin[data-skin="ai"] .cd-unit b { background: linear-gradient(90deg, #f0abfc, #67e8f9); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 10px rgba(240, 171, 252, 0.45)); }
+html.formal.skin[data-skin="ai"] .pip-btn { background: linear-gradient(135deg, #8b5cf6, #ec4899, #06b6d4); border: 0; box-shadow: 0 0 22px rgba(236, 72, 153, 0.6); }
+html.formal.skin[data-skin="ai"] .sk-btn, html.formal.skin[data-skin="ai"] .formal-switch { box-shadow: 0 0 16px rgba(168, 85, 247, 0.4); border-color: rgba(192, 132, 252, 0.6); }
+html.formal.skin[data-skin="ai"] { --navy: rgba(12, 8, 34, 0.45); --navy-2: rgba(24, 10, 52, 0.45); }
+html.formal.skin[data-skin="ai"] .card { background: linear-gradient(rgba(16, 14, 40, 0.48), rgba(16, 14, 40, 0.48)) padding-box, linear-gradient(135deg, rgba(192, 132, 252, 0.9), rgba(244, 114, 182, 0.5), rgba(34, 211, 238, 0.9)) border-box; }
+html.formal.skin[data-skin="ai"] .sidebar .brand-t, html.formal.skin[data-skin="ai"] .sidebar .brand-t * { background: linear-gradient(90deg, #e9d5ff, #f9a8d4, #67e8f9); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+
+/* ===== Theme artwork: header scene, sidebar illustration and card corners (themes only) ===== */
+html.formal.skin[data-skin="gta"] .page-head { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 120' width='420' height='120'%3E%0A%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd166'/%3E%3Cstop offset='1' stop-color='%23ff3d8b'/%3E%3C/linearGradient%3E%0A%3Cfilter id='n' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='2.2' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%0A%3Ccircle cx='200' cy='96' r='46' fill='url(%23g)' opacity='.85'/%3E%0A%3Cg fill='%23ff3d8b' opacity='.5'%3E%3Crect x='150' y='84' width='100' height='3'/%3E%3Crect x='150' y='93' width='100' height='4'/%3E%3Crect x='150' y='103' width='100' height='5'/%3E%3C/g%3E%0A%3Cg fill='%231b0830'%3E%3Crect x='58' y='44' width='30' height='76'/%3E%3Crect x='110' y='30' width='28' height='90'/%3E%3Crect x='94' y='70' width='18' height='50'/%3E%3Crect x='164' y='54' width='28' height='66'/%3E%0A%3Crect x='224' y='20' width='28' height='100'/%3E%3Crect x='234' y='8' width='6' height='12'/%3E%3Crect x='282' y='50' width='28' height='70'/%3E%3Crect x='258' y='74' width='26' height='46'/%3E%3C/g%3E%0A%3Crect x='66' y='52' width='4' height='6' fill='%232de2e6'/%3E%3Crect x='76' y='52' width='4' height='6' fill='%23ff3d8b'/%3E%3Crect x='66' y='66' width='4' height='6' fill='%23ffd166'/%3E%3Crect x='76' y='80' width='4' height='6' fill='%232de2e6'/%3E%3Crect x='118' y='40' width='4' height='6' fill='%23ff3d8b'/%3E%3Crect x='128' y='40' width='4' height='6' fill='%232de2e6'/%3E%3Crect x='118' y='56' width='4' height='6' fill='%232de2e6'/%3E%3Crect x='128' y='72' width='4' height='6' fill='%23ffd166'/%3E%3Crect x='172' y='62' width='4' height='6' fill='%23ffd166'/%3E%3Crect x='182' y='62' width='4' height='6' fill='%23ff3d8b'/%3E%3Crect x='172' y='78' width='4' height='6' fill='%232de2e6'/%3E%3Crect x='232' y='30' width='4' height='6' fill='%232de2e6'/%3E%3Crect x='242' y='30' width='4' height='6' fill='%23ff3d8b'/%3E%3Crect x='232' y='46' width='4' height='6' fill='%23ffd166'/%3E%3Crect x='242' y='62' width='4' height='6' fill='%232de2e6'/%3E%3Crect x='232' y='78' width='4' height='6' fill='%23ff3d8b'/%3E%3Crect x='290' y='58' width='4' height='6' fill='%23ff3d8b'/%3E%3Crect x='300' y='58' width='4' height='6' fill='%232de2e6'/%3E%3Crect x='290' y='74' width='4' height='6' fill='%23ffd166'/%3E%0A%3Cg fill='none' stroke='%232de2e6' stroke-width='2.4' stroke-linecap='round' filter='url(%23n)'%3E%0A%3Cpath d='M372 120 C368 92 362 70 352 52'/%3E%0A%3Cpath d='M352 52 C340 40 322 40 308 48 M352 52 C364 36 384 34 398 42 M352 52 C348 36 336 26 320 24 M352 52 C368 50 384 58 392 72 M352 52 C340 54 328 64 324 78'/%3E%3C/g%3E%0A%3Cg fill='none' stroke='%23ff3d8b' stroke-width='2.2' filter='url(%23n)'%3E%3Cpath d='M20 118 L404 118'/%3E%3C/g%3E%0A%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0 bottom 4px; background-size: auto 78px; min-height: 104px; }
+html.formal.skin[data-skin="gta"] .sidebar { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 220' width='250' height='220'%3E%0A%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd166'/%3E%3Cstop offset='1' stop-color='%23ff3d8b'/%3E%3C/linearGradient%3E%0A%3ClinearGradient id='f' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%232a0a40' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%232a0a40'/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Ccircle cx='125' cy='80' r='44' fill='url(%23s)' opacity='.9'/%3E%0A%3Cg fill='%231b0830'%3E%3Crect x='70' y='83' width='110' height='4'/%3E%3Crect x='70' y='72' width='110' height='3'/%3E%3C/g%3E%0A%3Crect x='0' y='92' width='250' height='128' fill='url(%23f)'/%3E%3Cline x1='125' y1='92' x2='-60' y2='220' stroke='%23ff3d8b' stroke-width='1.4' opacity='.7'/%3E%3Cline x1='125' y1='92' x2='0' y2='220' stroke='%23ff3d8b' stroke-width='1.4' opacity='.7'/%3E%3Cline x1='125' y1='92' x2='50' y2='220' stroke='%23ff3d8b' stroke-width='1.4' opacity='.7'/%3E%3Cline x1='125' y1='92' x2='95' y2='220' stroke='%23ff3d8b' stroke-width='1.4' opacity='.7'/%3E%3Cline x1='125' y1='92' x2='155' y2='220' stroke='%23ff3d8b' stroke-width='1.4' opacity='.7'/%3E%3Cline x1='125' y1='92' x2='200' y2='220' stroke='%23ff3d8b' stroke-width='1.4' opacity='.7'/%3E%3Cline x1='125' y1='92' x2='250' y2='220' stroke='%23ff3d8b' stroke-width='1.4' opacity='.7'/%3E%3Cline x1='125' y1='92' x2='310' y2='220' stroke='%23ff3d8b' stroke-width='1.4' opacity='.7'/%3E%3Cline x1='0' y1='100' x2='250' y2='100' stroke='%23ff3d8b' stroke-width='1.2' opacity='0.35'/%3E%3Cline x1='0' y1='110' x2='250' y2='110' stroke='%23ff3d8b' stroke-width='1.2' opacity='0.45'/%3E%3Cline x1='0' y1='124' x2='250' y2='124' stroke='%23ff3d8b' stroke-width='1.2' opacity='0.55'/%3E%3Cline x1='0' y1='144' x2='250' y2='144' stroke='%23ff3d8b' stroke-width='1.2' opacity='0.65'/%3E%3Cline x1='0' y1='172' x2='250' y2='172' stroke='%23ff3d8b' stroke-width='1.2' opacity='0.75'/%3E%3Cline x1='0' y1='210' x2='250' y2='210' stroke='%23ff3d8b' stroke-width='1.2' opacity='0.85'/%3E%0A%3Cpath d='M0 92 L250 92' stroke='%232de2e6' stroke-width='2'/%3E%0A%3Cpath d='M16 92 L30 70 L44 92 Z M200 92 L214 64 L230 92Z' fill='%231b0830'/%3E%0A%3C/svg%3E"), linear-gradient(180deg, var(--navy), var(--navy-2)); background-repeat: no-repeat, no-repeat; background-position: center bottom 150px, 0 0; background-size: 200px auto, 100% 100%; }
+html.formal.skin[data-skin="gta"] .card { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' width='40' height='40'%3E%3Cpath d='M2 30 L2 2 L30 2' fill='none' stroke='%23ff3d8b' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='2' cy='2' r='2.6' fill='%23ffd166'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' width='40' height='40'%3E%3Cpath d='M38 10 L38 38 L10 38' fill='none' stroke='%232de2e6' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat, no-repeat; background-position: 6px 6px, right 6px bottom 6px; background-size: 22px 22px, 22px 22px; }
+html.formal.skin[data-skin="rdr"] .page-head { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 120' width='440' height='120'%3E%0A%3Ccircle cx='300' cy='66' r='30' fill='%23c99a3b' opacity='.35'/%3E%0A%3Cg fill='%237a5a38' opacity='.55'%3E%3Cpath d='M150 120 L170 70 L240 70 L258 120Z'/%3E%3Cpath d='M300 120 L314 84 L372 84 L388 120Z'/%3E%3Cpath d='M230 120 L246 96 L290 96 L304 120Z'/%3E%3C/g%3E%0A%3Cg fill='%234a3220'%3E%3Cpath d='M0 120 C80 112 160 116 220 114 C300 110 380 116 440 112 L440 120Z'/%3E%0A%3Cpath d='M96 116 L96 62 C96 54 108 54 108 62 L108 116Z M96 92 L84 92 C78 92 78 84 78 80 L78 70 C78 64 86 64 86 70 L86 84 L96 84Z M108 84 L118 84 L118 66 C118 60 126 60 126 66 L126 80 C126 88 122 92 116 92 L108 92Z'/%3E%0A%3Cpath d='M394 116 L394 82 C394 76 402 76 402 82 L402 116Z M394 98 L386 98 L386 88 C386 84 390 84 390 88 L390 94 L394 94Z'/%3E%3C/g%3E%0A%3Cg fill='none' stroke='%234a3220' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M196 30 q8 -7 16 0 q8 -7 16 0'/%3E%3Cpath d='M244 44 q5 -4 10 0 q5 -4 10 0'/%3E%3C/g%3E%0A%3Cg fill='none' stroke='%238f1d14' stroke-width='2' opacity='.7'%3E%3Cpath d='M20 112 L420 112' stroke-dasharray='2 6'/%3E%3C/g%3E%0A%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0 bottom 4px; background-size: auto 78px; min-height: 104px; }
+html.formal.skin[data-skin="rdr"] .sidebar { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 200' width='220' height='200'%3E%0A%3Cg transform='translate(50 18)'%3E%0A%3Cpath d='M60 6 L72 38 L106 38 L79 58 L90 92 L60 72 L30 92 L41 58 L14 38 L48 38Z' fill='%23c99a3b' stroke='%236b4a1f' stroke-width='3' stroke-linejoin='round'/%3E%0A%3Cg fill='%23c99a3b' stroke='%236b4a1f' stroke-width='2.5'%3E%3Ccircle cx='60' cy='6' r='5'/%3E%3Ccircle cx='106' cy='38' r='5'/%3E%3Ccircle cx='90' cy='92' r='5'/%3E%3Ccircle cx='30' cy='92' r='5'/%3E%3Ccircle cx='14' cy='38' r='5'/%3E%3C/g%3E%0A%3Ccircle cx='60' cy='52' r='17' fill='none' stroke='%236b4a1f' stroke-width='2.5'/%3E%3Ccircle cx='60' cy='52' r='5' fill='%236b4a1f'/%3E%3C/g%3E%0A%3Cg transform='translate(60 128)' fill='none' stroke='%23c99a3b' stroke-width='10' stroke-linecap='round'%3E%0A%3Cpath d='M14 60 L14 26 A36 36 0 0 1 86 26 L86 60'/%3E%3C/g%3E%0A%3Cg fill='%232b1c12'%3E%3Ccircle cx='74' cy='160' r='2.4'/%3E%3Ccircle cx='78' cy='145' r='2.4'/%3E%3Ccircle cx='146' cy='160' r='2.4'/%3E%3Ccircle cx='142' cy='145' r='2.4'/%3E%3Ccircle cx='92' cy='134' r='2.4'/%3E%3Ccircle cx='128' cy='134' r='2.4'/%3E%3C/g%3E%0A%3C/svg%3E"), linear-gradient(180deg, var(--navy), var(--navy-2)); background-repeat: no-repeat, no-repeat; background-position: center bottom 150px, 0 0; background-size: 200px auto, 100% 100%; }
+html.formal.skin[data-skin="rdr"] .card { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' width='34' height='34'%3E%3Cpath d='M3 30 L3 3 L30 3 L30 11 L11 11 L11 30Z' fill='%236b4a2b' opacity='.85'/%3E%3Ccircle cx='7' cy='7' r='2' fill='%23c99a3b'/%3E%3Ccircle cx='22' cy='7' r='1.6' fill='%23c99a3b'/%3E%3Ccircle cx='7' cy='22' r='1.6' fill='%23c99a3b'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' width='34' height='34'%3E%3Cpath d='M31 4 L31 31 L4 31 L4 23 L23 23 L23 4Z' fill='%236b4a2b' opacity='.85'/%3E%3Ccircle cx='27' cy='27' r='2' fill='%23c99a3b'/%3E%3Ccircle cx='12' cy='27' r='1.6' fill='%23c99a3b'/%3E%3Ccircle cx='27' cy='12' r='1.6' fill='%23c99a3b'/%3E%3C/svg%3E"); background-repeat: no-repeat, no-repeat; background-position: 6px 6px, right 6px bottom 6px; background-size: 22px 22px, 22px 22px; }
+html.formal.skin[data-skin="dragon"] .page-head { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 130' width='440' height='130'%3E%0A%3Cdefs%3E%3CradialGradient id='e' cx='.5' cy='.5' r='.5'%3E%3Cstop offset='0' stop-color='%23ff7b2e' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23ff7b2e' stop-opacity='0'/%3E%3C/radialGradient%3E%0A%3ClinearGradient id='gd' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe7a8'/%3E%3Cstop offset='1' stop-color='%23b8761f'/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Cellipse cx='240' cy='70' rx='170' ry='58' fill='url(%23e)'/%3E%0A%3Cg fill='%23120405' stroke='url(%23gd)' stroke-width='2' stroke-linejoin='round'%3E%0A%3Cpath d='M236 64 C200 30 150 14 96 16 C120 26 132 36 138 46 C122 44 108 46 96 54 C114 56 126 60 134 68 C120 70 110 76 104 86 C132 80 176 78 214 84 Z'/%3E%0A%3Cpath d='M252 64 C286 28 336 12 392 14 C368 24 356 34 350 46 C366 44 380 46 392 54 C374 56 362 60 354 68 C368 70 378 76 384 86 C356 80 312 78 274 84 Z'/%3E%0A%3Cpath d='M214 84 C222 66 236 58 246 58 C258 58 270 66 274 84 C268 100 258 108 246 110 C232 108 220 100 214 84Z'/%3E%0A%3Cpath d='M240 60 C236 48 238 38 246 30 C254 38 256 48 252 60Z'/%3E%0A%3Cpath d='M246 110 C250 122 262 128 278 124 C290 121 298 126 302 132 C292 130 282 134 266 132 C252 130 242 122 240 110Z'/%3E%3C/g%3E%0A%3Cg fill='%23ffcf6b'%3E%3Ccircle cx='243' cy='40' r='1.6'/%3E%3Ccircle cx='249' cy='40' r='1.6'/%3E%3C/g%3E%0A%3Cg fill='none' stroke='%23e8b44f' stroke-width='1.2' opacity='.7'%3E%3Cpath d='M138 46 L214 82 M134 68 L214 84 M350 46 L274 82 M354 68 L274 84'/%3E%3C/g%3E%0A%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0 bottom 4px; background-size: auto 78px; min-height: 104px; }
+html.formal.skin[data-skin="dragon"] .sidebar { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 220' width='230' height='220'%3E%0A%3Cdefs%3E%3CradialGradient id='m' cx='.5' cy='.5' r='.5'%3E%3Cstop offset='0' stop-color='%23ff5a3c'/%3E%3Cstop offset='.7' stop-color='%23a3170e'/%3E%3Cstop offset='1' stop-color='%23a3170e' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%0A%3Ccircle cx='150' cy='60' r='46' fill='url(%23m)' opacity='.9'/%3E%0A%3Cg fill='%230c0303' stroke='%23e8b44f' stroke-width='1.6' stroke-opacity='.65'%3E%0A%3Cpath d='M0 220 L0 186 C30 176 56 182 70 172 L74 158 L160 158 L168 176 C190 180 210 176 230 182 L230 220Z'/%3E%0A%3Cpath d='M80 158 L80 104 L76 104 L76 96 L82 96 L82 100 L88 100 L88 96 L94 96 L94 100 L100 100 L100 96 L106 96 L106 104 L102 104 L102 158Z'/%3E%0A%3Cpath d='M118 158 L118 82 L114 82 L114 74 L120 74 L120 78 L126 78 L126 74 L132 74 L132 78 L138 78 L138 74 L144 74 L144 82 L140 82 L140 158Z'/%3E%0A%3Cpath d='M120 74 L129 52 L138 74Z'/%3E%3Cpath d='M82 96 L91 80 L100 96Z'/%3E%0A%3Cpath d='M100 158 L100 124 L118 124 L118 158Z'/%3E%3C/g%3E%0A%3Cg fill='%23ff9a3c'%3E%3Crect x='126' y='96' width='4' height='8'/%3E%3Crect x='88' y='116' width='4' height='7'/%3E%3Crect x='106' y='134' width='4' height='7'/%3E%3C/g%3E%0A%3Cg fill='%23ff7b2e' opacity='.8'%3E%3Ccircle cx='40' cy='120' r='1.6'/%3E%3Ccircle cx='190' cy='130' r='1.4'/%3E%3Ccircle cx='60' cy='80' r='1.2'/%3E%3Ccircle cx='200' cy='96' r='1.6'/%3E%3C/g%3E%0A%3C/svg%3E"), linear-gradient(180deg, var(--navy), var(--navy-2)); background-repeat: no-repeat, no-repeat; background-position: center bottom 150px, 0 0; background-size: 200px auto, 100% 100%; }
+html.formal.skin[data-skin="dragon"] .card { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' width='44' height='44'%3E%3Cpath d='M3 40 L3 3 L40 3' fill='none' stroke='%23e8b44f' stroke-width='1.6'/%3E%3Cpath d='M3 14 C12 14 14 12 14 3 M8 26 C16 22 22 16 26 8' fill='none' stroke='%23e8b44f' stroke-width='1.3' opacity='.8'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%23e8b44f'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' width='44' height='44'%3E%3Cpath d='M41 4 L41 41 L4 41' fill='none' stroke='%23e8b44f' stroke-width='1.6'/%3E%3Cpath d='M41 30 C32 30 30 32 30 41 M36 18 C28 22 22 28 18 36' fill='none' stroke='%23e8b44f' stroke-width='1.3' opacity='.8'/%3E%3Ccircle cx='30' cy='30' r='2' fill='%23e8b44f'/%3E%3C/svg%3E"); background-repeat: no-repeat, no-repeat; background-position: 6px 6px, right 6px bottom 6px; background-size: 22px 22px, 22px 22px; }
+html.formal.skin[data-skin="cyber"] .page-head { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 120' width='440' height='120'%3E%0A%3Cg fill='none' stroke='%2300f0ff' stroke-width='1.6' opacity='.85'%3E%0A%3Ccircle cx='330' cy='60' r='46'/%3E%3Ccircle cx='330' cy='60' r='34' stroke-dasharray='6 5'/%3E%3Ccircle cx='330' cy='60' r='10' stroke='%23fcee0a'/%3E%0A%3Cpath d='M330 2 L330 32 M330 88 L330 118 M272 60 L302 60 M358 60 L388 60' stroke='%23ff2a6d'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(0 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(30 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(60 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(90 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(120 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(150 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(180 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(210 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(240 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(270 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(300 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(330 330 60)'/%3E%3C/g%3E%0A%3Cg stroke='%2300f0ff' stroke-width='1.6'%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(0 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(30 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(60 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(90 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(120 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(150 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(180 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(210 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(240 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(270 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(300 330 60)'/%3E%3Cline x1='330' y1='14' x2='330' y2='22' transform='rotate(330 330 60)'/%3E%3C/g%3E%0A%3Crect x='20' y='70' width='9' height='30' fill='%2300f0ff' opacity='.8'/%3E%3Crect x='34' y='48' width='9' height='52' fill='%2300f0ff' opacity='.8'/%3E%3Crect x='48' y='62' width='9' height='38' fill='%23fcee0a' opacity='.8'/%3E%3Crect x='62' y='30' width='9' height='70' fill='%2300f0ff' opacity='.8'/%3E%3Crect x='76' y='56' width='9' height='44' fill='%2300f0ff' opacity='.8'/%3E%3Crect x='90' y='40' width='9' height='60' fill='%2300f0ff' opacity='.8'/%3E%3Crect x='104' y='74' width='9' height='26' fill='%23fcee0a' opacity='.8'/%3E%3Crect x='118' y='52' width='9' height='48' fill='%2300f0ff' opacity='.8'/%3E%3Crect x='132' y='34' width='9' height='66' fill='%2300f0ff' opacity='.8'/%3E%3Crect x='146' y='66' width='9' height='34' fill='%2300f0ff' opacity='.8'/%3E%0A%3Cg fill='none' stroke='%23fcee0a' stroke-width='1.6'%3E%3Cpath d='M14 104 L170 104'/%3E%3Cpath d='M180 30 L226 30 L238 42 L238 80'/%3E%3C/g%3E%0A%3Cg font-family='monospace' font-size='9' fill='%2300f0ff' opacity='.85'%3E%3Ctext x='182' y='24'%3ESYS.STUDY // 01%3C/text%3E%3Ctext x='246' y='112'%3ELOCK%3C/text%3E%3Ctext x='392' y='112'%3E98%25%3C/text%3E%3C/g%3E%0A%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0 bottom 4px; background-size: auto 78px; min-height: 104px; }
+html.formal.skin[data-skin="cyber"] .sidebar { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 220' width='230' height='220'%3E%0A%3Cg fill='none' stroke='%2300f0ff' stroke-width='1.4' opacity='.6'%3E%0A%3Cpath d='M10 20 L60 20 L74 34 L140 34'/%3E%3Cpath d='M30 48 L90 48 L104 62 L200 62'/%3E%3Cpath d='M160 12 L160 34 L176 50 L220 50'/%3E%3C/g%3E%0A%3Cg fill='%23fcee0a'%3E%3Ccircle cx='140' cy='34' r='3'/%3E%3Ccircle cx='200' cy='62' r='3'/%3E%3Ccircle cx='10' cy='20' r='3'/%3E%3Ccircle cx='220' cy='50' r='3'/%3E%3C/g%3E%0A%3Crect x='6' y='120' width='30' height='100' fill='%230a0d18' stroke='%2300f0ff' stroke-opacity='.35'/%3E%3Crect x='40' y='90' width='26' height='130' fill='%230a0d18' stroke='%2300f0ff' stroke-opacity='.35'/%3E%3Crect x='70' y='130' width='22' height='90' fill='%230a0d18' stroke='%2300f0ff' stroke-opacity='.35'/%3E%3Crect x='96' y='70' width='34' height='150' fill='%230a0d18' stroke='%2300f0ff' stroke-opacity='.35'/%3E%3Crect x='134' y='110' width='24' height='110' fill='%230a0d18' stroke='%2300f0ff' stroke-opacity='.35'/%3E%3Crect x='162' y='84' width='30' height='136' fill='%230a0d18' stroke='%2300f0ff' stroke-opacity='.35'/%3E%3Crect x='196' y='124' width='28' height='96' fill='%230a0d18' stroke='%2300f0ff' stroke-opacity='.35'/%3E%3Crect x='12' y='130' width='3' height='3' fill='%23fcee0a'/%3E%3Crect x='22' y='146' width='3' height='3' fill='%2300f0ff'/%3E%3Crect x='46' y='100' width='3' height='3' fill='%23ff2a6d'/%3E%3Crect x='54' y='118' width='3' height='3' fill='%2300f0ff'/%3E%3Crect x='104' y='82' width='3' height='3' fill='%23fcee0a'/%3E%3Crect x='116' y='96' width='3' height='3' fill='%2300f0ff'/%3E%3Crect x='104' y='120' width='3' height='3' fill='%23ff2a6d'/%3E%3Crect x='140' y='122' width='3' height='3' fill='%2300f0ff'/%3E%3Crect x='170' y='96' width='3' height='3' fill='%23fcee0a'/%3E%3Crect x='180' y='118' width='3' height='3' fill='%2300f0ff'/%3E%3Crect x='202' y='136' width='3' height='3' fill='%23ff2a6d'/%3E%3Crect x='110' y='140' width='3' height='3' fill='%23fcee0a'/%3E%0A%3Cpath d='M113 70 L113 52' stroke='%23ff2a6d' stroke-width='2'/%3E%3Ccircle cx='113' cy='50' r='2.6' fill='%23ff2a6d'/%3E%0A%3C/svg%3E"), linear-gradient(180deg, var(--navy), var(--navy-2)); background-repeat: no-repeat, no-repeat; background-position: center bottom 150px, 0 0; background-size: 200px auto, 100% 100%; }
+html.formal.skin[data-skin="cyber"] .card { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' width='30' height='30'%3E%3Cpath d='M2 18 L2 2 L18 2' fill='none' stroke='%2300f0ff' stroke-width='2.5'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23fcee0a'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' width='30' height='30'%3E%3Cpath d='M28 12 L28 28 L12 28' fill='none' stroke='%2300f0ff' stroke-width='2.5'/%3E%3C/svg%3E"); background-repeat: no-repeat, no-repeat; background-position: 6px 6px, right 6px bottom 6px; background-size: 22px 22px, 22px 22px; }
+html.formal.skin[data-skin="ai"] .page-head { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 130' width='400' height='130'%3E%0A%3Cdefs%3E%3ClinearGradient id='l' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='.5' stop-color='%23ec4899'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%0A%3Cfilter id='gl' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.5' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%0A%3Cg stroke='url(%23l)' stroke-width='1.3' opacity='.75'%3E%3Cline x1='30' y1='90' x2='90' y2='70'/%3E%3Cline x1='30' y1='90' x2='90' y2='104'/%3E%3Cline x1='30' y1='50' x2='90' y2='24'/%3E%3Cline x1='30' y1='50' x2='90' y2='70'/%3E%3Cline x1='90' y1='24' x2='160' y2='40'/%3E%3Cline x1='90' y1='70' x2='160' y2='40'/%3E%3Cline x1='90' y1='70' x2='160' y2='86'/%3E%3Cline x1='90' y1='104' x2='160' y2='86'/%3E%3Cline x1='160' y1='40' x2='230' y2='24'/%3E%3Cline x1='160' y1='40' x2='230' y2='64'/%3E%3Cline x1='160' y1='86' x2='230' y2='64'/%3E%3Cline x1='160' y1='86' x2='230' y2='104'/%3E%3Cline x1='230' y1='24' x2='300' y2='46'/%3E%3Cline x1='230' y1='64' x2='300' y2='46'/%3E%3Cline x1='230' y1='64' x2='300' y2='90'/%3E%3Cline x1='230' y1='104' x2='300' y2='90'/%3E%3Cline x1='300' y1='46' x2='370' y2='66'/%3E%3Cline x1='300' y1='90' x2='370' y2='66'/%3E%3Cline x1='90' y1='24' x2='90' y2='70'/%3E%3Cline x1='90' y1='104' x2='90' y2='70'/%3E%3C/g%3E%0A%3Cg filter='url(%23gl)'%3E%3Ccircle cx='30' cy='90' r='3.6' fill='%23c084fc'/%3E%3Ccircle cx='30' cy='50' r='3.6' fill='%23f472b6'/%3E%3Ccircle cx='90' cy='24' r='3.6' fill='%2322d3ee'/%3E%3Ccircle cx='90' cy='70' r='3.6' fill='%23c084fc'/%3E%3Ccircle cx='90' cy='104' r='3.6' fill='%23f472b6'/%3E%3Ccircle cx='160' cy='40' r='5' fill='%2322d3ee'/%3E%3Ccircle cx='160' cy='86' r='3.6' fill='%23c084fc'/%3E%3Ccircle cx='230' cy='24' r='3.6' fill='%23f472b6'/%3E%3Ccircle cx='230' cy='64' r='5' fill='%2322d3ee'/%3E%3Ccircle cx='230' cy='104' r='3.6' fill='%23c084fc'/%3E%3Ccircle cx='300' cy='46' r='3.6' fill='%23f472b6'/%3E%3Ccircle cx='300' cy='90' r='3.6' fill='%2322d3ee'/%3E%3Ccircle cx='370' cy='66' r='5' fill='%23c084fc'/%3E%3C/g%3E%0A%3Cg fill='%23fff'%3E%3Cpath d='M348 14 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z' opacity='.9'/%3E%3Cpath d='M120 112 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z' opacity='.7'/%3E%3C/g%3E%0A%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0 bottom 4px; background-size: auto 78px; min-height: 104px; }
+html.formal.skin[data-skin="ai"] .sidebar { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 220' width='230' height='220'%3E%0A%3Cdefs%3E%3CradialGradient id='o' cx='.38' cy='.35' r='.7'%3E%3Cstop offset='0' stop-color='%23fdf4ff'/%3E%3Cstop offset='.25' stop-color='%23e879f9'/%3E%3Cstop offset='.6' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%231e1b4b'/%3E%3C/radialGradient%3E%0A%3CradialGradient id='h' cx='.5' cy='.5' r='.5'%3E%3Cstop offset='0' stop-color='%23c084fc' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23c084fc' stop-opacity='0'/%3E%3C/radialGradient%3E%0A%3ClinearGradient id='r' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Ccircle cx='115' cy='110' r='100' fill='url(%23h)'/%3E%0A%3Cellipse cx='115' cy='110' rx='96' ry='28' fill='none' stroke='url(%23r)' stroke-width='1.6' transform='rotate(-18 115 110)'/%3E%0A%3Cellipse cx='115' cy='110' rx='84' ry='22' fill='none' stroke='url(%23r)' stroke-width='1.2' opacity='.7' transform='rotate(24 115 110)'/%3E%0A%3Ccircle cx='115' cy='110' r='46' fill='url(%23o)'/%3E%0A%3Ccircle cx='204' cy='82' r='4' fill='%2322d3ee'/%3E%3Ccircle cx='34' cy='136' r='3.4' fill='%23f472b6'/%3E%3Ccircle cx='172' cy='164' r='3' fill='%23c084fc'/%3E%0A%3Cg fill='%23fff'%3E%3Cpath d='M40 40 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z' opacity='.85'/%3E%3Cpath d='M190 186 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z' opacity='.7'/%3E%3C/g%3E%0A%3C/svg%3E"), linear-gradient(180deg, var(--navy), var(--navy-2)); background-repeat: no-repeat, no-repeat; background-position: center bottom 150px, 0 0; background-size: 200px auto, 100% 100%; }
+html.formal.skin[data-skin="ai"] .card { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' width='28' height='28'%3E%3Cpath d='M14 2 l2.6 8.4 l8.4 2.6 l-8.4 2.6 l-2.6 8.4 l-2.6 -8.4 l-8.4 -2.6 l8.4 -2.6z' fill='%23f0abfc'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' width='28' height='28'%3E%3Cpath d='M14 6 l1.6 5.4 l5.4 1.6 l-5.4 1.6 l-1.6 5.4 l-1.6 -5.4 l-5.4 -1.6 l5.4 -1.6z' fill='%2367e8f9'/%3E%3C/svg%3E"); background-repeat: no-repeat, no-repeat; background-position: 6px 6px, right 6px bottom 6px; background-size: 22px 22px, 22px 22px; }
+html.formal.skin[data-skin="ai"] .card { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' width='28' height='28'%3E%3Cpath d='M14 2 l2.6 8.4 l8.4 2.6 l-8.4 2.6 l-2.6 8.4 l-2.6 -8.4 l-8.4 -2.6 l8.4 -2.6z' fill='%23f0abfc'/%3E%3C/svg%3E") right 10px top 10px / 16px 16px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' width='28' height='28'%3E%3Cpath d='M14 6 l1.6 5.4 l5.4 1.6 l-5.4 1.6 l-1.6 5.4 l-1.6 -5.4 l-5.4 -1.6 l5.4 -1.6z' fill='%2367e8f9'/%3E%3C/svg%3E") left 10px bottom 10px / 12px 12px no-repeat, linear-gradient(rgba(16, 14, 40, 0.48), rgba(16, 14, 40, 0.48)) padding-box, linear-gradient(135deg, rgba(192, 132, 252, 0.9), rgba(244, 114, 182, 0.5), rgba(34, 211, 238, 0.9)) border-box; }
+@media (min-width: 1360px) { html.formal.skin[data-skin] .page-head { background-position: right 300px bottom 4px; background-size: auto 112px; } }
+html.formal.skin[data-skin] .sidebar { background-attachment: local; }
+@media (max-height: 760px) { html.formal.skin[data-skin] .sidebar { background-size: 150px auto, 100% 100% !important; } }
+@media (max-width: 860px) { html.formal.skin[data-skin] .page-head { background-size: auto 70px; background-position: right 0 bottom 2px; min-height: 0; } html.formal.skin[data-skin] .card { background-size: 16px 16px, 16px 16px; } }
+@media (max-width: 520px) { html.formal.skin[data-skin] .page-head { background-image: none; } }
+
+</style>
+<script>/* theme early */(function(){try{var k=localStorage.getItem("ecc.skin");if(/^(gta|rdr|dragon|cyber|ai)$/.test(k||"")){var d=document.documentElement;d.classList.add("formal","skin");d.setAttribute("data-skin",k);}}catch(e){}})();</script>
 </head>
 <body>
 <div id="intro" aria-hidden="true">
@@ -9427,6 +9658,108 @@ var _closeModalL = closeModal;
 closeModal = function () { var m = $("#modal"); if (m && m.getAttribute("data-lock") && langNeeded()) return; return _closeModalL.apply(this, arguments); };
 
 try { boot(); } catch (e) { console.error(e); document.getElementById("view").innerHTML = "<div class=\"notice bad\">The app could not start: " + String(e.message).replace(/</g,"&lt;") + "</div>"; }
+
+</script>
+<script>
+/* ===== Themes: GTA VI, RDR2, Dragon, Cyber, AI look =====
+   A theme button sits next to the Formal mode switch. Themes use formal mode's clean layout with their own
+   colours, fonts and backdrop. Picking a theme turns formal mode off, and turning formal mode on clears the
+   theme. Saved per device; progress is never touched. */
+var SKIN_KEY = "ecc.skin";
+var SKINS = [
+  { id: "", name: "Notebook", note: "The crayon notebook (default)", sw: "linear-gradient(135deg,#fbf6ea 50%,#ffd23f 50%)" },
+  { id: "formal", name: "Formal", note: "Plain and quiet", sw: "linear-gradient(135deg,#f3f4f7 50%,#132a45 50%)" },
+  { id: "gta", name: "GTA VI", note: "Sunset neon and palm trees", sw: "linear-gradient(180deg,#2c0b45,#e0386f 60%,#ffc15e)", fonts: "family=Anton&family=Inter:wght@400;600;700" },
+  { id: "rdr", name: "RDR2", note: "Frontier parchment and leather", sw: "linear-gradient(135deg,#f2e4c4 50%,#8f1d14 50%)", fonts: "family=Rye&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400" },
+  { id: "dragon", name: "Dragon", note: "Obsidian scales, embers and gold", sw: "radial-gradient(circle at 50% 120%,#d4321f,#2a0909 55%,#0b0304)", fonts: "family=Cinzel:wght@500;700&family=EB+Garamond:wght@400;600" },
+  { id: "cyber", name: "Cyber", note: "Night-city neon and scanlines", sw: "linear-gradient(135deg,#05060a 45%,#fcee0a 45%,#fcee0a 70%,#00f0ff 70%)", fonts: "family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600;700" },
+  { id: "ai", name: "AI look", note: "Gradients and neon everywhere", sw: "linear-gradient(135deg,#8b5cf6,#ec4899,#06b6d4)", fonts: "family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600" }
+];
+function skinGet() { try { var k = localStorage.getItem(SKIN_KEY) || ""; return SKINS.some(function (s) { return s.id === k && k && k !== "formal"; }) ? k : ""; } catch (e) { return ""; } }
+function skinInfo(id) { return SKINS.filter(function (s) { return s.id === id; })[0]; }
+function skinFonts(id) {
+  var s = skinInfo(id); if (!s || !s.fonts || document.getElementById("sk-font-" + id)) return;
+  var l = document.createElement("link"); l.id = "sk-font-" + id; l.rel = "stylesheet";
+  l.href = "https://fonts.googleapis.com/css2?" + s.fonts + "&display=swap";
+  document.head.appendChild(l);
+}
+function skinApplyClass() {
+  var k = skinGet(), d = document.documentElement;
+  d.classList.toggle("skin", !!k);
+  if (k) { d.classList.add("formal"); d.setAttribute("data-skin", k); skinFonts(k); } else d.removeAttribute("data-skin");
+}
+function skinButton() {
+  var b = document.getElementById("sk-btn");
+  if (!b) {
+    if (!document.body) return;
+    b = document.createElement("button"); b.id = "sk-btn"; b.className = "sk-btn"; b.type = "button";
+    b.setAttribute("aria-haspopup", "true"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("click", function (e) { e.stopPropagation(); skinMenu(); });
+    document.body.appendChild(b);
+  }
+  var cur = skinGet() || (formalOn() ? "formal" : ""), info = skinInfo(cur);
+  b.innerHTML = '<span aria-hidden="true">🎨</span><span class="sk-t">' + esc(info ? info.name : "Theme") + "</span>";
+  b.setAttribute("aria-label", "Theme: " + (info ? info.name : "Notebook") + ". Change theme");
+  skinPlace();
+}
+/* sit just left of the Formal mode switch, whatever its width */
+function skinPlace() {
+  var b = document.getElementById("sk-btn"), f = document.getElementById("formal-switch"); if (!b) return;
+  var r = f ? f.getBoundingClientRect() : null;
+  b.style.right = (r && r.width ? Math.max(8, window.innerWidth - r.left + 8) : 14) + "px";
+  if (r && r.height) { b.style.top = r.top + "px"; b.style.height = r.height + "px"; }
+  var m = document.getElementById("sk-menu"); if (m) { var br = b.getBoundingClientRect(); m.style.top = (br.bottom + 8) + "px"; m.style.right = Math.max(10, window.innerWidth - br.right) + "px"; }
+}
+function skinMenu(close) {
+  var m = document.getElementById("sk-menu"), b = document.getElementById("sk-btn");
+  if (m || close) { if (m) m.remove(); if (b) b.setAttribute("aria-expanded", "false"); return; }
+  var cur = skinGet() || (formalOn() ? "formal" : "");
+  m = document.createElement("div"); m.id = "sk-menu"; m.className = "sk-menu"; m.setAttribute("role", "menu"); m.setAttribute("aria-label", "Themes");
+  m.innerHTML = "<h4>Theme</h4>" + SKINS.map(function (s) {
+    return '<button class="sk-item" role="menuitemradio" aria-checked="' + (s.id === cur) + '" data-skin="' + s.id + '"><span class="sk-sw" style="background:' + s.sw + '"></span><span>' + esc(s.name) + "<small>" + esc(s.note) + "</small></span></button>";
+  }).join("");
+  m.addEventListener("click", function (e) { var it = e.target.closest(".sk-item"); if (!it) return; e.stopPropagation(); skinSet(it.getAttribute("data-skin")); skinMenu(true); if (b) b.focus(); });
+  m.addEventListener("keydown", function (e) {
+    var items = [].slice.call(m.querySelectorAll(".sk-item")), i = items.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  });
+  document.body.appendChild(m);
+  if (b) b.setAttribute("aria-expanded", "true");
+  skinPlace();
+  var on = m.querySelector('[aria-checked="true"]') || m.querySelector(".sk-item"); if (on) on.focus();
+}
+function skinSet(id) {
+  if (id === "formal") { try { localStorage.removeItem(SKIN_KEY); } catch (e) { } if (!formalOn()) { setFormal(true); return; } applyTheme(); render(); return; }
+  try { if (id) localStorage.setItem(SKIN_KEY, id); else localStorage.removeItem(SKIN_KEY); } catch (e) { }
+  if (formalOn()) { try { localStorage.removeItem(FORMAL_KEY); } catch (e) { } }
+  applyTheme(); render(); if (typeof pipDraw === "function") pipDraw();
+  var s = skinInfo(id); toast(id ? s.name + " theme on." : "Back to the notebook. 🖍️", "info");
+}
+document.addEventListener("click", function (e) { if (document.getElementById("sk-menu") && !e.target.closest("#sk-menu")) skinMenu(true); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.getElementById("sk-menu")) { e.stopImmediatePropagation(); skinMenu(true); var b = document.getElementById("sk-btn"); if (b) b.focus(); } }, true);
+window.addEventListener("resize", skinPlace);
+
+/* hook into the site's look: theme classes after formal mode sets its own */
+var _applyThemeSk = applyTheme;
+applyTheme = function () { var r = _applyThemeSk.apply(this, arguments); skinApplyClass(); skinButton(); return r; };
+/* turning formal mode on from its switch clears the theme */
+var _setFormalSk = setFormal;
+setFormal = function (on) { if (on) { try { localStorage.removeItem(SKIN_KEY); } catch (e) { } } return _setFormalSk.apply(this, arguments); };
+/* Pip: "theme cyber", "gta theme", "change theme" */
+if (typeof pipHandle === "function") {
+  var _pipHandleSk = pipHandle;
+  pipHandle = function (text) {
+    var s = String(text || "").toLowerCase();
+    if (/\b(theme|skin|look)\b/.test(s)) {
+      var pick = /gta|vice/.test(s) ? "gta" : /rdr|red dead|western|cowboy/.test(s) ? "rdr" : /dragon/.test(s) ? "dragon" : /cyber|neon city/.test(s) ? "cyber" : /\bai\b|gradient/.test(s) ? "ai" : /notebook|crayon|default|normal/.test(s) ? "" : null;
+      if (pick !== null) { skinSet(pick); return pipSay((pick ? skinInfo(pick).name + " theme is on." : "Back to the notebook.") + " Change it any time with the 🎨 button at the top."); }
+      if (/\b(change|switch|pick|choose|themes)\b/.test(s)) { setTimeout(function () { skinMenu(); }, 50); return pipSay("Here are the themes: Notebook, Formal, GTA VI, RDR2, Dragon, Cyber and AI look. 🎨"); }
+    }
+    return _pipHandleSk.apply(this, arguments);
+  };
+}
+applyTheme();
 
 </script>
 </body>
