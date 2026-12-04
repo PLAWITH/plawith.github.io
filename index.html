@@ -1530,6 +1530,10 @@ html.formal .ss-tick { border-width: 1.5px; }
 @media (min-width: 1180px) and (max-width: 1659px) { .st-side { max-height: calc(100vh - var(--bar-h, 66px) - 150px); } }
 @media (min-width: 1180px) { .ss-pad { min-height: 190px; } }
 
+details.note-more { margin-top: 14px; border-top: 1px dashed var(--line-2); padding-top: 10px; }
+details.note-more > summary { cursor: pointer; font-weight: 600; color: var(--muted); padding: 4px 0; }
+details.note-more[open] > summary { margin-bottom: 6px; }
+.tee-chip { font-weight: 600; }
 </style>
 <script>
 /* before the first paint: pick the look for the opening animation (device settings only) */
@@ -3130,6 +3134,960 @@ M("d10", 1, "range(5) produces…", ["1, 2, 3, 4, 5", "0, 1, 2, 3, 4", "0, 1, 2,
 M("d10", 2, "range(1, 10, 3) produces…", ["1, 4, 7", "1, 4, 7, 10", "3, 6, 9", "1, 3, 6, 9"], 0, "1, 4, 7; 10 is excluded.");
 S("d10", 2, "How many numbers does range(2, 10, 3) produce?", ["3"], "2, 5, 8.");
 M("d10", 3, "Which produces 10, 8, 6, 4, 2?", ["range(10, 2, -2)", "range(10, 0, -2)", "range(2, 10, 2)", "range(10, 1, 2)"], 1, "Stop 0 is excluded, so 2 is the last value.");
+})();
+
+/* ===== TEE revision content: fresh notes, questions and flashcards for every built-in topic.
+   TEE revision sessions show these instead of the November material; they also join the Quiz Centre,
+   Flashcards and Study Resources. Ids are per topic (tq-m4-1, tf-m4-1…): add new items at the end of a topic,
+   never reorder, because quiz and flashcard history is kept by id. ===== */
+var TEE_NOTES = {}, TEE_FLASH = [];
+(function () {
+var c = {}, fc = {};
+function id(t) { c[t] = (c[t] || 0) + 1; return "tq-" + t + "-" + c[t]; }
+function N(t, o) { TEE_NOTES[t] = o; }
+function M(t, d, q, o, a, x) { QUIZ.push({ id: id(t), tee: 1, t: t, y: "mcq", d: d, q: q, o: o, a: a, x: x }); }
+function S(t, d, q, a, x) { QUIZ.push({ id: id(t), tee: 1, t: t, y: "short", d: d, q: q, a: a, x: x }); }
+function W(t, d, y, m, q, x) { QUIZ.push({ id: id(t), tee: 1, t: t, y: y, d: d, m: m, q: q, x: x }); }
+function F(t, a, b) { fc[t] = (fc[t] || 0) + 1; TEE_FLASH.push({ id: "tf-" + t + "-" + fc[t], t: t, front: a, back: b }); }
+/* ---------- Mathematics ---------- */
+N("m1", { s: "Significant figures show how precise a number is. Start counting at the first non-zero digit; after that every digit counts, including zeros in between and zeros at the end of a decimal. To round, look only at the next digit: 5 or more rounds up. Rounding never changes the size of a number, so whole numbers keep their placeholder zeros.",
+  d: [["Leading zeros", "Zeros before the first non-zero digit (the 0.00 in 0.004). They only show place value and never count."], ["Trailing zeros", "Zeros at the end. In a decimal (2.50) they count; in a whole number (2500) they may only hold place value."], ["1 s.f. estimate", "Round every number to 1 significant figure to check a calculation quickly."]],
+  k: ["Zeros between non-zero digits always count: 40 207 has 5 s.f.", "In 0.0300 the two final zeros count, so it has 3 s.f.", "0.0698 to 2 s.f. is 0.070: the 9 carries and the final 0 shows the 2 s.f.", "Estimate before calculating: 49.8 × 0.21 ≈ 50 × 0.2 = 10."],
+  e: [["Round 0.050 49 to 3 s.f.", "The first s.f. is 5. Keep 5, 0, 4; the next digit is 9, so round up: 0.0505"], ["Round 692 500 to 2 s.f.", "69|2 500, the next digit is 2: 690 000 (keep the zeros as placeholders)"], ["Estimate (6.12 × 39.7) ÷ 0.198", "(6 × 40) ÷ 0.2 = 240 ÷ 0.2 = 1200"]],
+  r: ["Never drop placeholder zeros: 692 500 → 690 000, not 69.", "When a 9 rounds up, carry it along: 0.0698 → 0.070.", "Round once, from the original number, not step by step."] });
+M("m1", 1, "How many significant figures does 30.07 have?", ["2", "3", "4", "5"], 2, "3, 0, 0, 7: zeros between non-zero digits count, so 4 s.f.");
+M("m1", 2, "Round 0.0698 to 2 significant figures.", ["0.07", "0.070", "0.069", "0.0700"], 1, "69|8 rounds to 70, so 0.070. The final 0 shows the answer has 2 s.f.");
+S("m1", 2, "Estimate 49.8 × 0.21 by rounding each number to 1 significant figure.", ["10"], "50 × 0.2 = 10.");
+W("m1", 3, "exam", 3, "(a) Round 692 500 to 2 significant figures. [1]\n(b) By rounding each number to 1 significant figure, estimate (6.12 × 39.7) ÷ 0.198. Show your working. [2]", "(a) 690 000 [1]. (b) 6 × 40 = 240 [1]; 240 ÷ 0.2 = 1200 [1].");
+F("m1", "Do zeros between digits count? (40 207)", "Yes: 40 207 has 5 significant figures.");
+F("m1", "Round 0.0698 to 2 s.f.", "0.070. The 9 carries, and the final 0 shows 2 s.f.");
+F("m1", "What is a 1 s.f. estimate for?", "Checking an answer quickly: round every number to 1 s.f. first.");
+
+N("m2", { s: "Every number on the number line is either rational (it can be written as a fraction of two integers) or irrational (it cannot). Terminating and recurring decimals are rational. Decimals that go on forever without a repeating block are irrational; square roots of non-square numbers and π are the classic examples.",
+  d: [["Integer", "A whole number: positive, negative or zero."], ["Real numbers", "All rational and irrational numbers together: every point on the number line."], ["Terminating decimal", "A decimal that stops, e.g. 0.375 = 3/8."]],
+  k: ["A fraction terminates when its simplest denominator has only 2s and 5s as prime factors (7/20 does, 7/30 doesn't).", "√(16/9) = 4/3 is rational, but √(2/9) = √2/3 is irrational.", "Two irrationals can multiply to a rational: √2 × √8 = √16 = 4.", "Between any two numbers there are infinitely many rationals and irrationals."],
+  e: [["Is 0.1010010001… rational?", "No. The pattern keeps growing, so no block repeats: irrational."], ["Find an irrational number between 5 and 6", "5² = 25 and 6² = 36, so √26, √30 or √35 all work."], ["Show that √3 × √12 is rational", "√3 × √12 = √36 = 6, an integer, so it is rational."]],
+  r: ["22/7 is rational: it is only an approximation of π.", "A calculator display running out of space does not make a number irrational.", "Negative numbers and 0 are rational too."] });
+M("m2", 1, "Which of these is rational?", ["√7", "π", "√(25/4)", "√2 + 1"], 2, "√(25/4) = 5/2, a fraction of integers.");
+M("m2", 2, "Which product is rational?", ["√2 × √3", "√5 × √20", "2π", "3√3"], 1, "√5 × √20 = √100 = 10.");
+S("m2", 2, "What is the smallest whole number n for which √n lies between 7 and 8?", ["50"], "7² = 49 and 8² = 64, so the smallest whole number above 49 is 50.");
+W("m2", 3, "struct", 3, "(a) Explain why 7/40 is a terminating decimal. [1]\n(b) Write down an irrational number between 2 and 3. [1]\n(c) Is 0.121121112… rational or irrational? Give a reason. [1]", "(a) 40 = 2³ × 5: only prime factors 2 and 5 [1]. (b) e.g. √5, √6, √7 or √8 [1]. (c) Irrational: no block of digits repeats [1].");
+F("m2", "Which fractions give terminating decimals?", "Those whose simplest denominator has only the prime factors 2 and 5.");
+F("m2", "Is √2 × √8 rational?", "Yes: √16 = 4.");
+F("m2", "Is 22/7 equal to π?", "No. 22/7 is a rational approximation of π.");
+
+N("m3", { s: "To turn a recurring decimal into a fraction, call it x and multiply by 10, 100 or 1000 so the repeating parts line up, then subtract to cancel them. The power of 10 matches the length of the repeating block. If digits come before the repeat starts, use two multiples of x and subtract those.",
+  d: [["Recurring block", "The digit or group that repeats, marked with dots over its first and last digit."], ["Pure recurring", "Repeats straight after the point, e.g. 0.2̇7̇."], ["Mixed recurring", "Has non-repeating digits first, e.g. 0.58̇."]],
+  k: ["One repeating digit → 10x; two → 100x; three → 1000x.", "Shortcut for pure recurring: put the block over that many 9s, e.g. 0.2̇7̇ = 27/99 = 3/11.", "0.9̇ = 1 exactly.", "Always simplify the final fraction."],
+  f: ["0.5̇ = 5/9", "0.1̇2̇ = 12/99", "0.1̇23̇ = 123/999"],
+  e: [["Write 0.2̇7̇ as a fraction", "x = 0.2727…, 100x = 27.2727…; subtract: 99x = 27, x = 27/99 = 3/11"], ["Write 0.58̇ as a fraction", "x = 0.5888…, 10x = 5.888…, 100x = 58.888…; subtract: 90x = 53, x = 53/90"], ["Write 1.4̇ as a fraction", "0.4̇ = 4/9, so 1.4̇ = 1 4/9 = 13/9"]],
+  r: ["Subtract the two equations that have identical digits after the point.", "Check by dividing on a calculator.", "Keep the whole-number part."] });
+M("m3", 1, "0.5̇ (0.555…) as a fraction is…", ["1/2", "5/9", "5/10", "9/5"], 1, "One repeating digit over 9: 5/9.");
+M("m3", 2, "Which fraction equals 0.1̇23̇ (0.123123…)?", ["123/1000", "123/999", "12/99", "41/330"], 1, "Three repeating digits go over 999 (which simplifies to 41/333).");
+S("m3", 2, "Write 0.2̇7̇ (0.272727…) as a fraction in its simplest form.", ["3/11"], "27/99 = 3/11.");
+W("m3", 3, "exam", 3, "Prove algebraically that 0.58̇ (0.5888…) = 53/90.", "Let x = 0.5888…; 10x = 5.888… and 100x = 58.888… [1]; 100x − 10x: 90x = 53 [1]; x = 53/90 [1].");
+F("m3", "0.5̇ as a fraction", "5/9");
+F("m3", "Shortcut for two repeating digits, e.g. 0.4̇5̇", "Block over 99: 45/99 = 5/11.");
+F("m3", "First step for 0.58̇ (one digit before the repeat)", "Use 10x and 100x so the repeating 8s line up, then subtract.");
+
+N("m4", { s: "Treat surds like algebra. Simplify by taking out square factors, collect like surds, expand brackets term by term and clear surds from denominators. A fully simplified answer has the smallest possible number under the root and no root in the denominator.",
+  d: [["Simplest form", "a√b where b has no square factor other than 1, e.g. 4√3 rather than √48."], ["Rational denominator", "A denominator with no surd in it."], ["Difference of two squares", "(a + b)(a − b) = a² − b², the reason conjugates remove surds."]],
+  k: ["√48 = √16 × √3 = 4√3.", "2√3 × 5√3 = 10 × 3 = 30.", "(2 + √5)² = 4 + 4√5 + 5 = 9 + 4√5.", "(√7 + 2)(√7 − 2) = 7 − 4 = 3."],
+  f: ["a√b × c√d = ac√(bd)", "(a + √b)² = a² + 2a√b + b", "(√a + √b)(√a − √b) = a − b"],
+  e: [["Simplify √48 − √12", "4√3 − 2√3 = 2√3"], ["Expand and simplify (3 + √2)(1 − √2)", "3 − 3√2 + √2 − 2 = 1 − 2√2"], ["Rationalise 4/(√5 + 1)", "Multiply by (√5 − 1)/(√5 − 1): 4(√5 − 1)/(5 − 1) = √5 − 1"]],
+  r: ["√a + √b is not √(a + b): √9 + √16 = 7, not 5.", "√5 × √5 = 5, not 25.", "After rationalising, cancel any common factor."] });
+M("m4", 1, "√48 in simplest surd form is…", ["2√12", "4√3", "3√4", "16√3"], 1, "48 = 16 × 3, so √48 = 4√3.");
+M("m4", 2, "(√7 + 2)(√7 − 2) = ?", ["3", "5", "11", "7 − 2√7"], 0, "Difference of two squares: 7 − 4 = 3.");
+S("m4", 2, "Simplify √48 − √12. Give your answer in the form a√b.", ["2√3", "2root3", "2sqrt3"], "4√3 − 2√3 = 2√3.");
+W("m4", 3, "exam", 4, "(a) Expand and simplify (3 + √2)(1 − √2). [2]\n(b) Rationalise the denominator and simplify 4/(√5 + 1). [2]", "(a) 3 − 3√2 + √2 − 2 [1] = 1 − 2√2 [1]. (b) Multiply by (√5 − 1)/(√5 − 1) [1]; 4(√5 − 1)/4 = √5 − 1 [1].");
+F("m4", "Is √a + √b = √(a + b)?", "No. √9 + √16 = 7 but √25 = 5.");
+F("m4", "2√3 × 5√3", "10 × 3 = 30");
+F("m4", "(√7 + 2)(√7 − 2)", "7 − 4 = 3 (difference of two squares)");
+
+N("m5", { s: "The index laws are shortcuts for repeated multiplication of the same base. Multiplying adds the powers, dividing subtracts them and a power of a power multiplies them. A negative index means 'one over' (the reciprocal) and any non-zero number to the power 0 is 1.",
+  d: [["Base", "The number being multiplied, e.g. 5 in 5³."], ["Index (power)", "How many times the base is used as a factor."], ["Reciprocal", "1 divided by the number: a⁻ⁿ = 1/aⁿ."]],
+  k: ["The laws only work for the same base: 2³ × 3² cannot be combined.", "(ab)ⁿ = aⁿbⁿ, so (3y²)³ = 27y⁶.", "(a/b)⁻ⁿ = (b/a)ⁿ: flip, then apply the power.", "Give answers with positive indices unless told otherwise."],
+  f: ["aᵐ × aⁿ = aᵐ⁺ⁿ", "aᵐ ÷ aⁿ = aᵐ⁻ⁿ", "(aᵐ)ⁿ = aᵐⁿ", "a⁰ = 1 and a⁻ⁿ = 1/aⁿ"],
+  e: [["Simplify (3y²)³ × y⁻⁴", "27y⁶ × y⁻⁴ = 27y²"], ["Evaluate 4⁻² × 2⁵", "1/16 × 32 = 2"], ["Find n if 2ⁿ = 1/32", "1/32 = 2⁻⁵, so n = −5"]],
+  r: ["(3y²)³ cubes the 3 as well: 27, not 3.", "2⁻³ is 1/8, not −8.", "x⁰ = 1 for any x except 0."] });
+M("m5", 1, "Simplify x⁷ ÷ x⁻².", ["x⁵", "x⁹", "x⁻¹⁴", "x⁻³·⁵"], 1, "7 − (−2) = 9.");
+M("m5", 2, "Evaluate 4⁻² × 2⁵.", ["2", "1/2", "8", "−32"], 0, "4⁻² = 1/16 and 2⁵ = 32, so 32/16 = 2.");
+S("m5", 2, "Find n if 2ⁿ = 1/32.", ["-5"], "1/32 = 1/2⁵ = 2⁻⁵.");
+W("m5", 3, "exam", 3, "(a) Simplify (3y²)³ × 2y⁻⁴, giving your answer with a positive index. [2]\n(b) Find its value when y = 2. [1]", "(a) 27y⁶ × 2y⁻⁴ [1] = 54y² [1]. (b) 54 × 4 = 216 [1].");
+F("m5", "2⁻³ = ?", "1/8. A negative index means reciprocal, not a negative number.");
+F("m5", "(3y²)³ = ?", "27y⁶: cube the 3 and multiply the powers 2 × 3.");
+F("m5", "(2/5)⁻² = ?", "(5/2)² = 25/4");
+
+N("m6", { s: "A fractional index combines a root and a power: the denominator is the root, the numerator is the power. Take the root first to keep the numbers small, then apply the power. A negative sign in front still means take the reciprocal.",
+  d: [["Unit fraction index", "a^(1/n) = ⁿ√a, e.g. 8^(1/3) = 2."], ["Rational index", "An index that is a fraction p/q."], ["nth root", "The number that, multiplied by itself n times, gives a."]],
+  k: ["a^(p/q) = (q√a)ᵖ.", "Root first: 125^(2/3) = 5² = 25.", "a^(−p/q) = 1 ÷ (q√a)ᵖ.", "√x = x^(1/2), so 1/√x = x^(−1/2)."],
+  f: ["a^(1/n) = ⁿ√a", "a^(m/n) = (ⁿ√a)ᵐ", "a^(−m/n) = 1/(ⁿ√a)ᵐ"],
+  e: [["Evaluate 125^(2/3)", "∛125 = 5, then 5² = 25"], ["Evaluate 81^(−3/4)", "⁴√81 = 3, 3³ = 27, reciprocal: 1/27"], ["Write 1/(x√x) as a power of x", "x × x^(1/2) = x^(3/2), so 1/(x√x) = x^(−3/2)"]],
+  r: ["Don't multiply the base by the fraction: 64^(1/2) = 8, not 32.", "Negative index → reciprocal at the end.", "Check: 4^(3/2) = 8 because 2³ = 8."] });
+M("m6", 1, "64^(1/3) = ?", ["4", "8", "21⅓", "192"], 0, "The cube root of 64 is 4.");
+M("m6", 2, "81^(−3/4) = ?", ["−27", "1/27", "27", "−1/12"], 1, "⁴√81 = 3, 3³ = 27, and the negative index gives 1/27.");
+S("m6", 2, "Evaluate 125^(2/3).", ["25"], "∛125 = 5 and 5² = 25.");
+W("m6", 3, "exam", 3, "(a) Write 1/(x√x) in the form xⁿ. [1]\n(b) Solve 4^k = 32. [2]", "(a) x^(−3/2) [1]. (b) 2^(2k) = 2⁵ [1]; 2k = 5, k = 5/2 [1].");
+F("m6", "What does the denominator of a fractional index tell you?", "Which root to take, e.g. ^(1/3) is the cube root.");
+F("m6", "125^(2/3)", "Cube root 5, squared: 25.");
+F("m6", "√x as a power of x", "x^(1/2)");
+
+N("m7", { s: "Standard form writes a number as A × 10ⁿ, where 1 ≤ A < 10 and n is an integer. Large numbers have a positive n; numbers less than 1 have a negative n. To multiply or divide, deal with the A parts and the powers of 10 separately, then adjust so A is between 1 and 10.",
+  d: [["Coefficient", "The A part, at least 1 and less than 10."], ["Order of magnitude", "The power of 10: a quick idea of size."], ["Ordinary number", "A number written without a power of 10."]],
+  k: ["0.000 507 = 5.07 × 10⁻⁴.", "Adjust: 23 × 10⁵ = 2.3 × 10⁶ and 0.4 × 10⁻³ = 4 × 10⁻⁴.", "To add or subtract, use the same power of 10 first (or ordinary numbers).", "Compare sizes by the power first, then the coefficient."],
+  f: ["(a × 10ᵐ)(b × 10ⁿ) = ab × 10ᵐ⁺ⁿ", "(a × 10ᵐ) ÷ (b × 10ⁿ) = (a ÷ b) × 10ᵐ⁻ⁿ"],
+  e: [["(4 × 10⁶) × (6 × 10⁻²)", "24 × 10⁴ = 2.4 × 10⁵"], ["(1.2 × 10³) ÷ (4 × 10⁻⁵)", "0.3 × 10⁸ = 3 × 10⁷"], ["Order 3.1 × 10⁻², 2.9 × 10⁻¹, 9 × 10⁻³ from smallest", "9 × 10⁻³, 3.1 × 10⁻², 2.9 × 10⁻¹"]],
+  r: ["A must be at least 1: 0.3 × 10⁸ is not standard form.", "With negative powers, −2 is bigger than −3: 10⁻² > 10⁻³.", "Use the ×10ˣ (EXP) key on the calculator."] });
+M("m7", 1, "Which number is in standard form?", ["24 × 10³", "0.5 × 10⁻²", "7.1 × 10⁻⁵", "10 × 10⁴"], 2, "7.1 is between 1 and 10.");
+M("m7", 2, "(1.2 × 10³) ÷ (4 × 10⁻⁵) = ?", ["3 × 10⁷", "3 × 10⁻²", "0.3 × 10⁸", "4.8 × 10⁻²"], 0, "1.2 ÷ 4 = 0.3 and 10³⁻⁽⁻⁵⁾ = 10⁸; 0.3 × 10⁸ = 3 × 10⁷.");
+S("m7", 2, "Write 0.000 507 in standard form. (Type like 5.07x10^-4)", ["5.07x10^-4", "5.07×10^-4", "5.07×10⁻⁴"], "The point moves 4 places to the right: 5.07 × 10⁻⁴.");
+W("m7", 3, "exam", 3, "A dust particle has a mass of 7.5 × 10⁻¹⁰ kg.\n(a) Find the total mass of 4 × 10⁶ such particles, in standard form. [2]\n(b) Is this more or less than 1 gram? Show how you know. [1]", "(a) 7.5 × 4 = 30, so 30 × 10⁻⁴ [1] = 3 × 10⁻³ kg [1]. (b) 3 × 10⁻³ kg = 3 g, so more than 1 g [1].");
+F("m7", "Standard form rule for A", "1 ≤ A < 10");
+F("m7", "0.4 × 10⁻³ in standard form", "4 × 10⁻⁴");
+F("m7", "Which is bigger: 10⁻² or 10⁻³?", "10⁻² (0.01 is bigger than 0.001).");
+
+N("a1", { s: "Algebra uses letters for numbers that are unknown or can change. A term is a number, a letter or a product of them; an expression joins terms with + and −; an equation says two expressions are equal; a formula links quantities. When writing words as algebra, check which operation happens first.",
+  d: [["Coefficient", "The number in front of a letter, e.g. 7 in 7x."], ["Like terms", "Terms with exactly the same letters and powers, e.g. 3ab and −ab."], ["Formula", "A rule linking quantities, e.g. P = 2(l + w)."]],
+  k: ["'3 less than x' is x − 3, not 3 − x.", "'The square of (n + 1)' is (n + 1)²; 'n² + 1' squares only n.", "x² and x are not like terms.", "Put negatives in brackets when substituting: if x = −3, x² = (−3)² = 9."],
+  e: [["Write 'the product of p and q, decreased by 4'", "pq − 4"], ["If x = −3 and y = 2, find x² − 3xy", "9 − 3(−3)(2) = 9 + 18 = 27"], ["Simplify 5a²b − 2ab² + 3a²b", "8a²b − 2ab² (a²b and ab² are not like terms)"]],
+  r: ["Write numbers before letters: 3x, not x3.", "Brackets matter when substituting negatives.", "An identity (≡) is true for every value; an equation only for some."] });
+M("a1", 1, "'3 less than x' is written…", ["3 − x", "x − 3", "3x", "x ÷ 3"], 1, "Start with x and take 3 away.");
+M("a1", 2, "Which pair are like terms?", ["3ab and 3a", "x² and 2x", "−4pq and pq", "5y and 5"], 2, "Same letters with the same powers.");
+S("a1", 2, "If x = −3 and y = 2, find x² − 3xy.", ["27"], "9 − 3(−3)(2) = 9 + 18 = 27.");
+W("a1", 2, "struct", 3, "A rectangle is (2x + 3) cm long and x cm wide.\n(a) Write an expression for its perimeter in simplest form. [2]\n(b) Find the perimeter when x = 4. [1]", "(a) 2(2x + 3) + 2x [1] = 6x + 6 [1]. (b) 6(4) + 6 = 30 cm [1].");
+F("a1", "What is a term?", "A number, a letter or a product of them, e.g. 7x².");
+F("a1", "Expression or equation?", "An expression has no equals sign; an equation says two expressions are equal.");
+F("a1", "If x = −3, what is x²?", "9: square the whole bracket (−3)².");
+
+N("a2", { s: "Expanding removes brackets: multiply every term inside by the term outside. With two brackets, every term in the first multiplies every term in the second (the grid method keeps track), then collect like terms. Take extra care with a minus sign in front of a bracket.",
+  d: [["Expand", "Multiply out brackets."], ["Simplify", "Collect like terms after expanding."], ["Grid method", "A table that multiplies each term of one bracket by each term of the other."]],
+  k: ["−(x − 5) = −x + 5.", "(x + a)(x + b) = x² + (a + b)x + ab.", "For three brackets, expand two first, then multiply by the third.", "Check by putting x = 1 into both the question and your answer."],
+  f: ["a(b + c) = ab + ac", "(a + b)(c + d) = ac + ad + bc + bd"],
+  e: [["Expand and simplify 4(2x − 1) − 3(x − 5)", "8x − 4 − 3x + 15 = 5x + 11"], ["Expand (x − 6)(x + 2)", "x² + 2x − 6x − 12 = x² − 4x − 12"], ["Expand (2x + 5)(x − 3)", "2x² − 6x + 5x − 15 = 2x² − x − 15"]],
+  r: ["−3(x − 5) changes both signs: −3x + 15.", "Don't lose the middle terms.", "x × x = x², not 2x."] });
+M("a2", 1, "Expand 5(3 − 2y).", ["15 − 2y", "15 − 10y", "8 − 10y", "15 + 10y"], 1, "5 × 3 = 15 and 5 × (−2y) = −10y.");
+M("a2", 2, "(x − 6)(x + 2) = ?", ["x² − 12", "x² − 4x − 12", "x² + 4x − 12", "x² − 8x − 12"], 1, "x² + 2x − 6x − 12 = x² − 4x − 12.");
+S("a2", 2, "Expand and simplify 4(2x − 1) − 3(x − 5).", ["5x+11", "11+5x"], "8x − 4 − 3x + 15 = 5x + 11.");
+W("a2", 3, "exam", 3, "Expand and simplify (2x + 5)(x − 3) − x(x − 4).", "(2x + 5)(x − 3) = 2x² − x − 15 [1]; −x(x − 4) = −x² + 4x [1]; total x² + 3x − 15 [1].");
+F("a2", "−(x − 5)", "−x + 5");
+F("a2", "(x + a)(x + b)", "x² + (a + b)x + ab");
+F("a2", "How can you check an expansion?", "Substitute a number, e.g. x = 1, into both forms.");
+
+N("a3", { s: "An identity is true for every value of the variable. The three key identities are the two perfect squares, (a + b)² and (a − b)², and the difference of two squares, (a + b)(a − b). Use them to expand quickly, to factorise, and for mental arithmetic with numbers close to round numbers.",
+  d: [["Identity", "A statement true for all values, written with ≡."], ["Perfect square", "An expression such as a² + 2ab + b² = (a + b)²."], ["Difference of two squares", "a² − b² = (a + b)(a − b)."]],
+  k: ["(x + 5)² = x² + 10x + 25, not x² + 25.", "9x² − 4 = (3x + 2)(3x − 2).", "99² = (100 − 1)² = 10 000 − 200 + 1 = 9801.", "103 × 97 = (100 + 3)(100 − 3) = 10 000 − 9 = 9991."],
+  f: ["(a + b)² = a² + 2ab + b²", "(a − b)² = a² − 2ab + b²", "a² − b² = (a + b)(a − b)"],
+  e: [["Expand (2x − 3)²", "4x² − 12x + 9"], ["Factorise 25y² − 16", "(5y + 4)(5y − 4)"], ["Find 99² without a calculator", "(100 − 1)² = 10 000 − 200 + 1 = 9801"]],
+  r: ["The middle term 2ab is the part most often forgotten.", "a² + b² does not factorise into real brackets.", "Check a factorisation by expanding it again."] });
+M("a3", 1, "(x + 5)² = ?", ["x² + 25", "x² + 10x + 25", "x² + 5x + 25", "2x + 10"], 1, "a² + 2ab + b² with a = x, b = 5.");
+M("a3", 2, "Factorise 9x² − 4.", ["(9x + 2)(x − 2)", "(3x − 2)²", "(3x + 2)(3x − 2)", "(3x + 4)(3x − 1)"], 2, "Difference of two squares: (3x)² − 2².");
+S("a3", 2, "Use an identity to work out 103 × 97.", ["9991"], "(100 + 3)(100 − 3) = 10 000 − 9 = 9991.");
+W("a3", 3, "exam", 4, "(a) Expand (2x − 3)². [2]\n(b) Hence, or otherwise, show that (2x − 3)² − (2x + 3)² = −24x. [2]", "(a) 4x² − 12x + 9 [2]. (b) (2x + 3)² = 4x² + 12x + 9 [1]; subtracting leaves −24x [1].");
+F("a3", "(a − b)²", "a² − 2ab + b²");
+F("a3", "103 × 97 in your head", "(100 + 3)(100 − 3) = 10 000 − 9 = 9991");
+F("a3", "Does a² + b² factorise?", "No, not with real numbers.");
+
+N("a4", { s: "Changing the subject means getting one letter on its own. Undo the operations in reverse order, always doing the same thing to both sides. If the new subject appears twice, collect those terms on one side and factorise it out.",
+  d: [["Subject", "The letter on its own, e.g. v in v = u + at."], ["Inverse operation", "The operation that undoes another: + and −, × and ÷, squaring and square-rooting."], ["Factorise out", "Take a common letter outside a bracket: ax + bx = x(a + b)."]],
+  k: ["Square root last: A = πr² gives r = √(A/π).", "Clear fractions first by multiplying both sides.", "Subject twice: ax − b = cx → ax − cx = b → x(a − c) = b → x = b/(a − c).", "Check with numbers before and after rearranging."],
+  e: [["Make h the subject of V = (1/3)πr²h", "3V = πr²h, so h = 3V/(πr²)"], ["Make x the subject of y = √(x + 4)", "y² = x + 4, so x = y² − 4"], ["Make x the subject of ax + 3 = bx + 7", "ax − bx = 4, x(a − b) = 4, x = 4/(a − b)"]],
+  r: ["Do the same thing to the whole side, not just one term.", "For lengths, take the positive square root.", "Undo in reverse order: the last operation first."] });
+M("a4", 1, "Make w the subject of P = 2l + 2w.", ["w = P − 2l", "w = (P − 2l)/2", "w = 2(P − l)", "w = P/2 − 2l"], 1, "Subtract 2l, then divide everything by 2.");
+M("a4", 2, "Make x the subject of y = √(x + 4).", ["x = √y − 4", "x = y² − 4", "x = y² + 4", "x = (y − 4)²"], 1, "Square both sides, then subtract 4.");
+S("a4", 3, "Make x the subject of ax + 3 = bx + 7.", ["4/(a-b)", "x=4/(a-b)"], "ax − bx = 4, so x(a − b) = 4 and x = 4/(a − b).");
+W("a4", 3, "exam", 3, "(a) Make h the subject of V = (1/3)πr²h. [2]\n(b) Find h when V = 66 and r = 3, using π = 22/7. [1]", "(a) 3V = πr²h [1]; h = 3V/(πr²) [1]. (b) h = 198 ÷ (22/7 × 9) = 198 ÷ 198/7 = 7 [1].");
+F("a4", "First step for y = (x + 2)/5 → x = ?", "Multiply both sides by 5: 5y = x + 2.");
+F("a4", "The subject appears twice. What do you do?", "Collect those terms on one side, then factorise it out.");
+F("a4", "A = πr², so r = ?", "r = √(A/π)");
+
+N("a5", { s: "Solve a linear equation by doing the same operation to both sides until x is alone. Inequalities work the same way with one extra rule: multiplying or dividing by a negative number flips the inequality sign. With fractions, multiply every term by the common denominator first.",
+  d: [["Solution", "The value, or set of values, that makes the statement true."], ["Inequality signs", "< less than, ≤ less than or equal to, > greater than, ≥ greater than or equal to."], ["Double inequality", "Two conditions at once, e.g. −1 < 2x + 3 ≤ 9."]],
+  k: ["Expand brackets before collecting terms.", "−2x > 8 gives x < −4 (the sign flips).", "In a double inequality, do each step to all three parts.", "Check by substituting your answer."],
+  e: [["Solve 3(2x − 1) = 4x + 9", "6x − 3 = 4x + 9, 2x = 12, x = 6"], ["Solve x/4 + 2 = 7", "x/4 = 5, x = 20"], ["Solve −1 < 2x + 3 ≤ 9", "−4 < 2x ≤ 6, so −2 < x ≤ 3"]],
+  r: ["Flip the sign only when multiplying or dividing by a negative.", "When clearing fractions, multiply every term, including the right-hand side.", "For integer answers, read < and ≤ carefully at each end."] });
+M("a5", 1, "Solve 3(2x − 1) = 4x + 9.", ["x = 3", "x = 6", "x = 5", "x = 4"], 1, "6x − 3 = 4x + 9, so 2x = 12.");
+M("a5", 2, "Solve −2x > 8.", ["x > −4", "x < −4", "x > 4", "x < 4"], 1, "Dividing by −2 flips the sign.");
+S("a5", 2, "Solve x/4 + 2 = 7.", ["20"], "x/4 = 5, so x = 20.");
+W("a5", 3, "exam", 3, "Solve −1 < 2x + 3 ≤ 9 and list the integer values of x.", "−4 < 2x ≤ 6 [1]; −2 < x ≤ 3 [1]; integers −1, 0, 1, 2, 3 [1].");
+F("a5", "When does the inequality sign flip?", "When you multiply or divide both sides by a negative number.");
+F("a5", "Solve x/4 + 2 = 7", "x = 20");
+F("a5", "Rule for a double inequality", "Apply each step to all three parts.");
+
+N("a6", { s: "A number line shows every value that satisfies an inequality. A filled circle means the end value is included (≤ or ≥); an open circle means it is not (< or >). An arrow shows the values carry on; two circles joined by a line show values between two ends.",
+  d: [["Filled circle", "The number is included."], ["Open circle", "The number is not included."], ["Bounded inequality", "Has two ends, e.g. −3 ≤ x < 2, drawn as a segment."]],
+  k: ["x < 1: open circle at 1, arrow to the left.", "−3 ≤ x < 2: filled at −3, open at 2, joined.", "Solve the inequality first, then draw it.", "If only integers are wanted, mark dots, not a joined line."],
+  e: [["Describe how to show x > −2", "Open circle at −2 with an arrow to the right"], ["A line shows a filled circle at −4 and an open circle at 1, joined. Write the inequality.", "−4 ≤ x < 1"], ["Show the solution of 3x − 1 ≥ 8", "3x ≥ 9, x ≥ 3: filled circle at 3, arrow to the right"]],
+  r: ["Open or filled is worth a mark: check the sign.", "'Greater than' points right.", "With two ends, write x in the middle."] });
+M("a6", 1, "An open circle at 1 with an arrow to the left shows…", ["x ≤ 1", "x < 1", "x > 1", "x ≥ 1"], 1, "Open means 1 is not included; left means smaller values.");
+M("a6", 2, "An open circle at −4 joined to a filled circle at 1 shows…", ["−4 ≤ x < 1", "−4 < x < 1", "−4 ≤ x ≤ 1", "−4 < x ≤ 1"], 3, "−4 is not included, 1 is.");
+S("a6", 2, "Solve 3x − 1 ≥ 8. (Type like x>=3)", ["x>=3", "x≥3", "3<=x", "3≤x"], "3x ≥ 9, so x ≥ 3.");
+W("a6", 2, "struct", 3, "(a) Solve 5 − 2x < 11. [2]\n(b) Describe how you would show your answer on a number line. [1]", "(a) −2x < 6 [1]; x > −3 [1]. (b) Open circle at −3 with an arrow to the right [1].");
+F("a6", "Filled or open circle for ≤?", "Filled: the number is included.");
+F("a6", "x > −2 on a number line", "Open circle at −2, arrow to the right.");
+F("a6", "Drawing a two-ended inequality", "Two circles joined by a line segment.");
+
+N("g1", { s: "The exterior angles of any polygon add up to 360°, and each interior angle and its exterior angle add to 180°. The interior angles of an n-sided polygon add up to (n − 2) × 180°, because it splits into n − 2 triangles. In a regular polygon every angle is the same.",
+  d: [["Regular polygon", "All sides and all angles are equal."], ["Exterior angle", "The angle between one side and the next side extended."], ["Convex polygon", "Every interior angle is less than 180°."]],
+  k: ["Pentagon: angle sum 540°, regular interior angle 108°.", "Decagon: angle sum 1440°, regular interior angle 144°.", "Sides of a regular polygon = 360° ÷ exterior angle.", "If 360 ÷ exterior angle is not a whole number, no such regular polygon exists."],
+  f: ["Sum of interior angles = (n − 2) × 180°", "Exterior angle of a regular polygon = 360° ÷ n", "Interior + exterior = 180°"],
+  e: [["Find each interior angle of a regular decagon", "Exterior = 360 ÷ 10 = 36°, interior = 180 − 36 = 144°"], ["A pentagon has angles 100°, 120°, 95°, 110° and x. Find x.", "Sum = 540°, x = 540 − 425 = 115°"], ["Can a regular polygon have interior angles of 130°?", "Exterior = 50°, 360 ÷ 50 = 7.2: not whole, so no"]],
+  r: ["For regular polygons, go via the exterior angle: it's quicker.", "n must be a whole number.", "The sum formula uses n − 2, not n."] });
+M("g1", 1, "What is the sum of the interior angles of a pentagon?", ["360°", "540°", "720°", "900°"], 1, "(5 − 2) × 180 = 540°.");
+M("g1", 2, "Can a regular polygon have interior angles of 130°?", ["Yes, 7 sides", "Yes, 9 sides", "No: 360 ÷ 50 is not a whole number", "No: angles must be acute"], 2, "The exterior angle would be 50°, giving 7.2 sides.");
+S("g1", 2, "Find each interior angle of a regular decagon (degrees).", ["144"], "Exterior 36°, interior 180 − 36 = 144°.");
+W("g1", 3, "exam", 3, "A pentagon has angles 100°, 120°, 95°, 110° and x°.\n(a) Find the sum of the interior angles of a pentagon. [1]\n(b) Find x. [1]\n(c) Find the exterior angle at the vertex where the angle is x°. [1]", "(a) 540° [1]. (b) x = 540 − 425 = 115 [1]. (c) 180 − 115 = 65° [1].");
+F("g1", "Sum of the exterior angles of any polygon", "360°");
+F("g1", "Interior angle of a regular decagon", "144°");
+F("g1", "Number of sides from the exterior angle", "n = 360° ÷ exterior angle");
+
+N("g2", { s: "Angles in a triangle add to 180° and in a quadrilateral to 360°. Learn the special quadrilaterals as a family, by their sides, angles, diagonals and symmetry: a square is a special rectangle and a special rhombus, and rectangles and rhombuses are special parallelograms.",
+  d: [["Kite", "Two pairs of equal adjacent sides; the diagonals cross at 90° and one bisects the other."], ["Trapezium", "Exactly one pair of parallel sides."], ["Exterior angle of a triangle", "Equals the sum of the two interior angles opposite it."]],
+  k: ["Rhombus: all sides equal, diagonals bisect each other at 90°.", "Rectangle: diagonals are equal and bisect each other.", "Parallelogram: opposite angles equal; neighbouring angles add to 180°.", "Isosceles trapezium: one line of symmetry and equal base angles."],
+  e: [["A triangle has angles x, 2x and 3x. Find them.", "6x = 180, x = 30: angles 30°, 60°, 90°"], ["An exterior angle of a triangle is 125°; one opposite interior angle is 70°. Find the other.", "125 − 70 = 55°"], ["Trapezium ABCD with AB ∥ DC and angle A = 75°. Find angle D.", "Co-interior angles: 180 − 75 = 105°"]],
+  r: ["Give a reason for each angle, e.g. 'angles in a triangle add to 180°'.", "A square counts as both a rectangle and a rhombus.", "Only kites, rhombuses and squares have perpendicular diagonals."] });
+M("g2", 1, "Which shape has exactly one pair of parallel sides?", ["Parallelogram", "Kite", "Trapezium", "Rhombus"], 2, "That is the definition of a trapezium.");
+M("g2", 2, "Which is true for every rectangle?", ["Its diagonals cross at 90°", "Its diagonals are equal", "All its sides are equal", "It has 4 lines of symmetry"], 1, "Equal diagonals that bisect each other.");
+S("g2", 2, "A triangle has angles x, 2x and 3x. Find x in degrees.", ["30"], "6x = 180, so x = 30.");
+W("g2", 3, "exam", 3, "ABCD is a trapezium with AB parallel to DC. Angle DAB = 75° and angle ABC = 110°.\nFind angle ADC and angle BCD, giving a reason for each. [3]", "ADC = 180 − 75 = 105° [1]; BCD = 180 − 110 = 70° [1]; reason: co-interior angles between parallel lines add to 180° [1].");
+F("g2", "Exterior angle of a triangle", "Equals the sum of the two opposite interior angles.");
+F("g2", "Which quadrilaterals have perpendicular diagonals?", "Square, rhombus and kite.");
+F("g2", "Trapezium", "Exactly one pair of parallel sides.");
+
+N("g3", { s: "In a right-angled triangle, the square on the hypotenuse equals the sum of the squares on the other two sides. Square, add, then square-root to find the hypotenuse; square, subtract, then square-root to find a shorter side. The converse tests whether a triangle is right-angled.",
+  d: [["Hypotenuse", "The longest side, opposite the right angle."], ["Pythagorean triple", "Whole numbers that fit, e.g. 3-4-5, 5-12-13, 8-15-17, 7-24-25."], ["Converse", "If a² + b² = c², the angle opposite c is 90°."]],
+  k: ["Multiples of triples work too: 6-8-10, 9-12-15.", "A 9 × 12 rectangle has a 15 diagonal.", "Distance between (1, 2) and (7, 10) = √(6² + 8²) = 10.", "Leave exact answers as surds when asked, e.g. √45 = 3√5."],
+  f: ["c² = a² + b²", "a = √(c² − b²)", "Distance = √((x₂ − x₁)² + (y₂ − y₁)²)"],
+  e: [["Find the diagonal of a 9 cm by 12 cm rectangle", "√(81 + 144) = √225 = 15 cm"], ["Find the distance between (1, 2) and (7, 10)", "√(36 + 64) = √100 = 10"], ["An isosceles triangle has equal sides 13 cm and base 10 cm. Find its height.", "Half the base is 5: h = √(169 − 25) = 12 cm"]],
+  r: ["Find the hypotenuse first.", "Subtract when finding a shorter side.", "Round only at the very end."] });
+M("g3", 1, "Which set is a Pythagorean triple?", ["4, 5, 6", "8, 15, 17", "5, 10, 13", "6, 7, 9"], 1, "64 + 225 = 289 = 17².");
+M("g3", 2, "What is the distance between (1, 2) and (7, 10)?", ["8", "10", "14", "√52"], 1, "√(6² + 8²) = 10.");
+S("g3", 2, "An isosceles triangle has equal sides of 13 cm and a base of 10 cm. Find its height in cm.", ["12"], "√(13² − 5²) = √144 = 12.");
+W("g3", 3, "exam", 4, "A rectangular field is 9 m by 12 m.\n(a) Find the length of its diagonal. [2]\n(b) How much shorter is walking along the diagonal than walking along two sides? [2]", "(a) √(81 + 144) [1] = 15 m [1]. (b) 9 + 12 = 21 m [1]; 21 − 15 = 6 m shorter [1].");
+F("g3", "Four Pythagorean triples", "3-4-5, 5-12-13, 8-15-17, 7-24-25");
+F("g3", "Distance between two points", "√((x₂ − x₁)² + (y₂ − y₁)²)");
+F("g3", "Finding a shorter side", "Square, subtract, square-root.");
+
+N("g4", { s: "A bearing is a direction measured clockwise from north, always written with three figures. To find the back bearing (the return direction), add 180° if the bearing is under 180°, otherwise subtract 180°. Many bearings problems become right-angled triangles, solved with Pythagoras.",
+  d: [["Three-figure bearing", "Always three digits, e.g. 045°, 270°."], ["Back bearing", "The bearing for the return journey: the original ± 180°."], ["Compass points", "N 000°, E 090°, S 180°, W 270°."]],
+  k: ["NE = 045°, SE = 135°, SW = 225°, NW = 315°.", "Draw a north line at every point you measure from.", "Parallel north lines create alternate and co-interior angles.", "'Bearing of B from A': stand at A, face north, turn clockwise to B."],
+  e: [["The bearing of A from B is 250°. Find the bearing of B from A.", "250 − 180 = 070°"], ["A plane flies 30 km north, then 40 km east. How far is it from its start?", "√(900 + 1600) = 50 km"], ["Write south-west as a bearing", "225°"]],
+  r: ["Measure clockwise from north at the 'from' point.", "Write 070°, not 70°.", "A back bearing differs by exactly 180°."] });
+M("g4", 1, "The three-figure bearing of south-east is…", ["045°", "135°", "225°", "315°"], 1, "Halfway between east (090°) and south (180°).");
+M("g4", 2, "The bearing of A from B is 250°. The bearing of B from A is…", ["070°", "110°", "290°", "430°"], 0, "250 − 180 = 070°.");
+S("g4", 2, "A plane flies 30 km north and then 40 km east. How far is it from its starting point, in km?", ["50"], "√(30² + 40²) = 50.");
+W("g4", 2, "struct", 3, "Town T is 8 km due east of town S. Town R is 6 km due north of S.\n(a) Find the distance RT. [2]\n(b) Write down the bearing of T from S. [1]", "(a) √(64 + 36) = √100 [1] = 10 km [1]. (b) 090° [1].");
+F("g4", "Three rules for bearings", "Clockwise, from north, three figures.");
+F("g4", "South-west as a bearing", "225°");
+F("g4", "Back bearing of 250°", "070°");
+
+N("f1", { s: "A mapping diagram draws arrows from inputs (left oval) to outputs (right oval). A relation is a function only if every input has exactly one arrow leaving it. Outputs can receive several arrows, but one input pointing to two outputs is not allowed.",
+  d: [["Relation", "Any set of pairings between inputs and outputs."], ["Image", "The output that an input maps to."], ["One-to-one mapping", "Each output comes from exactly one input."]],
+  k: ["Many-to-one, such as x ↦ x², is still a function.", "One-to-many, such as x ↦ ±√x, is not a function.", "An input with no arrow means the rule isn't defined there.", "A table of values shows the same information as arrows."],
+  e: [["Map {−1, 0, 1, 2} with x ↦ x²", "−1→1, 0→0, 1→1, 2→4: many-to-one, still a function"], ["Is {1→3, 2→5, 2→7} a function?", "No: the input 2 has two outputs"], ["f: x ↦ 10 − 3x. Find the image of 4.", "10 − 12 = −2"]],
+  r: ["Check the arrows leaving each input, not the arrows arriving.", "'Image' means output.", "x ↦ x² sends both 2 and −2 to 4, and that's allowed."] });
+M("f1", 1, "Which mapping is a function?", ["1→3, 2→5, 2→7", "a→1, a→2", "x→x² for x = −1, 0, 1", "4→2, 4→−2"], 2, "Each input has exactly one output (two inputs share the output 1, which is fine).");
+M("f1", 2, "x ↦ x² on {−1, 0, 1, 2} is…", ["one-to-one", "many-to-one", "one-to-many", "not a function"], 1, "−1 and 1 both map to 1.");
+S("f1", 1, "f: x ↦ 10 − 3x. Find the image of 4.", ["-2"], "10 − 3 × 4 = −2.");
+W("f1", 2, "struct", 3, "A mapping sends 1 → 4, 2 → 7 and 3 → 10.\n(a) Find the rule in the form x ↦ ax + b. [2]\n(b) Which input maps to 31? [1]", "(a) Outputs go up by 3, so x ↦ 3x + 1 [2]. (b) 3x + 1 = 31, x = 10 [1].");
+F("f1", "When is a relation a function?", "When every input has exactly one output.");
+F("f1", "Is many-to-one allowed in a function?", "Yes.");
+F("f1", "What is the 'image' of x?", "Its output, f(x).");
+
+N("f2", { s: "The domain is the set of inputs a function may take; the range is the set of outputs it actually produces. Leave out inputs that break the rule, such as dividing by zero or square-rooting a negative. For the range, think about the smallest and largest outputs possible.",
+  d: [["Domain", "All the allowed inputs."], ["Range", "All the outputs produced from the domain."], ["Codomain", "The set the outputs come from; the range is part of it."]],
+  k: ["h(x) = √(x − 3) needs x ≥ 3.", "k(x) = 5/(2x + 1) must leave out x = −1/2.", "f(x) = x² + 1 for all real x has range f(x) ≥ 1.", "For a list of inputs, just work out every output."],
+  e: [["Domain of h(x) = √(x − 3)", "x − 3 ≥ 0, so x ≥ 3"], ["Range of f(x) = x² + 1 for all real x", "x² ≥ 0, so f(x) ≥ 1"], ["f(x) = 2x + 5 with domain −1 ≤ x ≤ 3. Find the range.", "f(−1) = 3 and f(3) = 11, so 3 ≤ f(x) ≤ 11"]],
+  r: ["Square roots need ≥ 0 inside; fractions need a non-zero denominator.", "Write the range with f(x) or y, the domain with x.", "For x², the smallest output is at x = 0, not at the smallest x."] });
+M("f2", 1, "Which x is NOT in the domain of k(x) = 5/(2x + 1)?", ["0", "−1/2", "1/2", "−1"], 1, "2x + 1 = 0 when x = −1/2.");
+M("f2", 2, "What is the range of f(x) = x² + 1 for all real x?", ["f(x) ≥ 0", "f(x) ≥ 1", "f(x) > 1", "All real numbers"], 1, "x² is never negative, so f(x) is at least 1.");
+S("f2", 2, "f(x) = 2x + 5 with domain −1 ≤ x ≤ 3. What is the largest value in the range?", ["11"], "f(3) = 11.");
+W("f2", 3, "struct", 3, "g(x) = √(x − 3).\n(a) State the domain of g. [1]\n(b) Find g(12). [1]\n(c) State the range of g. [1]", "(a) x ≥ 3 [1]. (b) √9 = 3 [1]. (c) g(x) ≥ 0 [1].");
+F("f2", "Domain of √(x − 3)", "x ≥ 3");
+F("f2", "Domain or range?", "Domain: the inputs. Range: the outputs.");
+F("f2", "Range of x² + 1 (all real x)", "f(x) ≥ 1");
+
+N("f3", { s: "A graph shows a function if every vertical line crosses it at most once, because then each x has only one y. If some vertical line crosses twice or more, one input has several outputs, so it is not a function. Horizontal lines play no part in this test.",
+  d: [["Vertical line test", "Imagine vertical lines across the graph: more than one crossing anywhere means it is not a function."], ["Circle", "x² + y² = r²: fails the test."], ["Horizontal line test", "Checks whether a function is one-to-one, not whether it is a function."]],
+  k: ["Straight lines y = mx + c pass; vertical lines x = k fail.", "y = x² passes; the sideways parabola x = y² fails.", "y = |x| (a V shape) passes.", "A circle fails: x = 0 gives y = r and y = −r."],
+  e: [["Does y = |x| pass?", "Yes: every vertical line meets the V once"], ["Does x = 2 pass?", "No: the graph is a vertical line itself, so x = 2 has infinitely many y values"], ["Does y = 1/x pass?", "Yes: each x ≠ 0 gives exactly one y"]],
+  r: ["Use vertical lines, not horizontal ones.", "To show a graph fails, name an x with two y values.", "One crossing everywhere means it is a function."] });
+M("f3", 1, "Which graph passes the vertical line test?", ["x = 2", "x² + y² = 9", "y = |x|", "x = y²"], 2, "The V shape is crossed once by every vertical line.");
+M("f3", 2, "The horizontal line test checks whether a function is…", ["a function", "one-to-one", "linear", "continuous"], 1, "Each output has only one input if every horizontal line crosses at most once.");
+S("f3", 1, "How many times does the vertical line x = 0 cross the circle x² + y² = 16?", ["2", "two"], "At (0, 4) and (0, −4).");
+W("f3", 2, "struct", 2, "Use the vertical line test to explain why the circle x² + y² = 16 is not the graph of a function.", "The line x = 0 crosses it at (0, 4) and (0, −4) [1]; one input has two outputs, so it is not a function [1].");
+F("f3", "Is a vertical line x = k a function?", "No.");
+F("f3", "Is y = |x| a function?", "Yes: the V shape passes the vertical line test.");
+F("f3", "What does the horizontal line test check?", "Whether a function is one-to-one.");
+
+N("f4", { s: "Functions can be sorted by their rule (constant, linear, quadratic, cubic) or by how inputs match outputs (one-to-one, many-to-one, onto). A constant function gives the same output every time; linear functions have degree 1, quadratics degree 2 and cubics degree 3.",
+  d: [["One-to-one", "Different inputs always give different outputs."], ["Many-to-one", "Two or more inputs can share an output."], ["Onto", "Every element of the codomain is an output."]],
+  k: ["f(x) = 3 is constant: its graph is a horizontal line.", "f(x) = 2x − 7 is linear and one-to-one.", "f(x) = x² − 4 is quadratic and many-to-one, since f(2) = f(−2).", "f(x) = x³ is cubic and one-to-one."],
+  e: [["Classify f(x) = 4 − x²", "Quadratic and many-to-one: f(1) = f(−1) = 3"], ["Classify g(x) = 7", "Constant and many-to-one"], ["Is h(x) = 2x − 7 one-to-one?", "Yes: a straight line that isn't horizontal"]],
+  r: ["Degree = the highest power of x.", "To prove many-to-one, give two inputs with the same output.", "A constant function is many-to-one."] });
+M("f4", 1, "f(x) = 2x − 7 is…", ["constant", "linear", "quadratic", "cubic"], 1, "The highest power of x is 1.");
+M("f4", 2, "Which function is one-to-one?", ["f(x) = x²", "f(x) = 7", "f(x) = x³", "f(x) = 4 − x²"], 2, "Different inputs give different cubes.");
+S("f4", 2, "f(x) = x² − 4. Which other input gives the same output as x = 3?", ["-3"], "f(3) = f(−3) = 5.");
+W("f4", 3, "struct", 3, "f(x) = 4 − x².\n(a) Name the type of function by its degree. [1]\n(b) Show that f is many-to-one. [2]", "(a) Quadratic [1]. (b) f(1) = 3 and f(−1) = 3 [1]; two inputs give the same output [1].");
+F("f4", "Graph of a constant function", "A horizontal line.");
+F("f4", "One-to-one means…", "Different inputs give different outputs.");
+F("f4", "Degree of x³ + 2x", "3 (cubic)");
+
+N("f5", { s: "f(x) is read 'f of x' and means the output of f when the input is x. Replace every x in the rule with whatever is in the brackets. To solve f(x) = k, set the rule equal to k and solve the equation.",
+  d: [["f(x)", "The output of the function f for the input x."], ["Substitution", "Replacing x with a number or an expression."], ["Solving f(x) = k", "Finding the input that gives the output k."]],
+  k: ["f(x) = 5 − 2x gives f(−3) = 5 + 6 = 11.", "f(2x) means put 2x in place of x: 5 − 4x.", "f(x) + 2 adds 2 to the output; f(x + 2) changes the input.", "Use brackets when substituting negatives."],
+  e: [["f(x) = 5 − 2x. Find f(−3).", "5 − 2(−3) = 11"], ["g(x) = x² + 1. Find g(2a).", "(2a)² + 1 = 4a² + 1"], ["f(x) = 5 − 2x. Solve f(x) = 13.", "5 − 2x = 13, so x = −4"]],
+  r: ["f(x) does not mean f × x.", "Replace every x.", "f(a) + 1 is not the same as f(a + 1)."] });
+M("f5", 1, "f(x) = 5 − 2x. f(−3) = ?", ["−1", "11", "1", "−11"], 1, "5 − 2(−3) = 5 + 6.");
+M("f5", 2, "g(x) = x² + 1. g(2a) = ?", ["2a² + 1", "4a² + 1", "4a + 1", "2a² + 2"], 1, "(2a)² = 4a².");
+S("f5", 2, "f(x) = 5 − 2x. Solve f(x) = 13.", ["-4"], "5 − 2x = 13, so −2x = 8 and x = −4.");
+W("f5", 3, "struct", 3, "h(x) = 3x − 2.\n(a) Find h(4). [1]\n(b) Find h(x + 1) in simplest form. [1]\n(c) Solve h(x) = h(4) − 9. [1]", "(a) 10 [1]. (b) 3x + 1 [1]. (c) 3x − 2 = 1, x = 1 [1].");
+F("f5", "f(x) = 5 − 2x. f(−3) = ?", "11");
+F("f5", "f(x) + 2 or f(x + 2)?", "The first changes the output, the second changes the input.");
+F("f5", "How do you solve f(x) = k?", "Set the rule equal to k and solve.");
+
+N("f6", { s: "A composite function applies one function and then another. gf(x) means do f first, then g: read from the right, so the function next to x acts first. Find gf(x) by putting the whole expression f(x) into g.",
+  d: [["Composite function", "A function made by applying one function to the output of another."], ["gf(x)", "g(f(x)): f first, then g."], ["ff(x)", "Apply f twice."]],
+  k: ["f(x) = x + 3, g(x) = 2x: gf(x) = 2x + 6 but fg(x) = 2x + 3.", "With a number: gf(4) = g(f(4)) = g(7) = 14.", "gf and fg are usually different.", "Put the inner expression in brackets when you substitute."],
+  e: [["f(x) = x + 3, g(x) = 2x. Find gf(4).", "f(4) = 7, g(7) = 14"], ["f(x) = 3x − 1, g(x) = x². Find fg(x).", "f(x²) = 3x² − 1"], ["f(x) = 2x − 5. Find ff(x).", "2(2x − 5) − 5 = 4x − 15"]],
+  r: ["The right-hand function acts first.", "Put the whole inner expression in brackets.", "Don't assume gf = fg."] });
+M("f6", 1, "f(x) = x + 3 and g(x) = 2x. gf(4) = ?", ["11", "14", "10", "8"], 1, "f(4) = 7, then g(7) = 14.");
+M("f6", 2, "f(x) = 3x − 1 and g(x) = x². fg(x) = ?", ["(3x − 1)²", "3x² − 1", "9x² − 1", "3x² − 3"], 1, "g first gives x², then f gives 3x² − 1.");
+S("f6", 2, "f(x) = 2x − 5. Find ff(3).", ["-3"], "f(3) = 1, then f(1) = −3.");
+W("f6", 3, "exam", 4, "f(x) = 2x − 5 and g(x) = x² + 1.\n(a) Find ff(x). [2]\n(b) Solve gf(x) = 10. [2]", "(a) 2(2x − 5) − 5 [1] = 4x − 15 [1]. (b) (2x − 5)² + 1 = 10, so (2x − 5)² = 9 [1]; 2x − 5 = ±3, x = 4 or x = 1 [1].");
+F("f6", "gf(x): which function acts first?", "f first, then g.");
+F("f6", "f(x) = 2x − 5. ff(x) = ?", "4x − 15");
+F("f6", "Is gf always equal to fg?", "No, usually they are different.");
+/* ---------- Science ---------- */
+N("s1", { s: "The periodic table is arranged by atomic number. The group number tells you how many electrons are in the outer shell (for groups I to VII), and the period number tells you how many shells there are. Valency is the number of electrons an atom gains, loses or shares to get a full outer shell.",
+  d: [["Period", "A horizontal row; every element in it has the same number of electron shells."], ["Group", "A vertical column; its elements have the same number of outer electrons and react in similar ways."], ["Noble gases (Group 0)", "Full outer shells, so they are unreactive and have valency 0."]],
+  k: ["Read group and period from the arrangement: 2,8,7 → 3 shells (period 3), 7 outer electrons (Group VII): chlorine.", "Atoms with 1–3 outer electrons usually lose them; atoms with 5–7 usually gain electrons.", "Valency of a group V element is 3 because it needs 3 more electrons, not because it has 3.", "Calcium (20) is 2,8,8,2: Group II, period 4."],
+  e: [["Element X is 2,8,3. Give its group, period and valency.", "Group III, period 3, valency 3 (aluminium)"], ["Why is argon (2,8,8) unreactive?", "Its outer shell is full, so it does not need to gain, lose or share electrons"], ["Which is more metallic, Na or Cl? Why?", "Na: it is on the left of period 3 and loses its single outer electron easily"]],
+  r: ["Group = outer electrons; period = number of shells.", "Valency for groups V–VII = 8 − group number.", "Write arrangements with commas: 2,8,1."] });
+M("s1", 1, "An atom has the arrangement 2,8,3. Which period is it in?", ["2", "3", "8", "13"], 1, "Three shells, so period 3.");
+M("s1", 2, "Why does nitrogen (group V) have a valency of 3?", ["It has 3 shells", "It has 3 outer electrons", "It needs 3 more electrons to fill its outer shell", "It loses 3 electrons"], 2, "5 outer electrons + 3 = 8.");
+S("s1", 2, "Give the electron arrangement of calcium (atomic number 20), e.g. 2,8,1.", ["2,8,8,2", "2.8.8.2", "2 8 8 2"], "20 electrons: 2 + 8 + 8 + 2.");
+W("s1", 3, "struct", 4, "Element Q has atomic number 17.\n(a) Write its electron arrangement. [1]\n(b) State its group and period. [2]\n(c) State its valency and explain your answer. [1]", "(a) 2,8,7 [1]. (b) Group VII [1], period 3 [1]. (c) Valency 1: it needs one more electron to fill its outer shell [1].");
+F("s1", "What does the period number tell you?", "The number of electron shells.");
+F("s1", "Valency of a Group VI element", "2 (it needs 2 more electrons).");
+F("s1", "Calcium's electron arrangement", "2,8,8,2");
+
+N("s2", { s: "Elements in a group react in similar ways, but their reactivity changes steadily down the group. Group I metals get more reactive going down because the outer electron is further from the nucleus and is lost more easily. Group VII halogens get less reactive going down because the extra shells make it harder to attract an electron.",
+  d: [["Alkali metals", "Group I: soft, very reactive metals that form alkaline hydroxides with water."], ["Halogens", "Group VII: non-metals made of two-atom molecules such as Cl₂."], ["Displacement", "A more reactive halogen pushes a less reactive one out of its compound."]],
+  k: ["Lithium fizzes steadily, sodium melts into a ball, potassium bursts into a lilac flame.", "Metal + water → metal hydroxide + hydrogen.", "Chlorine displaces bromine and iodine; bromine displaces only iodine.", "Halogen states at room temperature: chlorine gas, bromine liquid, iodine solid."],
+  e: [["Write the word equation for potassium and water", "potassium + water → potassium hydroxide + hydrogen"], ["Will bromine water react with potassium iodide?", "Yes: bromine is more reactive than iodine, so iodine is displaced (the solution turns brown)"], ["Predict the state and colour of astatine (below iodine)", "A dark (black) solid"]],
+  r: ["Group I: reactivity increases down; Group VII: it decreases down.", "Universal indicator turns purple in the solution left after a Group I metal reacts with water: it is alkaline.", "Only a more reactive halogen displaces a less reactive one."] });
+M("s2", 1, "Which halogen is a liquid at room temperature?", ["Chlorine", "Bromine", "Iodine", "Fluorine"], 1, "Bromine is a red-brown liquid.");
+M("s2", 2, "Which mixture would react?", ["Iodine + sodium bromide", "Bromine + sodium chloride", "Chlorine + potassium iodide", "Iodine + potassium chloride"], 2, "Chlorine is more reactive than iodine, so it displaces it.");
+S("s2", 2, "Name the gas given off when potassium reacts with water.", ["hydrogen", "H2", "H₂"], "Metal + water → metal hydroxide + hydrogen.");
+W("s2", 3, "exam", 4, "Lithium, sodium and potassium are placed in water.\n(a) Describe one observation for potassium. [1]\n(b) Write a word equation for sodium reacting with water. [1]\n(c) Explain why potassium reacts more vigorously than lithium. [2]", "(a) e.g. lilac flame / moves quickly on the surface / fizzes violently [1]. (b) sodium + water → sodium hydroxide + hydrogen [1]. (c) Potassium's outer electron is further from the nucleus (more shells) [1], so it is held less strongly and lost more easily [1].");
+F("s2", "Group I reactivity trend", "Increases down the group.");
+F("s2", "Group VII reactivity trend", "Decreases down the group.");
+F("s2", "Chlorine + potassium iodide", "Chlorine displaces iodine: potassium chloride + iodine (brown).");
+
+N("s3", { s: "Atoms become ions by losing or gaining electrons so that they have a full outer shell. Losing electrons leaves more protons than electrons, so the ion is positive; gaining electrons makes it negative. The size of the charge equals the number of electrons moved.",
+  d: [["Ion", "A charged particle formed when an atom loses or gains electrons."], ["Cation", "A positive ion, usually a metal."], ["Anion", "A negative ion, usually a non-metal; names end in -ide."]],
+  k: ["Al (2,8,3) loses 3 electrons → Al³⁺ (2,8).", "S (2,8,6) gains 2 electrons → S²⁻ (2,8,8).", "Na⁺, Mg²⁺ and Al³⁺ all have the arrangement 2,8.", "Protons never change when an ion forms: only electrons move."],
+  e: [["Lithium is 2,1. What ion does it form and what is its arrangement?", "Li⁺, arrangement 2"], ["A particle has 12 protons and 10 electrons. What is it?", "Mg²⁺: 2 more protons than electrons"], ["Name the ion formed from nitrogen", "Nitride, N³⁻"]],
+  r: ["Charge = protons − electrons.", "Metals lose electrons; non-metals gain them.", "Write the charge as a superscript with the number first: Ca²⁺."] });
+M("s3", 1, "A particle has 17 protons and 18 electrons. It is…", ["Cl", "Cl⁺", "Cl⁻", "Ar"], 2, "One extra electron gives a charge of −1.");
+M("s3", 2, "Which ions have the same electron arrangement as neon (2,8)?", ["Na⁺ and Cl⁻", "Mg²⁺ and O²⁻", "K⁺ and S²⁻", "Li⁺ and F⁻"], 1, "Both have 10 electrons: 2,8.");
+S("s3", 2, "What ion does aluminium (2,8,3) form? (e.g. Na+)", ["Al3+", "Al³⁺", "Al+3"], "It loses its 3 outer electrons.");
+W("s3", 3, "struct", 3, "Sulfur has the arrangement 2,8,6.\n(a) How many electrons does it gain to form an ion? [1]\n(b) Write the formula of the ion. [1]\n(c) Give the name of the ion. [1]", "(a) 2 [1]. (b) S²⁻ [1]. (c) Sulfide [1].");
+F("s3", "Cation or anion: which is positive?", "Cation (positive). Anion is negative.");
+F("s3", "Charge on an ion", "Protons − electrons.");
+F("s3", "Ions with arrangement 2,8", "Na⁺, Mg²⁺, Al³⁺, F⁻, O²⁻, N³⁻");
+
+N("s4", { s: "Ionic bonding happens between a metal and a non-metal. The metal transfers electrons to the non-metal, making oppositely charged ions that are held together by strong electrostatic attraction in a giant lattice. The formula must balance the charges so the compound is neutral overall.",
+  d: [["Ionic bond", "The strong electrostatic attraction between oppositely charged ions."], ["Giant ionic lattice", "A regular 3D arrangement of millions of alternating positive and negative ions."], ["Dot-and-cross diagram", "Shows electron transfer using dots for one atom's electrons and crosses for the other's."]],
+  k: ["Magnesium oxide: Mg gives 2 electrons to O → Mg²⁺ O²⁻ → MgO.", "Sodium oxide: two Na each give 1 electron → Na₂O.", "Ionic compounds are brittle: layers slide, like charges meet and repel.", "MgO has a higher melting point than NaCl because its ions have larger charges."],
+  f: ["Swap and drop: Al³⁺ + Cl⁻ → AlCl₃", "Ca²⁺ + O²⁻ → CaO (charges cancel 1:1)"],
+  e: [["Write the formula of sodium oxide", "Na⁺ and O²⁻: two Na⁺ balance one O²⁻ → Na₂O"], ["Write the formula of aluminium chloride", "Al³⁺ needs three Cl⁻ → AlCl₃"], ["Why does molten magnesium chloride conduct?", "The ions are free to move and carry charge"]],
+  r: ["Electrons are transferred in ionic bonding, not shared.", "Cancel to the lowest ratio: Mg²⁺ + O²⁻ is MgO, not Mg₂O₂.", "Solid ionic compounds don't conduct: the ions are fixed."] });
+M("s4", 1, "In ionic bonding, electrons are…", ["shared", "transferred from metal to non-metal", "transferred from non-metal to metal", "delocalised"], 1, "The metal loses electrons and the non-metal gains them.");
+M("s4", 2, "Why does magnesium oxide have a higher melting point than sodium chloride?", ["It has more atoms", "Its ions have larger charges, so the attraction is stronger", "It is covalent", "It is a liquid"], 1, "Mg²⁺ and O²⁻ attract more strongly than Na⁺ and Cl⁻.");
+S("s4", 2, "Write the formula of sodium oxide.", ["Na2O", "Na₂O"], "Two Na⁺ balance one O²⁻.");
+W("s4", 3, "exam", 4, "Describe how magnesium (2,8,2) and oxygen (2,6) form magnesium oxide. Include the charges on the ions and explain why the compound has a high melting point.", "Magnesium transfers 2 electrons to oxygen [1]; forms Mg²⁺ and O²⁻ [1]; held by strong electrostatic attraction in a giant lattice [1]; lots of energy needed to break the many strong bonds, so high melting point [1].");
+F("s4", "Formula of aluminium chloride", "AlCl₃");
+F("s4", "Why are ionic solids brittle?", "Layers slide, like charges line up and repel.");
+F("s4", "When do ionic compounds conduct?", "When molten or dissolved: the ions can move.");
+
+N("s5", { s: "A covalent bond forms when two non-metal atoms share a pair of electrons, so each gets a full outer shell. Most covalent substances are small molecules with weak forces between them, so they melt and boil easily. Giant covalent structures, like diamond, have millions of strong bonds and very high melting points.",
+  d: [["Covalent bond", "A shared pair of electrons between two non-metal atoms."], ["Intermolecular forces", "The weak attractions between separate molecules."], ["Giant covalent structure", "A huge network of atoms all joined by covalent bonds, e.g. diamond, SiO₂."]],
+  k: ["Bonds each atom usually forms: H 1, O 2, N 3, C 4.", "Water: O shares one pair with each H, leaving two non-bonding pairs.", "Melting ice breaks the weak forces between molecules, not the O–H bonds.", "Diamond: each C bonded to 4 others, very hard. Graphite: layers that slide, 3 bonds each, conducts."],
+  e: [["How many shared pairs are in ammonia, NH₃?", "Three: one between N and each H"], ["Why does CO₂ have a low boiling point?", "Only weak forces between the molecules need to be overcome"], ["Why is graphite soft but diamond hard?", "Graphite's layers are held by weak forces and slide; diamond's atoms are all strongly bonded in 3D"]],
+  r: ["Covalent = sharing, ionic = transfer.", "Boiling a simple molecular substance doesn't break covalent bonds.", "Each line in a structure diagram = one shared pair."] });
+M("s5", 1, "How many covalent bonds does an oxygen atom usually form?", ["1", "2", "3", "4"], 1, "It has 6 outer electrons and needs 2 more.");
+M("s5", 2, "When water boils, what is overcome?", ["O–H covalent bonds", "Weak forces between molecules", "Ionic bonds", "Metallic bonds"], 1, "The molecules separate; the bonds inside them stay.");
+S("s5", 2, "How many shared pairs of electrons are in a molecule of ammonia, NH₃?", ["3", "three"], "One shared pair between N and each of the three H atoms.");
+W("s5", 3, "exam", 4, "Diamond and graphite are both made of carbon.\n(a) Explain why diamond is very hard. [2]\n(b) Explain why graphite can conduct electricity. [2]", "(a) Each carbon atom forms 4 strong covalent bonds [1] in a rigid giant 3D structure [1]. (b) Each carbon forms only 3 bonds [1], leaving delocalised electrons that move through the structure [1].");
+F("s5", "Usual number of bonds: H, O, N, C", "1, 2, 3, 4");
+F("s5", "Why do simple molecules boil easily?", "Only weak forces between molecules have to be overcome.");
+F("s5", "Diamond or graphite: which conducts?", "Graphite (delocalised electrons).");
+
+N("s6", { s: "Photosynthesis is how plants make their own food. In the chloroplasts, chlorophyll absorbs light energy, which is used to turn carbon dioxide and water into glucose, releasing oxygen. Some glucose is used straight away for respiration and the rest is converted into starch, cellulose, proteins and oils.",
+  d: [["Chloroplast", "The organelle where photosynthesis happens; it contains chlorophyll."], ["Destarching", "Keeping a plant in the dark for about 48 hours so it uses up its starch before an experiment."], ["Variegated leaf", "A leaf with green and white parts; only the green parts can photosynthesise."]],
+  k: ["Symbol equation: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (light and chlorophyll).", "Carbon dioxide enters through the stomata; water comes up from the roots in the xylem.", "Light is energy, not a reactant you can write in a formula.", "A variegated leaf tested with iodine is blue-black only where it was green."],
+  e: [["A variegated leaf is tested for starch. What do you see and why?", "Green areas turn blue-black; white areas stay orange-brown, because they have no chlorophyll"], ["Why is a plant destarched before an experiment?", "So any starch found must have been made during the experiment"], ["Where does the oxygen given off come from?", "It is a by-product of the reaction, released through the stomata"]],
+  r: ["Learn both the word and the balanced symbol equation.", "Plants photosynthesise in light but respire all the time.", "The leaf is boiled first to kill it and break the cell membranes."] });
+M("s6", 1, "Where in a leaf cell does photosynthesis take place?", ["Nucleus", "Chloroplast", "Mitochondrion", "Vacuole"], 1, "Chloroplasts contain chlorophyll.");
+M("s6", 2, "A variegated leaf is tested with iodine. The white parts…", ["turn blue-black", "stay orange-brown", "turn green", "turn red"], 1, "No chlorophyll there, so no starch is made.");
+S("s6", 2, "Name the gas given off as a by-product of photosynthesis.", ["oxygen", "O2", "O₂"], "Oxygen leaves through the stomata.");
+W("s6", 3, "exam", 4, "(a) Write the balanced symbol equation for photosynthesis. [2]\n(b) Explain why a plant is kept in the dark for 48 hours before testing a leaf for starch. [2]", "(a) 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ [2]. (b) The plant uses up its stored starch [1], so any starch found later was made during the experiment [1].");
+F("s6", "Balanced equation for photosynthesis", "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂");
+F("s6", "Why destarch a plant?", "So any starch found was made during the experiment.");
+F("s6", "Variegated leaf + iodine", "Only the green parts turn blue-black.");
+
+N("s7", { s: "The rate of photosynthesis depends on light intensity, carbon dioxide concentration and temperature. Whichever factor is in shortest supply limits the rate: increasing it speeds photosynthesis up, until something else becomes limiting. Temperature works through enzymes, so too high a temperature makes the rate fall.",
+  d: [["Limiting factor", "The factor in shortest supply that stops the rate increasing."], ["Rate of photosynthesis", "How fast photosynthesis happens, e.g. oxygen bubbles per minute."], ["Optimum temperature", "The temperature at which the enzymes work fastest."]],
+  k: ["On a graph, the rising part is limited by the factor on the x-axis; the flat part by something else.", "Moving a lamp closer increases light intensity, but it can also warm the water, so use a heat shield (a beaker of water).", "Adding sodium hydrogencarbonate to the water increases the CO₂ available.", "Farmers use paraffin heaters in greenhouses: they warm the air and add CO₂."],
+  e: [["The rate is flat at high light. Light is increased further. What happens?", "Nothing: another factor (CO₂ or temperature) is now limiting"], ["Why put a glass of water between the lamp and the pondweed?", "To absorb heat so only light intensity changes"], ["Suggest how to increase the rate in a cold greenhouse", "Heat it, e.g. with a paraffin heater (which also adds CO₂)"]],
+  r: ["Say 'light intensity', not just 'light'.", "High temperatures denature enzymes; low temperatures just slow them.", "Change one variable and keep the others the same."] });
+M("s7", 1, "A paraffin heater in a greenhouse increases photosynthesis because it…", ["adds oxygen and light", "warms the air and adds carbon dioxide", "removes water", "adds chlorophyll"], 1, "Burning paraffin releases heat and CO₂.");
+M("s7", 2, "On a graph of rate against light intensity, the line levels off. This shows that…", ["light is still limiting", "another factor is now limiting", "the plant has died", "photosynthesis has stopped"], 1, "More light no longer helps, so something else limits the rate.");
+S("s7", 2, "What can be added to the water around pondweed to increase the carbon dioxide available?", ["sodium hydrogencarbonate", "sodium bicarbonate", "baking soda", "NaHCO3"], "It releases CO₂ in water.");
+W("s7", 3, "exam", 4, "A student measures oxygen bubbles from pondweed with a lamp at different distances.\n(a) Name the independent variable. [1]\n(b) Give two variables to keep the same. [2]\n(c) Why should a heat shield be used? [1]", "(a) Distance of the lamp / light intensity [1]. (b) Any two: temperature, CO₂ concentration, same piece of pondweed, time counted [2]. (c) So temperature does not change and affect the rate [1].");
+F("s7", "Limiting factor", "The factor in shortest supply that stops the rate increasing.");
+F("s7", "Why use a heat shield in the pondweed experiment?", "So only light intensity changes, not temperature.");
+F("s7", "Three limiting factors", "Light intensity, CO₂ concentration, temperature.");
+
+N("s8", { s: "A leaf is an organ built for photosynthesis. Light passes through the clear upper layers to the palisade cells, which are packed with chloroplasts. Below them, the spongy layer has air spaces so gases can diffuse to and from the stomata. Veins bring water in and take sugars away.",
+  d: [["Palisade mesophyll", "Tall cells near the top, packed with chloroplasts."], ["Spongy mesophyll", "Loosely packed cells with air spaces for gas exchange."], ["Waxy cuticle", "A waterproof layer on top that cuts water loss."]],
+  k: ["Order from top: cuticle, upper epidermis, palisade, spongy mesophyll, lower epidermis with stomata.", "Air spaces give a large internal surface area for diffusion.", "Veins contain xylem (water in) and phloem (sugars out).", "Guard cells swell with water to open a stoma and become floppy to close it."],
+  e: [["Why are palisade cells near the top of the leaf?", "They get the most light"], ["How does carbon dioxide reach the palisade cells?", "In through the stomata, then by diffusion through the air spaces of the spongy layer"], ["Why does a leaf have a waxy cuticle?", "To reduce water loss by evaporation"]],
+  r: ["Stomata are mostly on the lower surface, where it is cooler and shaded.", "Gas exchange happens by diffusion.", "Link each part of the leaf to its job."] });
+M("s8", 1, "Which layer of a leaf is waterproof?", ["Spongy mesophyll", "Waxy cuticle", "Palisade layer", "Phloem"], 1, "The cuticle stops water evaporating from the upper surface.");
+M("s8", 2, "What is the job of the air spaces in the spongy mesophyll?", ["Store starch", "Let gases diffuse in and out of cells", "Carry water", "Absorb light"], 1, "They give a large surface for gas exchange.");
+S("s8", 2, "Name the cells that open and close stomata.", ["guard cells", "guard cell"], "Guard cells change shape as they gain or lose water.");
+W("s8", 3, "struct", 3, "Describe the path taken by a molecule of carbon dioxide from the air to a chloroplast in a palisade cell.", "Enters through a stoma on the lower surface [1]; diffuses through the air spaces in the spongy layer [1]; diffuses into the palisade cell and its chloroplast [1].");
+F("s8", "Layers of a leaf from the top", "Cuticle, upper epidermis, palisade, spongy mesophyll, lower epidermis.");
+F("s8", "Job of the veins", "Xylem brings water in; phloem takes sugars away.");
+F("s8", "Why are the palisade cells at the top?", "To receive the most light.");
+
+N("s9", { s: "Water enters root hair cells by osmosis, travels up the xylem and evaporates from the leaves through the stomata: this is transpiration. As water leaves the leaf, more is pulled up behind it, like a continuous stream. Sugars made in the leaves are carried around the plant in the phloem.",
+  d: [["Transpiration stream", "The continuous movement of water from roots to leaves."], ["Osmosis", "Movement of water from a dilute to a more concentrated solution through a partially permeable membrane."], ["Translocation", "Movement of sugars in the phloem."]],
+  k: ["Root hair cells have a large surface area to absorb water and minerals.", "Xylem cells are dead, hollow and strengthened with lignin; water moves one way, upwards.", "Phloem cells are living and carry sugars both up and down.", "Humid air slows transpiration because there is less difference in water vapour."],
+  e: [["Why does a plant wilt on a hot, dry day?", "It loses water by transpiration faster than its roots take it up"], ["In a potometer, the bubble moves faster when a fan is switched on. Why?", "Wind removes water vapour near the leaf, so water evaporates faster"], ["Why does water move into a root hair cell?", "By osmosis: the cell sap is more concentrated than the soil water"]],
+  r: ["Xylem carries water up; phloem carries sugars both ways.", "Factors: temperature, wind, humidity, light.", "Explain the effect, not just name the factor."] });
+M("s9", 1, "Water enters root hair cells by…", ["diffusion of glucose", "osmosis", "translocation", "photosynthesis"], 1, "Water moves into the more concentrated cell sap.");
+M("s9", 2, "Which change would slow down transpiration?", ["Higher temperature", "More wind", "More humid air", "Brighter light"], 2, "Humid air reduces the difference in water vapour.");
+S("s9", 2, "Name the process by which sugars are moved around a plant in the phloem.", ["translocation"], "Translocation carries sugars up and down.");
+W("s9", 3, "exam", 4, "Explain why a plant wilts on a hot, sunny, windy day.", "High temperature and wind increase evaporation from the leaves [1]; stomata are open in light, so more water vapour escapes [1]; water is lost faster than the roots can take it up [1]; cells lose turgor, so the plant wilts [1].");
+F("s9", "Transpiration", "Evaporation of water from leaves, mainly through the stomata.");
+F("s9", "Xylem or phloem: which is alive?", "Phloem. Xylem cells are dead and hollow.");
+F("s9", "What does a potometer measure?", "Water uptake, an estimate of the rate of transpiration.");
+
+N("s10", { s: "Plants make glucose by photosynthesis, but to build proteins, DNA and chlorophyll they also need mineral ions absorbed from the soil water by their roots. Each mineral has a job, and a shortage shows up as a particular deficiency symptom. Fertilisers replace minerals that crops remove from the soil.",
+  d: [["Mineral ion", "A dissolved nutrient such as nitrate, phosphate, potassium or magnesium."], ["Deficiency symptom", "A visible sign that a plant lacks a mineral."], ["NPK fertiliser", "A fertiliser containing nitrogen, phosphorus and potassium."]],
+  k: ["Nitrate → amino acids and proteins; lack: stunted growth, yellow older leaves.", "Phosphate → DNA, cell membranes, respiration; lack: poor roots, purple younger leaves.", "Potassium → enzymes for photosynthesis and respiration; lack: yellow leaves with dead patches.", "Magnesium → chlorophyll; lack: yellowing between the veins."],
+  e: [["Why do farmers add fertiliser year after year?", "Harvesting removes the minerals in the crop, so the soil runs short"], ["A crop has small, stunted plants with yellowing older leaves. What is missing?", "Nitrate"], ["Why does a lack of magnesium reduce growth?", "Less chlorophyll is made, so less photosynthesis and less glucose"]],
+  r: ["Link each mineral to what it builds.", "Minerals are absorbed by active transport, which needs energy from respiration.", "Too much fertiliser can wash into rivers."] });
+M("s10", 1, "Which mineral do plants use to make proteins?", ["Magnesium", "Nitrate", "Phosphate", "Potassium"], 1, "Nitrogen is needed for amino acids.");
+M("s10", 2, "Yellow leaves with dead patches at the edges suggest a lack of…", ["nitrate", "phosphate", "potassium", "magnesium"], 2, "Potassium deficiency causes yellowing with dead spots.");
+S("s10", 2, "What do the letters NPK stand for on a fertiliser bag? (Write the three elements)", ["nitrogen phosphorus potassium", "nitrogen, phosphorus, potassium", "nitrogen phosphorus and potassium"], "N = nitrogen, P = phosphorus, K = potassium.");
+W("s10", 3, "exam", 3, "Explain why a plant lacking magnesium grows less than a healthy plant.", "Magnesium is needed to make chlorophyll [1]; less chlorophyll means less light absorbed and less photosynthesis [1]; less glucose is made for growth [1].");
+F("s10", "Nitrate deficiency", "Stunted growth and yellow older leaves.");
+F("s10", "Phosphate is needed for…", "DNA, cell membranes and respiration; lack gives poor roots, purple leaves.");
+F("s10", "How are minerals absorbed?", "Through root hairs by active transport.");
+
+N("s11", { s: "Carbon moves endlessly between the air, living things, the oceans and fossil fuels. Photosynthesis is the only process that takes carbon dioxide out of the air; respiration, decomposition and combustion all put it back. Burning fossil fuels and cutting down forests upset the balance, so CO₂ levels are rising.",
+  d: [["Carbon cycle", "The continuous movement of carbon between living things and the environment."], ["Decomposers", "Bacteria and fungi that break down dead material and release CO₂ by respiration."], ["Fossil fuels", "Coal, oil and gas formed from remains of organisms over millions of years."]],
+  k: ["Feeding passes carbon compounds along food chains.", "Combustion of wood or fossil fuels releases CO₂ quickly.", "Fossilisation locks carbon away when decay is prevented.", "Planting trees removes CO₂ by photosynthesis."],
+  e: [["Describe how carbon in grass can end up in a cow and then the air", "The cow eats the grass (feeding), then respires, breathing out CO₂"], ["Why does burning coal add 'old' carbon to the air?", "The carbon was locked in the ground for millions of years and is released by combustion"], ["Give two ways to reduce CO₂ in the air", "Plant trees; burn fewer fossil fuels (use renewable energy)"]],
+  r: ["Only photosynthesis removes CO₂.", "Name the process for each arrow: photosynthesis, respiration, feeding, decomposition, combustion.", "Decomposers respire: that's how they release carbon."] });
+M("s11", 1, "Which process puts carbon into animals?", ["Photosynthesis", "Feeding", "Combustion", "Fossilisation"], 1, "Animals take in carbon compounds when they eat.");
+M("s11", 2, "Which process locks carbon away for millions of years?", ["Respiration", "Decomposition", "Fossilisation", "Feeding"], 2, "When decay is prevented, remains can form fossil fuels.");
+S("s11", 1, "Name the process by which burning fossil fuels releases carbon dioxide.", ["combustion", "burning"], "Combustion of fuels releases CO₂.");
+W("s11", 3, "exam", 4, "Describe how a carbon atom in the air can become part of a rabbit and then return to the air.", "Plants take in CO₂ by photosynthesis and make glucose [1]; the rabbit eats the plant (feeding) [1]; the rabbit respires and breathes out CO₂ [1]; or when it dies, decomposers respire and release CO₂ [1].");
+F("s11", "The only process that removes CO₂ from the air", "Photosynthesis");
+F("s11", "How do decomposers return carbon to the air?", "By respiring as they break down dead material.");
+F("s11", "Two human activities that raise CO₂", "Burning fossil fuels and deforestation.");
+
+N("s12", { s: "A force is a push or a pull, measured in newtons (N). Forces can change an object's speed, direction or shape. When several forces act, add them up as a resultant force: balanced forces (resultant zero) mean no change in motion; unbalanced forces make an object speed up, slow down or turn.",
+  d: [["Resultant force", "The single force that has the same effect as all the forces acting."], ["Balanced forces", "Forces that cancel out, so the resultant is zero."], ["Weight", "The force of gravity on a mass: W = m × g."]],
+  k: ["Mass (kg) stays the same everywhere; weight (N) changes with gravity.", "On the Moon, g ≈ 1.6 N/kg, so a 60 kg person weighs about 96 N.", "A parachutist falling at a steady speed has balanced forces: weight = air resistance.", "Friction acts in the opposite direction to motion."],
+  f: ["W = m × g", "Resultant = sum of forces in one direction − sum in the opposite direction"],
+  e: [["A 60 kg astronaut is on the Moon (g = 1.6 N/kg). Find her weight.", "60 × 1.6 = 96 N"], ["A car's engine pushes 3000 N forward; drag and friction total 3000 N. Describe its motion.", "Balanced forces: it moves at a constant speed"], ["Forces of 20 N up and 35 N down act on a box. Find the resultant.", "35 − 20 = 15 N downwards"]],
+  r: ["Always give the direction of a resultant force.", "Balanced forces don't mean 'not moving': it could be at a steady speed.", "Mass in kg, weight in N."] });
+M("s12", 1, "A parachutist falls at a steady speed. The forces on her are…", ["unbalanced, downwards", "balanced", "unbalanced, upwards", "zero, because she has no weight"], 1, "Steady speed means the resultant is zero: weight = air resistance.");
+M("s12", 2, "A 60 kg person goes to the Moon. Which changes?", ["Their mass", "Their weight", "Both", "Neither"], 1, "Mass stays 60 kg; weight falls because g is smaller.");
+S("s12", 2, "Find the weight, in N, of a 60 kg astronaut on the Moon, where g = 1.6 N/kg.", ["96", "96N", "96 N"], "W = 60 × 1.6 = 96 N.");
+W("s12", 3, "struct", 3, "A box has 20 N acting upwards and 35 N acting downwards.\n(a) Calculate the resultant force and give its direction. [2]\n(b) Describe what happens to the box. [1]", "(a) 35 − 20 = 15 N [1] downwards [1]. (b) It accelerates downwards (moves down faster) [1].");
+F("s12", "Mass or weight: which is a force?", "Weight (in newtons).");
+F("s12", "Balanced forces mean…", "No change in motion: still at rest or at a steady speed.");
+F("s12", "W = ?", "m × g");
+
+N("s13", { s: "Density tells you how much mass is packed into each unit of volume. Find it by measuring mass on a balance and volume either by measuring a regular shape or by displacement in a measuring cylinder or an overflow (eureka) can. Then use the formula and rearrange it to find mass or volume.",
+  d: [["Eureka (overflow) can", "A can with a spout: the water pushed out equals the object's volume."], ["Meniscus", "The curved surface of water; read from the bottom of the curve at eye level."], ["Unit conversion", "1 g/cm³ = 1000 kg/m³."]],
+  k: ["A cube of side 4 cm has a volume of 64 cm³.", "Density of a substance doesn't depend on its size: cutting a block in half halves mass and volume.", "Gold is about 19.3 g/cm³; aluminium about 2.7 g/cm³; cork about 0.24 g/cm³.", "Convert: 2700 kg/m³ = 2.7 g/cm³."],
+  f: ["ρ = m ÷ V", "m = ρ × V", "V = m ÷ ρ"],
+  e: [["A cube of side 4 cm has a mass of 512 g. Find its density.", "V = 64 cm³; ρ = 512 ÷ 64 = 8 g/cm³"], ["Find the mass of 50 cm³ of a metal with density 7.8 g/cm³", "m = 7.8 × 50 = 390 g"], ["An object displaces 120 cm³ of water from a eureka can and has mass 300 g. Find its density.", "300 ÷ 120 = 2.5 g/cm³"]],
+  r: ["Cube the side for a cube's volume.", "Keep units matching: g with cm³.", "Cutting an object doesn't change its density."] });
+M("s13", 1, "What is the volume of a cube with side 4 cm?", ["12 cm³", "16 cm³", "64 cm³", "48 cm³"], 2, "4 × 4 × 4 = 64 cm³.");
+M("s13", 2, "A block is cut in half. Its density…", ["halves", "doubles", "stays the same", "becomes zero"], 2, "Mass and volume both halve, so the ratio stays the same.");
+S("s13", 2, "Find the mass, in g, of 50 cm³ of a metal with density 7.8 g/cm³.", ["390", "390g", "390 g"], "m = ρ × V = 7.8 × 50 = 390 g.");
+W("s13", 3, "exam", 3, "An object of mass 300 g is lowered into a full eureka can and 120 cm³ of water overflows.\n(a) State the volume of the object. [1]\n(b) Calculate its density. [2]", "(a) 120 cm³ [1]. (b) ρ = 300 ÷ 120 [1] = 2.5 g/cm³ [1].");
+F("s13", "Eureka (overflow) can", "The water pushed out equals the object's volume.");
+F("s13", "1 g/cm³ in kg/m³", "1000 kg/m³");
+F("s13", "Does density change if you cut an object in half?", "No.");
+
+N("s14", { s: "Energy cannot be created or destroyed, only transferred from one store to another. In every real transfer some energy spreads out into the surroundings, usually as heat, and is wasted. Efficiency compares the useful energy out with the total energy in.",
+  d: [["Energy store", "Where energy is held: kinetic, gravitational potential, chemical, thermal, elastic, nuclear."], ["Dissipation", "Energy spreading out into the surroundings, usually heating them."], ["Efficiency", "Useful energy out ÷ total energy in, often as a percentage."]],
+  k: ["A battery-powered torch: chemical → electrical → light (useful) + thermal (wasted).", "A bouncing ball rises lower each time because energy is dissipated as heat and sound.", "Efficiency can never be more than 100%.", "Lubrication reduces friction and wasted heat in machines."],
+  f: ["Efficiency = useful energy out ÷ total energy in × 100%", "Total energy in = useful out + wasted out"],
+  e: [["A kettle takes in 2000 J and 1800 J heats the water. Find its efficiency.", "1800 ÷ 2000 × 100 = 90%"], ["Why does a bouncing ball not return to its starting height?", "Some energy is transferred to heat and sound at each bounce"], ["A machine is 25% efficient and receives 800 J. How much is useful?", "0.25 × 800 = 200 J"]],
+  r: ["Name the stores at the start and the end.", "Wasted energy still exists; it's just not useful.", "Efficiency over 100% means a calculation mistake."] });
+M("s14", 1, "A torch battery stores energy in which store?", ["Kinetic", "Chemical", "Gravitational", "Nuclear"], 1, "Batteries store chemical energy.");
+M("s14", 2, "A machine is 25% efficient and receives 800 J. How much energy is useful?", ["25 J", "200 J", "600 J", "775 J"], 1, "0.25 × 800 = 200 J.");
+S("s14", 2, "A kettle takes in 2000 J and 1800 J heats the water. What is its efficiency as a percentage?", ["90", "90%"], "1800 ÷ 2000 × 100 = 90%.");
+W("s14", 3, "exam", 4, "A ball is dropped and bounces. Each bounce is lower than the one before.\n(a) Describe the energy transfers as the ball falls. [2]\n(b) Explain why the ball does not return to its starting height. [2]", "(a) Gravitational potential energy [1] is transferred to kinetic energy [1]. (b) At each bounce some energy is dissipated as heat and sound [1], so less is available to lift the ball [1].");
+F("s14", "Law of conservation of energy", "Energy cannot be created or destroyed, only transferred.");
+F("s14", "Efficiency formula", "Useful energy out ÷ total energy in × 100%");
+F("s14", "Where does wasted energy usually go?", "It is dissipated as heat to the surroundings.");
+
+N("s15", { s: "Whether something floats depends on its density compared with the liquid. If the object is less dense than the liquid it floats; if it is denser it sinks. Liquids that don't mix form layers with the densest at the bottom, and objects settle at the layer that matches their density.",
+  d: [["Upthrust", "The upward force a liquid or gas pushes on an object in it."], ["Average density", "Total mass ÷ total volume, including air inside a hollow object."], ["Density column", "Liquids layered by density, the densest at the bottom."]],
+  k: ["A floating object's upthrust equals its weight.", "Ships sit lower in fresh water than in salty sea water.", "Hot-air balloons rise because hot air is less dense than cold air.", "Honey (about 1.4 g/cm³) sinks below water; vegetable oil (about 0.9 g/cm³) floats on top."],
+  e: [["A ball of mass 90 g and volume 100 cm³ is put in water. Does it float?", "ρ = 0.9 g/cm³ < 1 g/cm³, so it floats"], ["Will that ball float in oil of density 0.8 g/cm³?", "No: 0.9 > 0.8, so it sinks in oil"], ["Why does a ship float higher in the Dead Sea?", "The very salty water is denser, so less needs to be displaced to support the ship"]],
+  r: ["Compare the object's density with the liquid's, not with water automatically.", "Floating: upthrust = weight.", "Hollow objects use average density."] });
+M("s15", 1, "Which liquid sits at the bottom of a density column of oil, water and honey?", ["Oil", "Water", "Honey", "They mix"], 2, "Honey is the densest.");
+M("s15", 2, "A ball has density 0.9 g/cm³. In oil of density 0.8 g/cm³ it will…", ["float", "sink", "float halfway", "dissolve"], 1, "It is denser than the oil.");
+S("s15", 2, "A ball has mass 90 g and volume 100 cm³. Calculate its density in g/cm³.", ["0.9", "0.9g/cm3", "0.9 g/cm³"], "90 ÷ 100 = 0.9 g/cm³.");
+W("s15", 3, "exam", 3, "Explain why a hot-air balloon rises when the air inside is heated.", "Heating makes the air expand [1], so it becomes less dense than the cold air outside [1]; the upthrust is now greater than the weight, so the balloon rises [1].");
+F("s15", "When does an object float?", "When it is less dense than the liquid.");
+F("s15", "Upthrust on a floating object", "Equals its weight.");
+F("s15", "Why does a ship float higher in sea water?", "Sea water is denser than fresh water.");
+
+N("s16", { s: "Conduction passes thermal energy through a material without the material itself moving. When one end is heated, its particles vibrate more and bump into their neighbours, passing the energy along. In metals, free electrons carry energy much faster, which is why metals are the best conductors.",
+  d: [["Thermal conductor", "A material that lets thermal energy pass through it easily, e.g. copper."], ["Thermal insulator", "A material that slows the transfer of thermal energy, e.g. plastic, wool, air."], ["Free (delocalised) electrons", "Electrons in metals that can move through the structure and carry energy."]],
+  k: ["Copper is a better conductor than iron, so it is used for pan bases.", "A metal bench feels colder than a wooden one at the same temperature, because it conducts heat away from your hand faster.", "Loft insulation and wool trap air, which is a poor conductor.", "Liquids and gases conduct poorly because their particles are far apart."],
+  e: [["Why does a metal bench feel colder than a wooden bench on a cold day?", "The metal conducts heat away from your skin faster, though both are at the same temperature"], ["Wax is stuck to rods of copper, iron and glass heated at one end. Which wax melts first?", "On copper: it is the best conductor"], ["Why are winter clothes made of layers?", "Air trapped between layers is a poor conductor, so it insulates"]],
+  r: ["Conduction is mainly in solids.", "Feeling cold = losing heat fast, not the object being colder.", "In a fair test, rods must be the same size and heated equally."] });
+M("s16", 1, "Which metal is used for the base of good saucepans because it conducts best?", ["Iron", "Copper", "Lead", "Tin"], 1, "Copper is an excellent thermal conductor.");
+M("s16", 2, "A metal bench feels colder than a wooden bench at the same temperature because metal…", ["is colder", "conducts heat away from your hand faster", "reflects heat", "contains more air"], 1, "Both are at the same temperature; metal draws heat away faster.");
+S("s16", 1, "Name the gas trapped in wool and double glazing that makes them good insulators.", ["air"], "Air is a poor conductor.");
+W("s16", 3, "exam", 4, "Rods of copper, iron and glass, each with a ball of wax stuck to one end, are heated at the other end.\n(a) Which wax falls off first? [1]\n(b) Explain how energy travels along the copper rod. [2]\n(c) Give one way to make this a fair test. [1]", "(a) Copper [1]. (b) Particles at the hot end vibrate more and pass energy to neighbours [1]; free electrons move through the metal carrying energy quickly [1]. (c) e.g. same length and thickness of rods / same distance from flame / same size of wax [1].");
+F("s16", "Why are metals the best conductors?", "Free electrons carry energy quickly through the metal.");
+F("s16", "Why does metal feel colder than wood at the same temperature?", "It conducts heat away from your hand faster.");
+F("s16", "Why do layers of clothes keep you warm?", "They trap air, a poor conductor.");
+
+N("s17", { s: "Convection moves thermal energy through liquids and gases by the movement of the fluid itself. When part of a fluid is heated it expands, becomes less dense and rises; cooler, denser fluid sinks to take its place. This sets up a circulating convection current.",
+  d: [["Convection current", "A circular flow of fluid caused by heating and cooling."], ["Fluid", "A liquid or a gas: anything that can flow."], ["Land breeze", "Night-time wind from land to sea, because the sea stays warmer."]],
+  k: ["The freezing compartment of a fridge is at the top: cold air sinks and cools the whole fridge.", "At night the land cools faster, so air rises over the warmer sea and a land breeze blows out to sea.", "A crystal of potassium manganate(VII) in heated water shows the current as purple streams.", "Convection can't happen in solids because the particles can't move around."],
+  e: [["Why is the freezer box at the top of a fridge?", "Cold air is denser and sinks, setting up a convection current that cools the whole fridge"], ["Explain a land breeze at night", "Land cools faster than sea; warm air over the sea rises and cooler air from the land flows out to replace it"], ["A purple crystal is placed in water heated at one corner. What do you see?", "Purple streams rise above the heat, move across the top, then sink on the other side"]],
+  r: ["Particles don't get bigger when heated: they move further apart.", "'Less dense' is the key phrase in explanations.", "Convection needs a fluid."] });
+M("s17", 1, "Why is the freezer compartment at the top of a fridge?", ["Cold air rises", "Cold air sinks and circulates", "It is easier to reach", "Heat rises out of the door"], 1, "Cold, dense air sinks, setting up a convection current.");
+M("s17", 2, "At night a land breeze blows from land to sea because…", ["the sea cools faster", "the land cools faster than the sea", "the moon pulls the air", "sea air sinks"], 1, "Warm air over the sea rises and air from the cooler land replaces it.");
+S("s17", 1, "Can convection take place in a solid? (yes/no)", ["no"], "The particles in a solid can't move from place to place.");
+W("s17", 3, "exam", 4, "A crystal of potassium manganate(VII) is placed at the bottom corner of a beaker of water, which is heated under that corner. Describe and explain what you see.", "Purple colour rises above the heat [1]; heated water expands and becomes less dense [1], so it rises; it moves across the top, cools and becomes denser [1]; it sinks on the other side, forming a convection current [1].");
+F("s17", "Why does heated fluid rise?", "It expands and becomes less dense.");
+F("s17", "Land breeze or sea breeze at night?", "Land breeze: land cools faster than the sea.");
+F("s17", "Why is a fridge's freezer at the top?", "Cold air sinks and sets up a convection current.");
+
+N("s18", { s: "Radiation transfers energy as infrared waves, which travel at the speed of light and need no particles, so it is the only way energy crosses the vacuum of space. All objects emit infrared; hotter objects emit more. Dark, matt surfaces absorb and emit infrared well; light, shiny surfaces reflect it.",
+  d: [["Infrared radiation", "Electromagnetic waves that transfer thermal energy."], ["Absorber", "A surface that takes in radiation: matt black is the best."], ["Reflector", "A surface that bounces radiation away: shiny silver is the best."]],
+  k: ["Leslie's cube: identical water, different faces; the matt black face emits most.", "Radiators are often painted white or silver, so most of their heating is by convection.", "Car sun shades are shiny to reflect infrared.", "Thermal imaging cameras detect infrared emitted by warm objects."],
+  e: [["Why are car sun shades shiny?", "They reflect infrared from the Sun, keeping the car cooler"], ["Two cans of hot water, one matt black and one shiny silver. Which cools faster?", "Matt black: it is the better emitter"], ["Why can a thermal camera see people in the dark?", "Warm bodies emit infrared, which the camera detects"]],
+  r: ["Good absorber = good emitter.", "Radiation is the only transfer through a vacuum.", "Say 'infrared radiation', not just 'heat waves'."] });
+M("s18", 1, "Which surface would reflect the most infrared?", ["Matt black", "Shiny silver", "Dark green", "Matt white"], 1, "Shiny, light surfaces are the best reflectors.");
+M("s18", 2, "Two identical cans of hot water, one matt black and one shiny silver, are left to cool. Which cools faster?", ["Shiny silver", "Matt black", "Both the same", "Neither cools"], 1, "Matt black surfaces are the best emitters.");
+S("s18", 1, "Name the type of radiation that transfers thermal energy.", ["infrared", "infra-red", "IR"], "Infrared waves carry thermal energy.");
+W("s18", 3, "exam", 4, "A student uses a Leslie's cube filled with hot water. Its four faces are matt black, shiny black, matt white and shiny silver.\n(a) Which face emits the most infrared? [1]\n(b) Which emits the least? [1]\n(c) Name two variables that are kept the same automatically by using one cube. [2]", "(a) Matt black [1]. (b) Shiny silver [1]. (c) Any two: temperature of the water, area of each face, same material / same time [2].");
+F("s18", "Best absorber and emitter of infrared", "Matt black surfaces.");
+F("s18", "Only way energy crosses a vacuum", "Radiation (infrared).");
+F("s18", "Why are sun shades shiny?", "To reflect infrared from the Sun.");
+/* ---------- English ---------- */
+N("e1", { s: "Comprehension questions test different skills, and each needs a different kind of answer. Retrieval questions want facts copied or put in your own words; inference questions want what the writer suggests; language questions want a quotation and its effect; summary questions want the main points, briefly, in your own words. Read the question's command word and its mark value before you answer.",
+  d: [["Retrieval", "Finding information that is stated directly."], ["Connotation", "The feelings or ideas a word suggests beyond its basic meaning, e.g. 'lurked' suggests danger."], ["Summary", "The main points only, shorter than the original and in your own words."]],
+  k: ["Marks guide length: 1 mark = one point; 4 marks = about four points or two developed points.", "For 'what does the writer suggest', use 'This suggests/implies that…'.", "Keep quotations short: 1–6 words is usually enough.", "A summary leaves out examples, repetition and quotations."],
+  e: [["Text: 'The old pier groaned under the weight of the crowd.' How does the writer make the pier seem unsafe?", "The verb 'groaned' personifies the pier as if it is in pain, suggesting it is old and might collapse under the strain."], ["Text: 'Only 3 of the 40 trees planted last year survived.' Fact or opinion?", "Fact: it can be checked by counting the trees"], ["Question: 'In your own words, why did the library close?' Text: 'funding dried up.'", "Good answer: 'It closed because it ran out of money.' Do not copy 'funding dried up'."]],
+  r: ["Answer the question asked: 'why' needs a reason, 'how' needs a method.", "Don't just name a technique: explain its effect on the reader.", "Use your own words when the question says so."] });
+M("e1", 1, "A question asks you to 'summarise'. You should…", ["copy the key sentences", "give the main points briefly in your own words", "list every example in the text", "give your opinion of the text"], 1, "A summary is short, in your own words, with only the main points.");
+M("e1", 2, "'The wind howled through the empty streets.' Which technique is used?", ["Simile", "Personification", "Statistics", "Rhetorical question"], 1, "Howling is something a living creature does.");
+S("e1", 2, "Text: 'Only 3 of the 40 trees planted last year survived.' Is this a fact or an opinion?", ["fact", "a fact"], "It can be checked by counting.");
+W("e1", 3, "exam", 4, "Read: 'The market was a riot of colour. Traders bellowed their prices, and the smell of hot spices drifted over everything.'\nHow does the writer make the market seem lively? Refer to two details and explain their effects.", "Detail 1, e.g. 'riot of colour' [1] suggests bright, crowded, almost wild energy [1]. Detail 2, e.g. 'bellowed' [1] suggests loud, competing voices and noise everywhere [1]. (Also accept the sense of smell creating an atmosphere.)");
+F("e1", "What is a connotation?", "The feeling or idea a word suggests, beyond its basic meaning.");
+F("e1", "How long should quotations be?", "Short: usually 1 to 6 words.");
+F("e1", "What does a summary leave out?", "Examples, repetition, quotations and your opinion.");
+
+N("e2", { s: "Before writing, decide the form (article, speech, report, review, blog), the audience and the purpose. These decide your layout, your register and your techniques. Plan four or five paragraphs, each with one main idea, link them with discourse markers, and end with something memorable: a call to action, a recommendation or a return to your opening.",
+  d: [["Anecdote", "A short personal story used to make a point vivid."], ["Rule of three", "Grouping ideas in threes for rhythm and emphasis: 'cheaper, cleaner and safer'."], ["Call to action", "An ending that tells the reader what to do next."]],
+  k: ["Speech: speak to the audience ('Good morning, everyone'), use 'we' and 'you', repeat key phrases.", "Report: formal, impersonal, sub-headings, findings then recommendations.", "Article: catchy headline, a hook in the first line, a strap line under the headline.", "Vary sentence openings: start with an adverb, a question or a short sentence."],
+  e: [["Hook for an article about food waste", "'Every evening, enough food to feed a small village is scraped into our school bins.'"], ["Counter-argument for a speech against homework bans", "'Some argue homework steals our free time. However, twenty minutes of practice can save hours of stress before exams.'"], ["Recommendation in a report on the school canteen", "'It is recommended that the canteen offers a vegetarian option every day and extends opening hours by fifteen minutes.'"]],
+  r: ["Match register to audience: formal for a principal, lively for students.", "One idea per paragraph, with a clear topic sentence.", "Leave five minutes to check spelling and punctuation."] });
+M("e2", 1, "Which feature belongs in a report rather than a speech?", ["Direct address to the audience", "Sub-headings and recommendations", "Rhetorical questions", "A personal anecdote"], 1, "Reports are organised under sub-headings and end with recommendations.");
+M("e2", 2, "'Our plan is cheaper, cleaner and safer.' This uses…", ["alliteration", "the rule of three", "a statistic", "an anecdote"], 1, "Three ideas grouped together for emphasis.");
+S("e2", 2, "What do we call an ending that tells the reader what to do next?", ["call to action", "a call to action"], "e.g. 'Sign the petition today.'");
+W("e2", 3, "exam", 8, "Write the opening two paragraphs (about 120 words) of an article for your school magazine titled 'Why our school needs a reading corner'.", "Content and purpose [4]: engaging headline/hook, clear argument with reasons, suits students and teachers. Language and organisation [4]: paragraphs with topic sentences, persuasive techniques (rule of three, rhetorical question, statistics), accurate spelling and punctuation.");
+F("e2", "Rule of three", "Grouping ideas in threes for rhythm and emphasis.");
+F("e2", "Two features of a speech", "Direct address (you/we) and repetition of key phrases.");
+F("e2", "How should a report end?", "With recommendations.");
+
+N("e3", { s: "Formal letters get something done: they complain, request, apply or give an opinion to someone in an official role. Keep the layout exact, put the purpose in the subject line and the first paragraph, give specific details and reasons in the middle, and say clearly what action you expect at the end.",
+  d: [["Letter to the editor", "A formal letter to a newspaper giving an opinion on a public issue."], ["Letter of request", "Politely asks an official for permission or help."], ["Enclosure", "A document sent with the letter, noted at the end (e.g. 'Enclosed: copy of receipt')."]],
+  k: ["Useful openings: 'I am writing to bring to your notice…', 'I wish to request…', 'I am writing to express my concern about…'.", "Useful endings: 'I hope you will look into this matter at the earliest.', 'I look forward to a positive response.'", "Give specifics: dates, places, numbers, order numbers.", "Stay polite even in a complaint: be firm, not rude."],
+  e: [["Subject line for a letter to the Municipal Commissioner about potholes", "Subject: Dangerous potholes on MG Road near Green Park School"], ["First sentence of a letter to the editor about stray dogs", "'Through the columns of your esteemed newspaper, I wish to draw the attention of the authorities to the growing number of stray dogs in our area.'"], ["Closing line for a request to the principal for a science club", "'I would be grateful if you could grant us permission to start the club from next term.'"]],
+  r: ["Never use contractions (I'm, don't) in a formal letter.", "One purpose per letter, stated early.", "Check the close matches the salutation."] });
+M("e3", 1, "Which opening suits a letter to a newspaper editor?", ["Hey there!", "Through the columns of your esteemed newspaper, I wish to…", "How are you doing?", "Guess what happened today?"], 1, "Formal and standard for letters to the editor.");
+M("e3", 2, "Which sentence is best for the final paragraph of a complaint?", ["You people are useless.", "I hope you will look into this matter at the earliest.", "Bye for now!", "Anyway, that's all."], 1, "Polite, firm and asks for action.");
+S("e3", 1, "A letter that begins 'Dear Sir/Madam' ends with 'Yours …'. Complete it.", ["faithfully", "yours faithfully"], "Unknown name → Yours faithfully.");
+W("e3", 3, "exam", 8, "Write a letter (120–150 words) to the Municipal Commissioner of your city complaining about dangerous potholes on the road outside your school. Suggest what should be done.", "Format [2]: addresses, date, subject line, salutation, correct close and name. Content [3]: clear purpose, specific details (location, danger, incidents), clear request for action. Language [3]: formal register, no contractions, paragraphing, accuracy.");
+F("e3", "Three useful opening phrases for formal letters", "'I am writing to bring to your notice…', 'I wish to request…', 'I am writing to express my concern about…'");
+F("e3", "Why include specific details?", "They make the complaint or request clear and easy to act on: dates, places, numbers.");
+F("e3", "Contractions in a formal letter?", "Never: write 'I am', not 'I'm'.");
+
+N("e4", { s: "An informal letter is a conversation on paper with someone close, such as a friend, cousin or grandparent. Respond to their news, share yours with lively details and feelings, ask questions to keep the conversation going, and still use paragraphs so each topic is clear.",
+  d: [["Thank-you letter", "An informal letter thanking someone for a gift, visit or help, saying why it mattered."], ["Reply letter", "Answers the friend's questions and reacts to their news before giving your own."], ["Sign-off", "The friendly close: 'Lots of love', 'Your loving granddaughter', 'Take care'."]],
+  k: ["Opening phrases: 'It was lovely to hear from you…', 'I'm sorry I haven't written for so long…'.", "Contractions and exclamations are fine: 'You won't believe what happened!'", "Adjust tone: a grandparent gets warmth and respect; a friend gets jokes and slang-free chatter.", "End with plans or a question: 'When are you coming to visit?'"],
+  e: [["Opening of a thank-you letter to a grandfather for a birthday book", "'Dear Dadaji, Thank you so much for the wonderful book you sent for my birthday. I have already read half of it!'"], ["Linking sentence that moves to a new topic", "'Anyway, enough about my exams. Guess what happened at the school fair?'"], ["Ending to a friend who has moved city", "'I miss you loads. Write back soon and tell me all about your new school! Lots of love, Meera'"]],
+  r: ["Answer every bullet point in the question.", "Use paragraphs even though the tone is chatty.", "Give details and feelings, not just a list of events."] });
+M("e4", 1, "Which is the best sign-off in a letter to your grandmother?", ["Yours faithfully", "Your loving grandson/granddaughter", "Regards, Principal", "Yours truly, Customer"], 1, "Warm and personal.");
+M("e4", 2, "Which sentence best moves to a new topic in an informal letter?", ["Furthermore, it is recommended that…", "Anyway, enough about school. Guess what happened at the fair?", "I am writing to complain about…", "In conclusion, the evidence shows…"], 1, "Chatty and signals a new paragraph.");
+S("e4", 1, "Are contractions such as 'I'm' and 'can't' acceptable in an informal letter? (yes/no)", ["yes"], "Yes: they suit the friendly tone.");
+W("e4", 3, "exam", 8, "Write a letter (120–150 words) to a friend who has moved to another city. Tell them about a recent event at school, say how you feel about them moving, and suggest a plan to meet.", "Format [2]: address, date, informal greeting and sign-off, paragraphs. Content [3]: all three points covered with details and feelings. Language [3]: warm, conversational tone, questions and exclamations, accuracy.");
+F("e4", "Two good openings for an informal letter", "'It was lovely to hear from you…' / 'I'm sorry I haven't written for so long…'");
+F("e4", "How should an informal letter end?", "With plans or a question, then a warm sign-off.");
+F("e4", "Thank-you letter: what must it include?", "What the gift or help was and why it mattered to you.");
+
+/* ---------- Humanities ---------- */
+N("h1", { s: "Gandhi's methods were tested first in South Africa, where he led Indians against racist laws such as the 1906 registration act. Back in India, he tried them in three local struggles in 1917–18 before leading national movements. His tools were peaceful: hartal (strike), boycott, picketing, fasting and non-violent breaking of unjust laws, with the aim of changing the opponent's heart rather than defeating them.",
+  d: [["Hartal", "A general strike in which shops and offices close as a protest."], ["Constructive programme", "Gandhi's social work: khadi, village industries, removing untouchability, Hindu–Muslim unity."], ["Sabarmati Ashram", "Gandhi's ashram near Ahmedabad, set up in 1917, from which the Salt March began."]],
+  k: ["1893: thrown off a train at Pietermaritzburg in South Africa, a turning point in his life.", "1918: Kheda satyagraha (peasants unable to pay revenue after crop failure) and the Ahmedabad mill workers' strike, where he first fasted in India.", "Influences: Tolstoy, Ruskin's Unto This Last, Thoreau, the Bhagavad Gita.", "He called Dalits 'Harijan' (children of God) and later started a journal of that name."],
+  e: [["Exam-style: Why did Gandhi first take up local struggles in 1917–18?", "They let him test satyagraha on real grievances (indigo, crop failure, wages), build trust with peasants and workers, and show that non-violence could win."], ["How did the charkha link to swaraj?", "Spinning khadi cut dependence on British cloth (swadeshi) and gave villagers work, so self-reliance became part of self-rule."], ["Why did Gandhi fast?", "To put moral pressure on opponents and his own followers without violence, e.g. during the Ahmedabad mill strike."]],
+  r: ["Learn the three early satyagrahas with year and place: Champaran 1917, Kheda 1918, Ahmedabad 1918.", "Explain how each principle was used, not just what it means.", "Non-violence was a method and a belief: it applied to thoughts and words too."] });
+M("h1", 1, "In which country did Gandhi first develop satyagraha?", ["England", "South Africa", "Burma", "Kenya"], 1, "He led Indians there against racist laws.");
+M("h1", 2, "The Kheda satyagraha (1918) supported peasants who…", ["grew indigo", "could not pay land revenue after crops failed", "worked in mills", "wanted salt"], 1, "They demanded relief from revenue collection.");
+S("h1", 2, "Name the city where Gandhi supported mill workers and first fasted in India (1918).", ["ahmedabad"], "Ahmedabad mill workers' strike, 1918.");
+W("h1", 3, "exam", 6, "Describe Gandhi's three early satyagrahas in India and explain why they were important for him.", "Champaran 1917: indigo farmers in Bihar forced to grow indigo [1]. Kheda 1918: peasants could not pay revenue after crop failure [1]. Ahmedabad 1918: mill workers' wage dispute, his first fast [1]. Importance, any three: tested satyagraha in India [1]; won him support of peasants and workers [1]; made him a national leader [1].");
+F("h1", "Hartal", "A general strike: shops and offices close as a protest.");
+F("h1", "Gandhi's three early satyagrahas", "Champaran (1917), Kheda (1918), Ahmedabad mill strike (1918).");
+F("h1", "Books and thinkers that influenced Gandhi", "Tolstoy, Ruskin's Unto This Last, Thoreau, the Gita.");
+
+N("h2", { s: "The Non-Cooperation Movement (1920–22) united people who had different complaints: anger at the Rowlatt Act and Jallianwala Bagh, Muslims upset about the Khilafat, and peasants and workers with local grievances. Its economic effects were striking, but it slowed in the cities because khadi cost more than mill cloth and Indian alternatives to British schools and courts were slow to appear.",
+  d: [["Khilafat Committee", "Formed in Bombay in 1919 by the Ali brothers to defend the Ottoman Khalifa; it joined hands with Gandhi."], ["Picketing", "Peacefully blocking the entrance to a shop to stop people buying foreign goods or liquor."], ["Swaraj Party", "Formed in 1923 by C.R. Das and Motilal Nehru to contest council elections after the movement ended."]],
+  k: ["Value of foreign cloth imports roughly halved between 1921 and 1922.", "Council elections in 1920 were boycotted in most provinces.", "The Prince of Wales's visit in 1921 was met with hartals and empty streets.", "Gandhi was arrested in March 1922 and sentenced to six years in prison."],
+  e: [["Exam-style: Why did the movement slow down in the cities?", "Khadi was more expensive than mill cloth, so poor people couldn't afford it; there were not enough Indian schools and courts to replace British ones, so students and lawyers went back."], ["How did Muslims become part of the movement?", "Through the Khilafat issue: Gandhi saw it as a chance for Hindu–Muslim unity and supported the Khilafat cause."], ["What happened after the movement was called off?", "Some leaders, like C.R. Das and Motilal Nehru, formed the Swaraj Party to oppose the British from inside the councils."]],
+  r: ["Give both causes and limits when asked to 'assess' the movement.", "Remember the order: Rowlatt Act → Jallianwala Bagh → Khilafat → Non-Cooperation → Chauri Chaura.", "Use numbers where you know them: imports halved."] });
+M("h2", 1, "The Khilafat Movement was led by…", ["Nehru and Patel", "the Ali brothers", "Bhagat Singh", "Subhas Chandra Bose"], 1, "Muhammad Ali and Shaukat Ali.");
+M("h2", 2, "Why did the boycott of foreign cloth slow down in the cities?", ["Foreign cloth was banned", "Khadi was more expensive than mill cloth", "Everyone already wore khadi", "The British stopped selling cloth"], 1, "Poorer people could not afford khadi.");
+S("h2", 2, "Name the party formed in 1923 by C.R. Das and Motilal Nehru.", ["swaraj party", "the swaraj party", "swarajya party"], "To contest council elections.");
+W("h2", 3, "exam", 6, "How successful was the Non-Cooperation Movement? Give evidence of success and of its limits.", "Success, any two: imports of foreign cloth halved [1]; council elections boycotted [1]; students left government schools, lawyers left courts [1]; brought Hindus and Muslims together [1]. Limits, any two: khadi too expensive for many [1]; few alternative institutions, so people returned [1]; violence at Chauri Chaura led to its withdrawal in 1922 [1]. Judgement [1].");
+F("h2", "Picketing", "Peacefully blocking a shop's entrance to stop people buying foreign goods or liquor.");
+F("h2", "Who formed the Swaraj Party and when?", "C.R. Das and Motilal Nehru, 1923.");
+F("h2", "Effect on foreign cloth imports, 1921–22", "Their value roughly halved.");
+
+N("h3", { s: "Different groups joined the freedom movement for their own reasons, and each understood swaraj in its own way. Peasants wanted lower rents and an end to forced labour; tribal people wanted their forests back; plantation workers wanted freedom to leave the estates; Sikh reformers wanted control of their gurdwaras. These local struggles made the national movement much bigger.",
+  d: [["Oudh Kisan Sabha", "Peasant organisation set up in 1920 by Jawaharlal Nehru, Baba Ramchandra and others."], ["Begar", "Forced labour without payment."], ["Inland Emigration Act (1859)", "A law that stopped plantation workers leaving the tea gardens without permission."]],
+  k: ["Baba Ramchandra, a sanyasi who had worked as an indentured labourer in Fiji, led peasants in Awadh.", "Alluri Sitarama Raju was captured and executed in 1924.", "Many tribals in the Gudem Hills were angry because forest laws stopped them grazing cattle and collecting fuelwood.", "The Akali movement (1920s) removed corrupt mahants from Sikh gurdwaras."],
+  e: [["Exam-style: How did Assam's plantation workers understand swaraj?", "As the right to move freely and return to their villages, which the Inland Emigration Act denied them"], ["Why did tribal people in the Gudem Hills rebel?", "Forest laws closed large areas, stopping grazing and fuel collection; they were also forced to work on road building (begar)"], ["Why is Rani Gaidinliu remembered?", "She led Naga resistance to British rule as a teenager and was imprisoned in 1932 for many years"]],
+  r: ["Name the group, the place, the grievance and what swaraj meant to them.", "Not every local leader agreed with non-violence: Alluri Sitarama Raju used guerrilla war.", "Use the phrase 'they interpreted swaraj as…'."] });
+M("h3", 1, "The Inland Emigration Act of 1859 affected…", ["indigo farmers", "plantation workers in Assam", "Sikh priests", "Bombay mill owners"], 1, "It stopped them leaving the tea gardens without permission.");
+M("h3", 2, "Why did tribal people in the Gudem Hills rebel in the early 1920s?", ["Salt tax", "Forest laws stopped grazing and fuel collection, and they faced forced labour", "Factory closures", "Khilafat"], 1, "Their forest rights were taken away.");
+S("h3", 2, "Which movement of the 1920s removed corrupt mahants from Sikh gurdwaras?", ["akali movement", "the akali movement", "akali"], "The Akali movement.");
+W("h3", 3, "exam", 6, "'Different groups saw swaraj in different ways.' Explain this with reference to three groups.", "Any three, each with group + meaning [2]: Awadh peasants: lower rents, end of begar, social boycott of oppressive landlords. Gudem tribals: return of forest rights, freedom from forced labour. Assam plantation workers: freedom to leave the gardens and return home. Akalis: control of gurdwaras.");
+F("h3", "Begar", "Forced labour without payment.");
+F("h3", "Who set up the Oudh Kisan Sabha in 1920?", "Jawaharlal Nehru, Baba Ramchandra and others.");
+F("h3", "What did swaraj mean to Assam's tea workers?", "Freedom to leave the plantations and go home.");
+
+N("h4", { s: "The Civil Disobedience Movement went further than Non-Cooperation: Indians were asked not just to refuse cooperation but to break colonial laws. It began with the Salt March and spread across India. Rich peasants and business groups joined for their own reasons, but Dalits and many Muslims kept their distance.",
+  d: [["Dharasana Satyagraha", "May 1930: volunteers led by Sarojini Naidu marched on the Dharasana salt works and were beaten by police without fighting back."], ["Round Table Conferences", "Meetings in London (1930–32) to discuss India's future; Congress attended only the second."], ["Poona Pact (1932)", "Agreement between Gandhi and Ambedkar giving reserved seats to the Depressed Classes within the general electorate."]],
+  k: ["Gandhi was arrested in May 1930, after the march.", "In Peshawar, soldiers of the Garhwal Rifles refused to fire on unarmed Khudai Khidmatgar protesters (April 1930).", "Business groups such as G.D. Birla and Purshottamdas Thakurdas supported the movement at first.", "The movement was relaunched after the failed Second Round Table Conference and finally ended in 1934."],
+  e: [["Exam-style: Why did rich peasants join the Civil Disobedience Movement?", "Prices fell in the Great Depression, so their cash income dropped and they could not pay revenue; they wanted it reduced"], ["Why were many Dalits less involved?", "They wanted their own political rights and reserved seats; Ambedkar disagreed with Congress, leading to the Poona Pact"], ["What made the Dharasana raid famous?", "Volunteers were beaten without fighting back, and reports in foreign newspapers turned world opinion against British rule"]],
+  r: ["Non-Cooperation = refuse to cooperate; Civil Disobedience = break laws.", "Each social group: why they joined and what they wanted.", "Gandhi–Irwin Pact: March 1931; Gandhi then went to the Second Round Table Conference."] });
+M("h4", 1, "Who led the volunteers at Dharasana salt works after Gandhi's arrest?", ["Sarojini Naidu", "Annie Besant", "Kasturba Gandhi", "Aruna Asaf Ali"], 0, "She led the Dharasana Satyagraha in May 1930.");
+M("h4", 2, "Why did rich peasants support the Civil Disobedience Movement?", ["They wanted salt", "Falling prices in the Depression made revenue hard to pay", "They wanted factories", "They opposed khadi"], 1, "They demanded a cut in land revenue.");
+S("h4", 2, "Name the 1932 agreement between Gandhi and Ambedkar on reserved seats.", ["poona pact", "the poona pact"], "The Poona Pact, September 1932.");
+W("h4", 3, "exam", 6, "How did different social groups take part in the Civil Disobedience Movement? Refer to three groups.", "Rich peasants: hit by falling prices, wanted revenue reduced [2]. Business classes: wanted protection from foreign goods and supported the boycott at first [2]. Women: joined marches, made salt, picketed shops [2]. (Also accept poor peasants on rents, workers in Nagpur and elsewhere.)");
+F("h4", "Non-Cooperation vs Civil Disobedience", "Non-Cooperation refused cooperation; Civil Disobedience broke colonial laws.");
+F("h4", "Poona Pact (1932)", "Gandhi and Ambedkar: reserved seats for Depressed Classes within the general electorate.");
+F("h4", "Garhwal Rifles, Peshawar 1930", "Soldiers refused to fire on unarmed Khudai Khidmatgar protesters.");
+
+N("h5", { s: "Quit India (1942) was the last great mass movement. With the leaders arrested at once, ordinary people, students and underground activists carried it on: they attacked symbols of British power, set up parallel governments and spread news secretly. It was crushed within months, but it showed Britain that India could no longer be ruled against its will.",
+  d: [["August Kranti Maidan", "The new name of Gowalia Tank Maidan in Mumbai, where the Quit India resolution was passed."], ["Underground movement", "Secret activity carried on by leaders who evaded arrest, e.g. Jayaprakash Narayan and Ram Manohar Lohia."], ["Aga Khan Palace", "Pune building where Gandhi was imprisoned; Kasturba Gandhi died there in 1944."]],
+  k: ["The Cripps Mission (March 1942) offered dominion status after the war, which Congress rejected.", "Ballia in UP set up a parallel government under Chittu Pandey; Satara's lasted the longest.", "Matangini Hazra, aged 73, was shot while leading a procession with the flag in Tamluk.", "The Muslim League and the Communist Party did not support the movement."],
+  e: [["Exam-style: Why did Congress launch Quit India in 1942?", "The Cripps Mission failed; Japan was advancing towards India; wartime shortages and price rises caused anger; Congress wanted full independence at once"], ["Name two ways the movement carried on after the arrests", "Parallel governments (Ballia, Satara, Tamluk) and the secret Congress Radio run by Usha Mehta"], ["Why is Quit India seen as a turning point?", "It showed that people would resist British rule even without leaders, so the British realised they could not hold India after the war"]],
+  r: ["Date: resolution 8 August 1942; arrests 9 August.", "Give names: Aruna Asaf Ali, Usha Mehta, Jayaprakash Narayan, Matangini Hazra.", "Balance success (mass participation) and failure (crushed by 1943)."] });
+M("h5", 1, "Gowalia Tank Maidan, where Quit India was launched, is in…", ["Delhi", "Bombay (Mumbai)", "Calcutta", "Lahore"], 1, "Now called August Kranti Maidan.");
+M("h5", 2, "Which group did NOT support the Quit India Movement?", ["Students", "The Muslim League", "Peasants in Ballia", "Women activists"], 1, "The Muslim League stayed away.");
+S("h5", 2, "Name the 73-year-old woman shot while carrying the flag in Tamluk in 1942.", ["matangini hazra"], "Matangini Hazra.");
+W("h5", 3, "exam", 6, "Explain why the Quit India Movement was launched in 1942 and why it is seen as a turning point.", "Reasons, any three: failure of the Cripps Mission [1]; Japanese advance and fear of invasion [1]; wartime price rises and shortages [1]; demand for complete independence [1]. Turning point, any two: mass participation without leaders [1]; parallel governments showed British authority could collapse [1]; Britain realised it could not rule India for long after the war [1].");
+F("h5", "Cripps Mission (1942) offered…", "Dominion status after the war; Congress rejected it.");
+F("h5", "Two parallel governments of 1942", "Ballia (UP) and Satara (Maharashtra); also Tamluk (Bengal).");
+F("h5", "Leaders of the underground movement", "Jayaprakash Narayan and Ram Manohar Lohia.");
+
+/* ---------- Global Perspectives ---------- */
+N("gp1", { s: "Before using any piece of information, decide what kind it is, because that tells you how much weight it can carry in an argument. Facts and statistics can be checked; opinions and value judgements show what someone believes; predictions can't be proven yet. Strong arguments rest on checkable evidence, not just on opinions.",
+  d: [["Evidence", "Information used to support or challenge a claim."], ["Anecdote", "A single personal story: interesting, but weak evidence on its own."], ["Statistic", "A number from data, e.g. '45% of students walk to school'."]],
+  k: ["'Experts believe…' reports an opinion, even if the experts are reliable.", "A prediction becomes checkable only after the date has passed.", "'Should', 'must', 'ought to' usually signal a value judgement.", "A fact can still be used selectively to support one side."],
+  e: [["Classify: 'In 2023, 62% of our class owned a smartphone.'", "Fact (a statistic): it can be checked against the survey"], ["Classify: 'My cousin got ill after eating street food, so street food is unsafe.'", "Anecdote leading to an opinion: one case does not prove a general claim"], ["Classify: 'Electric cars will replace petrol cars by 2040.'", "Prediction: it is about the future and can't be checked yet"]],
+  r: ["Look for signal words, but always ask: can this be checked?", "Explain why, not just the label, for full marks.", "Anecdotes are weak evidence."] });
+M("gp1", 1, "'Schools should start at 9 a.m.' This is a…", ["fact", "value judgement", "statistic", "prediction"], 1, "'Should' signals what someone thinks ought to happen.");
+M("gp1", 2, "'My cousin got ill after eating street food, so all street food is unsafe.' The evidence used is…", ["a statistic", "an anecdote", "a prediction", "a primary survey"], 1, "One personal story is not enough to prove a general claim.");
+S("gp1", 1, "Classify: 'Electric cars will replace petrol cars by 2040.'", ["prediction", "a prediction"], "It is about the future.");
+W("gp1", 2, "struct", 4, "Classify each statement and explain your choice.\n(a) 'In 2023, 62% of our class owned a smartphone.' [2]\n(b) 'Phones are the worst invention for children.' [2]", "(a) Fact/statistic [1]: it can be checked against the survey results [1]. (b) Opinion/value judgement [1]: 'worst' shows a personal belief that can't be proven [1].");
+F("gp1", "Anecdote", "A single personal story: weak evidence on its own.");
+F("gp1", "Signal words for value judgements", "should, must, ought to, best, worst");
+F("gp1", "Can a prediction be checked?", "Only after the date has passed.");
+
+N("gp2", { s: "People see the same issue differently because of who they are and what they care about. To explain a perspective, say who holds it, what they think, why (their reasons), what evidence they use, and what values or interests lie behind it. Comparing two perspectives shows where they agree, where they clash and which is better supported.",
+  d: [["Stakeholder", "A person or group affected by, or interested in, an issue."], ["Values", "What a person thinks matters most, e.g. safety, money, tradition, nature."], ["Bias", "Leaning towards one side, often because of personal interest."]],
+  k: ["A tourist, a hotel owner and a villager may each see a new resort differently.", "Same evidence can support different perspectives depending on values.", "Evaluate a perspective by the strength of its reasoning and evidence, not by who you agree with.", "Use phrases: 'From the perspective of…', 'This view is based on…'."],
+  e: [["A new resort is planned in a village. Give a hotel owner's and a farmer's perspective.", "Hotel owner: good, because it brings jobs and tourists' money. Farmer: bad, because it may use scarce water and land for crops."], ["Which values lie behind a parent's view that school uniforms are good?", "Equality, discipline and saving money on clothes"], ["How could you judge which perspective is stronger?", "Compare reasons and evidence: is the evidence reliable, recent and relevant?"]],
+  r: ["Always name whose perspective it is.", "Reason ≠ evidence: give both.", "Stay balanced before you judge."] });
+M("gp2", 1, "A person or group affected by an issue is called a…", ["stakeholder", "researcher", "statistic", "source"], 0, "They have a stake in the outcome.");
+M("gp2", 2, "Which phrase best introduces a perspective in your answer?", ["I am right because…", "From the perspective of local farmers…", "Everyone knows that…", "It is obvious that…"], 1, "It names whose view is being explained.");
+S("gp2", 1, "What word describes what a person thinks matters most, e.g. safety, money, nature?", ["values", "value"], "Values shape perspectives.");
+W("gp2", 3, "exam", 6, "A large resort is planned near a fishing village. Explain the perspectives of two different stakeholders and say which perspective you think is better supported.", "Stakeholder 1 named, view, reason and evidence/value [2]. Stakeholder 2 named, view, reason and evidence/value [2]. Judgement comparing reasoning and evidence [2].");
+F("gp2", "Stakeholder", "A person or group affected by, or interested in, an issue.");
+F("gp2", "Five parts of a perspective", "Who, what they think, reasons, evidence, values.");
+F("gp2", "How do you judge which perspective is stronger?", "By the quality of its reasoning and evidence.");
+
+N("gp3", { s: "Most issues have several causes and several consequences. To judge which is most important, don't just choose one: compare at least two against clear criteria, such as how many people are affected, how serious the effect is, how long it lasts and whether it leads to other problems. End with a reasoned judgement.",
+  d: [["Criteria", "Standards used to make a judgement, e.g. scale, severity, duration."], ["Underlying cause", "A deep, long-term cause, such as poverty."], ["Trigger", "The short-term event that sets something off."]],
+  k: ["Water shortage: causes include low rainfall (trigger), population growth and wasteful farming (underlying).", "A cause that leads to many others is often the most important.", "Consequences can be immediate (floods destroy homes) or long-term (disease, migration).", "Write 'X is more important than Y because… whereas…'."],
+  e: [["Which is more important as a cause of traffic jams in cities: more cars or poor public transport?", "Poor public transport, because it forces people to use cars, so it underlies the growth in cars and affects everyone daily."], ["Consequences of a factory closing: lost jobs or less tax for the town?", "Lost jobs are more important in the short term because families lose income at once; less tax affects services later."], ["Trigger vs underlying cause of a flood", "Trigger: a very heavy storm. Underlying cause: deforestation and blocked drains."]],
+  r: ["Compare: use 'more important than' and 'whereas'.", "State your criterion explicitly.", "Short-term vs long-term is a useful contrast."] });
+M("gp3", 1, "The short-term event that sets off a problem is called the…", ["trigger", "criterion", "perspective", "evidence"], 0, "e.g. a storm that triggers a flood.");
+M("gp3", 2, "Which sentence makes the best judgement?", ["Pollution is bad.", "Health effects are more important than lost tourism because they affect more people for longer, whereas tourism can recover.", "There are many consequences.", "I think everything is important."], 1, "It compares two options using criteria.");
+S("gp3", 2, "Give one criterion you could use to decide which consequence is most important.", ["number of people affected", "scale", "severity", "duration", "how long it lasts", "how many people"], "e.g. scale, severity, duration.");
+W("gp3", 3, "exam", 6, "Identify two causes of water shortage in Indian cities and explain which you think is more important.", "Cause 1 explained [2], e.g. rapid population growth increases demand. Cause 2 explained [2], e.g. leaking pipes / over-use of groundwater / low rainfall. Judgement comparing the two using a criterion [2].");
+F("gp3", "Underlying cause vs trigger", "Underlying: deep and long-term. Trigger: the short-term event that sets it off.");
+F("gp3", "Four criteria for judging importance", "Scale, severity, duration, knock-on effects.");
+F("gp3", "Sentence frame for a judgement", "'X is more important than Y because…, whereas…'");
+
+N("gp4", { s: "Testing a claim means checking whether it deserves to be believed. Look at the source (who, their expertise, their purpose), the evidence (how much, how recent, how it was collected) and the language (emotive words, exaggeration). Then corroborate: see if independent, reliable sources agree.",
+  d: [["Source", "Where information comes from: a person, organisation, website or publication."], ["Expertise", "Specialist knowledge that makes a source more trustworthy on a topic."], ["Emotive language", "Words chosen to stir feelings rather than inform, e.g. 'disaster', 'miracle'."]],
+  k: ["Ask: Who? Why? When? What evidence? Who agrees?", "A recent study with a large sample is more convincing than an old one with 10 people.", "Sponsored research may be biased towards the sponsor.", "'Scientists say…' without names or links is weak."],
+  e: [["A post says 'Drinking hot water cures colds, 100% guaranteed!' How would you test it?", "Check who wrote it and their expertise; look for scientific studies; compare with health organisations; note the exaggerated, emotive language"], ["Which is more reliable: a government census or a social media poll?", "The census: large, official, carefully collected data; a social media poll is self-selected and unrepresentative"], ["Why is a company's own survey of its product weaker evidence?", "It has a vested interest and may choose questions or results that favour it"]],
+  r: ["Comment on the source and the evidence, not just your feelings.", "Exaggeration ('100% guaranteed') weakens a claim.", "Suggest a specific way to check, e.g. a named type of source."] });
+M("gp4", 1, "'Cures everything, 100% guaranteed!' The language here is…", ["neutral", "exaggerated and emotive", "statistical", "scientific"], 1, "Absolute promises are a warning sign.");
+M("gp4", 2, "Which source is most reliable for India's population?", ["A social media poll", "A government census", "A friend's estimate", "An advert"], 1, "Large, official and carefully collected.");
+S("gp4", 2, "What word describes specialist knowledge that makes a source more trustworthy?", ["expertise"], "e.g. a doctor writing about health.");
+W("gp4", 3, "exam", 6, "A website claims: 'Drinking hot water cures colds, 100% guaranteed!' Explain three ways you could test this claim.", "Any three, each explained [2]: check the author's expertise and purpose; look for scientific evidence/studies with large samples; corroborate with reliable health organisations; note emotive, exaggerated language; check the date.");
+F("gp4", "Five questions to test a claim", "Who? Why? When? What evidence? Who agrees?");
+F("gp4", "Why is sponsored research less reliable?", "It may be biased towards the sponsor.");
+F("gp4", "Emotive language", "Words that stir feelings rather than inform.");
+
+N("gp5", { s: "Research is only as good as its question and methods. A clear, focused question leads to the right method; a well-designed questionnaire avoids leading questions; a large, representative sample gives reliable data. Analyse results with tables and charts, look for patterns and anomalies, and be honest about limitations.",
+  d: [["Closed question", "Has fixed answers to choose from, e.g. yes/no or a scale; easy to count."], ["Open question", "Lets people answer in their own words; gives detail but is harder to analyse."], ["Leading question", "Pushes people towards an answer, e.g. 'Don't you agree that…?'"]],
+  k: ["Mix closed and open questions in a survey.", "Pilot (test) a questionnaire on a few people first.", "Representative sample: includes different ages, classes, genders, etc.", "Limitations: small sample, one location, people not telling the truth."],
+  e: [["Improve this leading question: 'Don't you agree the canteen food is terrible?'", "'How would you rate the canteen food from 1 (poor) to 5 (excellent)?'"], ["A student surveys only Class 8 about bus timings for the whole school. Problem?", "The sample isn't representative: other classes may have different needs"], ["Suggest how to present data on how students travel to school", "A bar chart or pie chart of the number using each type of transport"]],
+  r: ["Avoid leading questions.", "Bigger and more varied samples are more reliable.", "Always include an evaluation: strengths, limitations, improvements."] });
+M("gp5", 1, "'Don't you agree the canteen food is terrible?' is a…", ["closed question", "leading question", "fair question", "open question"], 1, "It pushes people towards one answer.");
+M("gp5", 2, "Why should you pilot a questionnaire?", ["To make it longer", "To test it on a few people and fix unclear questions", "To avoid needing a sample", "To get the answers you want"], 1, "Testing first catches confusing questions.");
+S("gp5", 1, "What type of question has fixed answers, such as yes/no?", ["closed", "closed question", "a closed question"], "Closed questions are easy to count.");
+W("gp5", 3, "exam", 6, "A student wants to find out how students travel to school. Describe a suitable research method, explain how to choose the sample and suggest how to present the results.", "Method: questionnaire with closed questions (e.g. transport type, time taken) [2]. Sample: large and representative across classes and areas, chosen fairly [2]. Presentation: bar or pie chart/table, with a reason [2].");
+F("gp5", "Open vs closed questions", "Open: own words, detailed. Closed: fixed answers, easy to count.");
+F("gp5", "What is a leading question?", "A question that pushes people towards a particular answer.");
+F("gp5", "Three limitations to mention", "Small sample, one location, people not answering honestly.");
+/* ---------- Hindi ---------- */
+N("hi1", { s: "Describe a whole day in order using sequence words: सबसे पहले (first of all), फिर / उसके बाद (then / after that), … से पहले (before …), … के बाद (after …) and अंत में (finally). Add the day of the week and the time to make your answers detailed, and make every verb agree with the speaker's gender.",
+  d: [["ब्रश करना", "To brush (teeth)"], ["तैयार होना", "To get ready"], ["गृहकार्य", "Homework"], ["रात का खाना", "Dinner"]],
+  k: ["Days: सोमवार, मंगलवार, बुधवार, गुरुवार, शुक्रवार, शनिवार, रविवार।", "Parts of the day: सुबह (morning), दोपहर (afternoon), शाम (evening), रात (night).", "Sequence: नाश्ते के बाद मैं स्कूल जाता हूँ। सोने से पहले मैं पढ़ती हूँ।", "Plural respect form: मेरे पिताजी दफ़्तर जाते हैं। (always -ते हैं for respect)"],
+  e: [["Say: 'After breakfast I go to school by bus.' (a girl)", "नाश्ते के बाद मैं बस से स्कूल जाती हूँ।"], ["Say: 'On Sundays I play cricket in the evening.' (a boy)", "रविवार को मैं शाम को क्रिकेट खेलता हूँ।"], ["Say: 'Before sleeping, I read a book.' (a girl)", "सोने से पहले मैं किताब पढ़ती हूँ।"]],
+  r: ["Use को with days and parts of the day: रविवार को, शाम को (but सुबह / रात often without को).", "बस से = by bus; पैदल = on foot.", "Respect: elders take the plural verb (-ते हैं)."] });
+M("hi1", 1, "Which word means 'Wednesday'?", ["मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार"], 1, "बुधवार = Wednesday.");
+M("hi1", 2, "'नाश्ते के बाद' means…", ["before breakfast", "after breakfast", "during breakfast", "without breakfast"], 1, "के बाद = after.");
+S("hi1", 2, "Hindi word for 'homework' (Hindi or Roman script).", ["गृहकार्य", "grihkarya", "grihakarya", "गृह कार्य", "होमवर्क", "homework"], "गृहकार्य.");
+W("hi1", 3, "exam", 5, "अपने रविवार के दिन के बारे में पाँच वाक्य लिखिए। (Use सबसे पहले, फिर, उसके बाद, अंत में)", "Five correct sentences [2]; sequence words used correctly [1]; verbs agree with gender [1]; times/days included [1].");
+F("hi1", "Sequence words", "सबसे पहले, फिर, उसके बाद, अंत में");
+F("hi1", "'Before sleeping'", "सोने से पहले");
+F("hi1", "Days of the week", "सोमवार, मंगलवार, बुधवार, गुरुवार, शुक्रवार, शनिवार, रविवार");
+
+N("hi2", { s: "Talk about the people around you and what you do together. Describe appearance (लंबा, छोटा, बाल) and personality (हँसमुख, शांत, मददगार), name relatives precisely, and describe how your family celebrates festivals and spends free time.",
+  d: [["हँसमुख", "Cheerful"], ["मददगार", "Helpful"], ["मेला", "Fair (event)"], ["मिठाई बाँटना", "To share sweets"]],
+  k: ["Relatives: चाचा (father's younger brother), ताऊ (father's elder brother), बुआ (father's sister), मामा (mother's brother), मौसी (mother's sister).", "Likes with अच्छा लगना: मुझे गाना गाना अच्छा लगता है। मुझे होली अच्छी लगती है।", "Festivals: दीवाली पर हम दीये जलाते हैं; होली पर रंग खेलते हैं; ईद पर सेवइयाँ बनती हैं।", "Describe: मेरी दादी के बाल सफ़ेद हैं और वे बहुत हँसमुख हैं।"],
+  e: [["Say: 'My aunt (mother's sister) is very helpful.'", "मेरी मौसी बहुत मददगार हैं।"], ["Say: 'I like painting.'", "मुझे चित्रकारी करना अच्छा लगता है। / मुझे चित्रकारी पसंद है।"], ["Say: 'On Diwali we light lamps and share sweets.'", "दीवाली पर हम दीये जलाते हैं और मिठाई बाँटते हैं।"]],
+  r: ["Use हैं (plural) for elders out of respect: मेरी दादी … हैं।", "मौसी (mother's side) vs बुआ (father's side).", "अच्छा लगना agrees with the thing liked: होली अच्छी लगती है।"] });
+M("hi2", 1, "Your father's sister is your…", ["मौसी", "बुआ", "मामी", "चाची"], 1, "बुआ = father's sister.");
+M("hi2", 2, "Choose the correct sentence.", ["मुझे होली अच्छा लगता है।", "मुझे होली अच्छी लगती है।", "मैं होली अच्छी लगती हूँ।", "मुझे होली अच्छे लगते हैं।"], 1, "होली is feminine, so अच्छी लगती है।");
+S("hi2", 2, "Hindi word for 'cheerful' (Hindi or Roman script).", ["हँसमुख", "hansmukh", "hasmukh", "हंसमुख"], "हँसमुख.");
+W("hi2", 3, "exam", 5, "अपने किसी रिश्तेदार का वर्णन पाँच वाक्यों में कीजिए। (रूप, स्वभाव, शौक़)", "Five sentences [2]; appearance and personality adjectives [1]; respect plural used for elders [1]; correct agreement [1].");
+F("hi2", "मामा / मौसी / चाचा / बुआ", "Mother's brother / mother's sister / father's younger brother / father's sister");
+F("hi2", "'I like singing'", "मुझे गाना गाना अच्छा लगता है।");
+F("hi2", "मददगार", "Helpful");
+
+N("hi3", { s: "A strong diary entry tells events in order and shows how you felt and what you learned. The trickiest grammar is the past tense: with transitive verbs use ने, and then the verb agrees with the object (मैंने रोटी खाई); with verbs like जाना and आना there is no ने (मैं गई).",
+  d: [["अफ़सोस", "Regret"], ["सबक", "Lesson"], ["यादगार", "Memorable"], ["घबराहट", "Nervousness"]],
+  k: ["ने + object agreement: मैंने चिट्ठी लिखी। मैंने खाना खाया।", "No ने with जाना, आना, सोना, उठना: मैं जल्दी उठी।", "Linkers: सबसे पहले, फिर, अचानक (suddenly), आख़िरकार (at last).", "Reflection lines: आज मैंने सीखा कि… / मुझे बहुत अफ़सोस हुआ कि…"],
+  e: [["Diary sentence: 'Suddenly it started raining.'", "अचानक बारिश होने लगी।"], ["Diary sentence (girl): 'I wrote a letter to my grandmother.'", "मैंने अपनी दादी को चिट्ठी लिखी।"], ["Ending for an entry about a lost match", "हम मैच हार गए, पर आज मैंने सीखा कि हार से भी बहुत कुछ सीखा जा सकता है।"]],
+  r: ["Don't write 'मैंने गया': जाना never takes ने.", "With ने, check the object's gender: रोटी खाई, खाना खाया.", "Show feelings and a lesson, not just a list."] });
+M("hi3", 1, "Which sentence is correct?", ["मैंने स्कूल गया।", "मैं स्कूल गया।", "मुझे स्कूल गया।", "मैंने स्कूल गई।"], 1, "जाना does not take ने.");
+M("hi3", 2, "Choose the correct form: 'मैंने एक कहानी ___।'", ["लिखा", "लिखी", "लिखे", "लिखता"], 1, "With ने the verb agrees with कहानी (feminine).");
+S("hi3", 2, "Hindi word for 'suddenly' (Hindi or Roman script).", ["अचानक", "achanak"], "अचानक.");
+W("hi3", 3, "exam", 6, "एक ऐसे दिन के बारे में डायरी लिखिए जब आप किसी परीक्षा या प्रतियोगिता से पहले घबराए हुए थे। (60–80 शब्द)", "Format—date/day/time, प्रिय डायरी, name [2]; content—events, feelings (घबराहट), outcome, lesson learned [2]; language—correct past tense with/without ने, agreement, linkers [2].");
+F("hi3", "When do you use ने in the past tense?", "With transitive verbs (खाना, लिखना, देखना). Then the verb agrees with the object.");
+F("hi3", "मैं गया or मैंने गया?", "मैं गया: जाना never takes ने.");
+F("hi3", "Reflection line", "आज मैंने सीखा कि…");
+
+N("hi4", { s: "Informal letters have a fixed format, but the wording changes with the reader and the occasion. Greet elders with respect and younger people with blessings; open by asking after their health; give the main message in one or two paragraphs; and close with greetings to the family and the correct relationship sign-off.",
+  d: [["बधाई पत्र", "A letter of congratulations"], ["धन्यवाद पत्र", "A thank-you letter"], ["शुभाशीर्वाद", "Blessings (used when writing to someone younger)"], ["आज्ञाकारी", "Obedient (used in signing off to elders)"]],
+  k: ["To someone younger: प्रिय अनुज, शुभाशीर्वाद। … तुम्हारा बड़ा भाई", "To an elder: पूज्य पिताजी, सादर प्रणाम। … आपका आज्ञाकारी पुत्र", "Congratulations: तुम्हारी सफलता पर तुम्हें हार्दिक बधाई!", "Thanks: आपके भेजे हुए उपहार के लिए बहुत-बहुत धन्यवाद।"],
+  e: [["Opening of a letter congratulating a friend on winning a race", "प्रिय मित्र अमन, सप्रेम नमस्ते। दौड़ प्रतियोगिता में प्रथम आने पर तुम्हें हार्दिक बधाई!"], ["Line thanking your uncle for a birthday gift", "मेरे जन्मदिन पर भेजी गई सुंदर घड़ी के लिए आपका बहुत-बहुत धन्यवाद।"], ["Advice line to a younger brother", "परीक्षा के दिनों में समय पर सोना और रोज़ थोड़ा-थोड़ा पढ़ना।"]],
+  r: ["Match greeting and sign-off to the reader (elder, friend, younger).", "Keep the date and address at the top in the right order.", "Answer every point in the question."] });
+M("hi4", 1, "When writing to your younger brother, which greeting fits?", ["सादर प्रणाम", "शुभाशीर्वाद", "आदरणीय महोदय", "सेवा में"], 1, "Elders send blessings to younger people.");
+M("hi4", 2, "Which line congratulates someone?", ["आपके उपहार के लिए धन्यवाद।", "तुम्हारी सफलता पर हार्दिक बधाई!", "मैं यहाँ कुशल हूँ।", "पत्र का उत्तर जल्दी देना।"], 1, "हार्दिक बधाई = heartfelt congratulations.");
+S("hi4", 2, "Hindi for 'thank-you letter' (Hindi or Roman script).", ["धन्यवाद पत्र", "dhanyavad patra", "dhanyawad patra", "धन्यवाद-पत्र"], "धन्यवाद पत्र.");
+W("hi4", 3, "exam", 6, "अपने चाचाजी को पत्र लिखकर उनके भेजे जन्मदिन के उपहार के लिए धन्यवाद दीजिए। (60–80 शब्द)", "Format—address, date, पूज्य चाचाजी, सादर प्रणाम, closing आपका/आपकी प्रिय भतीजा/भतीजी [2]; content—thanks, describes gift and how it is used, family news [2]; language—respectful forms (आप, -ते हैं), accuracy [2].");
+F("hi4", "Sign-off to your father", "आपका आज्ञाकारी पुत्र / आपकी आज्ञाकारी पुत्री");
+F("hi4", "Greeting when writing to someone younger", "शुभाशीर्वाद");
+F("hi4", "'Heartfelt congratulations'", "हार्दिक बधाई");
+
+N("hi5", { s: "In the picture task the options often look similar, so the answer depends on one detail: a number, a colour, a place, a means of transport or a word like नहीं. Learn the word sets that come up most, and listen to the whole sentence before choosing, because the important word may come at the end.",
+  d: [["सवारी / वाहन", "Means of transport"], ["जानवर", "Animal"], ["खेल", "Sport/game"], ["कपड़े", "Clothes"]],
+  k: ["Transport: बस, रेलगाड़ी (train), साइकिल, हवाई जहाज़ (aeroplane), नाव (boat).", "Sports: क्रिकेट, फ़ुटबॉल, तैराकी (swimming), दौड़ (running), बैडमिंटन.", "Clothes: कमीज़ (shirt), पतलून (trousers), टोपी (cap), जूते (shoes), साड़ी.", "Colours: लाल, पीला, हरा, नीला, काला, सफ़ेद, भूरा (brown)."],
+  e: [["You hear: 'हम गाँव रेलगाड़ी से जाएँगे।' Pictures: bus / train / car", "Train: रेलगाड़ी"], ["You hear: 'मुझे तैराकी सबसे ज़्यादा पसंद है।' Pictures: cricket / swimming / running", "Swimming: तैराकी"], ["You hear: 'मेरे पास तीन पीली पेंसिलें हैं।' Pictures: 3 red / 3 yellow / 2 yellow", "3 yellow pencils"]],
+  r: ["Name each picture in Hindi before the audio starts.", "Listen for two details at once, e.g. number and colour.", "नहीं or लेकिन can change the answer at the last moment."] });
+M("hi5", 1, "You hear: 'हम गाँव रेलगाड़ी से जाएँगे।' Which picture?", ["A bus", "A train", "An aeroplane", "A bicycle"], 1, "रेलगाड़ी = train.");
+M("hi5", 2, "You hear: 'मेरे पास तीन पीली पेंसिलें हैं।' Which picture?", ["Three red pencils", "Three yellow pencils", "Two yellow pencils", "Three yellow books"], 1, "तीन = three, पीली = yellow, पेंसिलें = pencils.");
+S("hi5", 1, "Hindi word for 'swimming' (Hindi or Roman script).", ["तैराकी", "tairaki", "tairaaki"], "तैराकी.");
+M("hi5", 2, "You hear: 'आज मैंने टोपी नहीं, जूते ख़रीदे।' What was bought?", ["A cap", "Shoes", "A cap and shoes", "A shirt"], 1, "टोपी नहीं (not the cap); जूते (shoes) were bought.");
+F("hi5", "रेलगाड़ी / हवाई जहाज़ / नाव", "Train / aeroplane / boat");
+F("hi5", "कमीज़ / पतलून / टोपी", "Shirt / trousers / cap");
+F("hi5", "भूरा", "Brown");
+
+N("hi6", { s: "In the longer listening task, the passage gives several details that sound like answers. Read every question first and predict the kind of answer (a time, a place, a person, a reason). While listening, follow the questions in order and watch for words that change the information, such as पहले… फिर, लेकिन and नहीं.",
+  d: [["कितने बजे", "At what time"], ["किसके साथ", "With whom"], ["किसलिए", "For what purpose"], ["आख़िर में", "In the end"]],
+  k: ["Reason words: क्योंकि (because), इसलिए (so).", "Time words: कल (yesterday/tomorrow, from the verb tense), परसों (day before yesterday/after tomorrow), अगले हफ़्ते (next week).", "Number traps: बीस (20) vs पच्चीस (25); साढ़े (half past) vs सवा (quarter past).", "The answer to किसके साथ is a person: माँ के साथ, दोस्तों के साथ."],
+  e: [["You hear: 'सोनू अपने दादाजी के साथ पार्क गया क्योंकि मौसम अच्छा था।' Q: सोनू किसके साथ गया?", "दादाजी के साथ"], ["Same passage. Q: वह पार्क क्यों गया?", "क्योंकि मौसम अच्छा था"], ["You hear: 'फ़िल्म साढ़े पाँच बजे नहीं, सवा छह बजे शुरू होगी।' Q: फ़िल्म कब शुरू होगी?", "सवा छह बजे (6:15)"]],
+  r: ["Underline the question word before listening.", "क्योंकि introduces the reason.", "Check the tense of कल from the verb."] });
+M("hi6", 1, "Which question word asks 'with whom'?", ["किसलिए", "किसके साथ", "कितने बजे", "कहाँ"], 1, "किसके साथ = with whom.");
+M("hi6", 2, "You hear: 'फ़िल्म साढ़े पाँच बजे नहीं, सवा छह बजे शुरू होगी।' When will the film start?", ["5:30", "6:15", "5:15", "6:30"], 1, "नहीं cancels साढ़े पाँच; सवा छह = 6:15.");
+M("hi6", 2, "You hear: 'सोनू अपने दादाजी के साथ पार्क गया क्योंकि मौसम अच्छा था।' Why did Sonu go to the park?", ["His grandfather was ill", "The weather was good", "He had a match", "School was closed"], 1, "क्योंकि मौसम अच्छा था = because the weather was good.");
+S("hi6", 2, "Hindi word for 'because' (Hindi or Roman script).", ["क्योंकि", "kyonki", "kyunki"], "क्योंकि.");
+F("hi6", "क्योंकि / इसलिए", "Because / so");
+F("hi6", "सवा छह बजे", "6:15 (quarter past six)");
+F("hi6", "परसों", "The day before yesterday or the day after tomorrow (the verb tense tells you which).");
+
+/* ---------- Digital Literacy ---------- */
+N("d1", { s: "Every number system counts the same way: when a place runs out of digits, it resets to 0 and carries 1 to the next place. In decimal that happens after 9; in binary after 1; in octal after 7; in hexadecimal after F (15). The place values are powers of the base: 1, base, base², base³…",
+  d: [["Place value", "The value of a position: a power of the base."], ["Hex digits A–F", "A = 10, B = 11, C = 12, D = 13, E = 14, F = 15."], ["Positional notation", "A digit's value depends on its position as well as on the digit."]],
+  k: ["Counting in binary: 0, 1, 10, 11, 100, 101, 110, 111, 1000.", "Counting in octal: …6, 7, 10, 11. There is no 8 or 9.", "Counting in hex: …9, A, B, C, D, E, F, 10.", "Octal → binary: each octal digit becomes 3 bits (5₈ = 101₂); hex → binary: each hex digit becomes 4 bits (B₁₆ = 1011₂)."],
+  e: [["What comes after 7₈ in octal?", "10₈ (which is 8 in decimal)"], ["Convert 3A₁₆ to decimal", "3 × 16 + 10 = 58"], ["Convert 64₈ to binary", "6 → 110, 4 → 100, so 110100₂"]],
+  r: ["Always write the base when it isn't obvious: 10₂ ≠ 10₁₀.", "A hex digit = 4 bits; an octal digit = 3 bits.", "Check digit limits: 9 is invalid in octal, G is invalid in hex."] });
+M("d1", 1, "What comes after 7 when counting in octal?", ["8", "10", "A", "0"], 1, "Octal has no 8: it carries to 10₈.");
+M("d1", 2, "What is 3A₁₆ in decimal?", ["310", "58", "46", "13"], 1, "3 × 16 + 10 = 58.");
+S("d1", 2, "Convert 64₈ to binary.", ["110100"], "6 → 110 and 4 → 100.");
+W("d1", 3, "struct", 3, "(a) Write the decimal value of the hex digit D. [1]\n(b) Convert B7₁₆ to binary. [1]\n(c) Convert B7₁₆ to decimal. [1]", "(a) 13 [1]. (b) 1011 0111₂ [1]. (c) 11 × 16 + 7 = 183 [1].");
+F("d1", "Hex digits A to F", "A 10, B 11, C 12, D 13, E 14, F 15");
+F("d1", "How many bits per octal digit? Per hex digit?", "Octal: 3 bits. Hex: 4 bits.");
+F("d1", "Counting in binary from 0 to 8", "0, 1, 10, 11, 100, 101, 110, 111, 1000");
+
+N("d2", { s: "To change binary into decimal you can add place values, or use the doubling method: start with the leftmost bit, and for each next bit double your total and add that bit. Both give the same answer; doubling is quick when there is no room to write the place values.",
+  d: [["Doubling method", "Read bits left to right: total = total × 2 + next bit."], ["Powers of 2", "1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024."], ["n-bit maximum", "With n bits, the largest number is 2ⁿ − 1."]],
+  k: ["4 bits can store 0 to 15; 8 bits can store 0 to 255.", "10000000₂ = 128; 10000001₂ = 129.", "Doubling method for 1101: 1 → 1×2+1 = 3 → 3×2+0 = 6 → 6×2+1 = 13.", "A binary number with all 1s is one less than the next power of 2: 1111₂ = 16 − 1 = 15."],
+  e: [["Convert 1101₂ to decimal using doubling", "1 → 3 → 6 → 13"], ["Convert 10010110₂ to decimal", "128 + 16 + 4 + 2 = 150"], ["What is the largest number in 6 bits?", "2⁶ − 1 = 63"]],
+  r: ["Label place values from the right, starting at 1.", "Count the bits carefully: missing one doubles or halves the answer.", "Check: odd decimal ⇔ binary ends in 1."] });
+M("d2", 1, "What is 1111₂ in decimal?", ["4", "15", "16", "1111"], 1, "8 + 4 + 2 + 1 = 15.");
+M("d2", 2, "What is the largest number that can be stored in 6 bits?", ["32", "63", "64", "127"], 1, "2⁶ − 1 = 63.");
+S("d2", 2, "Convert 10010110₂ to decimal.", ["150"], "128 + 16 + 4 + 2 = 150.");
+W("d2", 3, "struct", 3, "(a) Convert 1101₂ to decimal using the doubling method, showing each step. [2]\n(b) State whether 1101₂ is odd or even and how you can tell from the binary. [1]", "(a) 1 → 1×2+1 = 3 → 3×2+0 = 6 → 6×2+1 = 13 [2]. (b) Odd: the last bit is 1 [1].");
+F("d2", "Doubling method", "Left to right: total = total × 2 + next bit.");
+F("d2", "Largest number in n bits", "2ⁿ − 1");
+F("d2", "10000000₂", "128");
+
+N("d3", { s: "To turn decimal into binary, either divide by 2 repeatedly and read the remainders from the bottom up, or subtract the largest powers of 2 that fit and put a 1 in each place you use. Pad with zeros on the left when you need a fixed number of bits, such as a byte.",
+  d: [["Subtraction method", "Take away the largest power of 2 that fits, mark a 1 there, repeat with what is left."], ["Padding", "Adding 0s on the left to fill a set number of bits, e.g. 101 → 00000101."], ["Byte", "8 bits, enough for 0 to 255."]],
+  k: ["77 = 64 + 8 + 4 + 1 → 1001101₂.", "As an 8-bit byte: 01001101.", "Decimal → octal is quick through binary: 77 → 1 001 101 → 115₈.", "Decimal → hex through binary: 77 → 0100 1101 → 4D₁₆."],
+  e: [["Convert 77 to binary by subtraction", "77 − 64 = 13, 13 − 8 = 5, 5 − 4 = 1, 1 − 1 = 0 → 1001101₂"], ["Write 13 as an 8-bit binary number", "1101 → 00001101"], ["Convert 77 to hexadecimal", "0100 1101₂ → 4D₁₆"]],
+  r: ["Repeated division: read remainders from the last to the first.", "Fill unused places with 0, not blanks.", "Convert back to check."] });
+M("d3", 1, "Write 13 as an 8-bit binary number.", ["1101", "00001101", "11010000", "10110000"], 1, "13 = 1101, padded to 8 bits.");
+M("d3", 2, "Which is 77 in binary?", ["1001101", "1011001", "1101001", "1001011"], 0, "64 + 8 + 4 + 1.");
+S("d3", 2, "Convert 77 to hexadecimal.", ["4D", "4d"], "77 = 0100 1101₂ = 4D₁₆.");
+W("d3", 3, "exam", 4, "Convert 156 to binary using the subtraction method, showing your working, then write it in hexadecimal.", "156 − 128 = 28 [1]; 28 − 16 = 12, 12 − 8 = 4, 4 − 4 = 0 [1]; 10011100₂ [1]; 1001 1100 = 9C₁₆ [1].");
+F("d3", "Subtraction method", "Take away the largest power of 2 that fits; put a 1 there; repeat.");
+F("d3", "77 in binary", "1001101₂ (64 + 8 + 4 + 1)");
+F("d3", "Why pad with zeros?", "To fill a fixed number of bits, e.g. a byte.");
+
+N("d4", { s: "Binary is how computers store everything: numbers, text, pictures and sound all become patterns of bits. Units of storage grow in steps: 8 bits make a byte, and bigger units measure files and memory. People use hexadecimal to read and write those bit patterns quickly, for example in colour codes and memory addresses.",
+  d: [["Pixel", "One dot in a digital image; its colour is stored as bits."], ["RGB", "Red, Green, Blue: each 0–255 (00–FF in hex) in a colour code."], ["Unicode", "A character code bigger than ASCII that covers many scripts, including Hindi."]],
+  k: ["Storage units: 1 byte = 8 bits; 1 KB = 1024 bytes; 1 MB = 1024 KB; 1 GB = 1024 MB.", "#FFFFFF is white, #000000 is black, #FF0000 is red.", "A black-and-white image can use 1 bit per pixel (0 = black, 1 = white).", "Sound is stored by sampling the wave many times a second and saving each sample as a binary number."],
+  e: [["What colour is #00FF00?", "Green: red 00, green FF (255), blue 00"], ["How many bytes are in 2 KB?", "2 × 1024 = 2048 bytes"], ["Why can Hindi text not be stored in plain 7-bit ASCII?", "ASCII has only 128 characters for English; Unicode is needed for Devanagari"]],
+  r: ["Colour code order: #RRGGBB.", "Use 1024, not 1000, between units in this course.", "Hex is for people; the computer still stores binary."] });
+M("d4", 1, "What colour is #FFFFFF?", ["Black", "White", "Red", "Blue"], 1, "All three colours at maximum make white.");
+M("d4", 2, "Which code can store Hindi (Devanagari) characters?", ["7-bit ASCII", "Unicode", "Octal", "Morse code"], 1, "Unicode covers many scripts.");
+S("d4", 2, "How many bytes are in 2 KB? (use 1 KB = 1024 bytes)", ["2048"], "2 × 1024 = 2048.");
+W("d4", 3, "struct", 4, "(a) Explain what the code #FF0000 means. [2]\n(b) Describe how a black-and-white picture can be stored in binary. [2]", "(a) Format #RRGGBB [1]; red is FF (255, maximum) and green and blue are 00, so the colour is red [1]. (b) The picture is split into pixels [1]; each pixel is stored as 1 bit, e.g. 0 = black and 1 = white [1].");
+F("d4", "Order of a hex colour code", "#RRGGBB");
+F("d4", "1 KB = ? bytes", "1024");
+F("d4", "Unicode", "A character code covering many scripts, including Hindi.");
+
+N("d5", { s: "A Python program is a sequence of instructions run from top to bottom. Values have types (int, float, str, bool), and the type decides what you can do with them. Use type() to check a value's type and int(), float() and str() to convert between types, especially after input().",
+  d: [["str", "Text in quotes: 'Hello'."], ["bool", "True or False."], ["Concatenation", "Joining strings with +."]],
+  k: ["type(3.0) is float; type('3') is str; type(3 > 2) is bool.", "print('Age:', 14) prints with a space; print('Age: ' + str(14)) needs str().", "Comments start with # and are ignored by Python.", "A NameError means a variable was used before it was created (or spelt differently)."],
+  e: [["What does print(type(7 / 7)) show?", "<class 'float'> (/ always gives a float: 1.0)"], ["Fix: print('You are ' + 14 + ' years old')", "print('You are ' + str(14) + ' years old')"], ["What error? Score = 5 then print(score)", "NameError: Python is case-sensitive, so score was never created"]],
+  r: ["input() returns a string: convert before maths.", "+ joins strings only with strings.", "Names are case-sensitive."] });
+M("d5", 1, "What is the data type of True?", ["int", "str", "bool", "float"], 2, "True and False are Boolean values.");
+M("d5", 2, "print('You are ' + 14 + ' years old') causes an error. Why?", ["Missing colon", "You can't join a str and an int with +", "14 is too large", "print needs brackets"], 1, "Convert with str(14) first.");
+S("d5", 2, "What type does 7 / 7 produce in Python? (int, float, str or bool)", ["float"], "/ always gives a float: 1.0.");
+W("d5", 3, "exam", 4, "Write a Python program that asks the user for their name and year of birth, then prints a message like 'Riya, you will be 15 in 2026.' (Assume the current year is 2026 and they have their birthday this year.)", "name = input(...) [1]; year = int(input(...)) [1]; age = 2026 − year [1]; print with str() conversion or commas giving the message [1].");
+F("d5", "type('3')", "<class 'str'>");
+F("d5", "How do you join text and a number?", "Convert the number with str(), or use commas in print.");
+F("d5", "NameError", "A variable used before it was created, or spelt differently.");
+
+N("d6", { s: "Operators combine values into expressions, and Python evaluates them in a fixed order: brackets, then **, then * / // %, then + −, then comparisons, then not, and, or. Modulus (%) is especially useful: % 2 tests odd and even, and % 10 gives the last digit.",
+  d: [["Expression", "A combination of values and operators that Python evaluates to a single value."], ["Boolean expression", "An expression that is True or False."], ["Operator precedence", "The order in which Python carries out operators."]],
+  k: ["n % 2 == 0 means n is even.", "n % 10 gives the last digit: 347 % 10 = 7.", "n // 10 removes the last digit: 347 // 10 = 34.", "not is applied before and, and before or: not False and False → False."],
+  e: [["Evaluate 17 % 5 + 17 // 5", "2 + 3 = 5"], ["Evaluate (4 + 2) ** 2 // 5", "36 // 5 = 7"], ["Evaluate not (5 > 3) or 2 == 2", "False or True → True"]],
+  r: ["== compares; = assigns.", "// rounds down: −7 // 2 = −4.", "Use brackets to make the order clear."] });
+M("d6", 1, "What is 347 % 10?", ["34", "7", "3", "34.7"], 1, "% 10 gives the last digit.");
+M("d6", 2, "What is (4 + 2) ** 2 // 5?", ["7", "7.2", "6", "36"], 0, "6² = 36, and 36 // 5 = 7.");
+S("d6", 2, "Evaluate 17 % 5 + 17 // 5 in Python.", ["5"], "17 % 5 = 2 and 17 // 5 = 3.");
+W("d6", 3, "struct", 3, "n = 347\n(a) Write an expression that gives the last digit of n. [1]\n(b) Write an expression that gives n without its last digit. [1]\n(c) Write a condition that is True when n is even. [1]", "(a) n % 10 [1]. (b) n // 10 [1]. (c) n % 2 == 0 [1].");
+F("d6", "Test whether n is even", "n % 2 == 0");
+F("d6", "Last digit of n", "n % 10");
+F("d6", "Order of logical operators", "not, then and, then or");
+
+N("d7", { s: "Conditions can be combined and nested. Use and when both parts must be true, or when either part is enough, and not to reverse a condition. A nested if puts one decision inside another, useful when the second question only makes sense after the first answer.",
+  d: [["Compound condition", "Two or more conditions joined with and/or."], ["Nested if", "An if inside another if's block."], ["Range check", "A condition such as 0 <= marks <= 100 that checks a value is between limits."]],
+  k: ["Python allows chained comparisons: 13 <= age <= 19 for a teenager.", "if-elif-else: only the first true branch runs, so order matters.", "Indentation shows which block a line belongs to.", "Use == in conditions, never =."],
+  e: [["Check if age is a teenager", "if 13 <= age <= 19: print('Teenager')"], ["Output? x = 15\nif x > 10 and x % 2 == 0: print('A')\nelif x > 10: print('B')\nelse: print('C')", "B (15 is over 10 but odd)"], ["Nested: print 'Pass with distinction' if marks >= 40 and marks >= 75", "if marks >= 40:\n    if marks >= 75: print('Pass with distinction')\n    else: print('Pass')"]],
+  r: ["Check the most specific condition first.", "Every if/elif/else line ends with a colon.", "Test with values at the boundaries (e.g. exactly 40)."] });
+M("d7", 1, "Which condition is True when age is between 13 and 19 inclusive?", ["13 < age < 19", "13 <= age <= 19", "age == 13 or 19", "age >= 13 or age <= 19"], 1, "Chained comparison including both ends.");
+M("d7", 2, "x = 15\nif x > 10 and x % 2 == 0: print('A')\nelif x > 10: print('B')\nelse: print('C')\nWhat is printed?", ["A", "B", "C", "A and B"], 1, "15 is odd, so the first condition fails; 15 > 10 is True.");
+S("d7", 2, "Which logical operator is True when at least one of its conditions is True?", ["or"], "or needs only one True condition.");
+W("d7", 3, "exam", 5, "Write a Python program that asks for a temperature (a whole number) and prints 'Cold' below 15, 'Pleasant' from 15 to 30, and 'Hot' above 30.", "t = int(input(...)) [1]; if t < 15: print('Cold') [1]; elif t <= 30: print('Pleasant') [1]; else: print('Hot') [1]; correct colons and indentation [1].");
+F("d7", "Chained comparison for 13 to 19", "13 <= age <= 19");
+F("d7", "Nested if", "An if inside another if's block.");
+F("d7", "In if-elif-else, how many branches run?", "Only the first one that is True.");
+
+N("d8", { s: "A while loop keeps repeating as long as its condition is True, so something inside the loop must change to make it False eventually. While loops are perfect when you don't know in advance how many repeats you need, such as asking until the user gives a valid answer.",
+  d: [["Loop condition", "The test checked before each repeat."], ["Counter", "A variable that counts repeats, e.g. count += 1."], ["Validation loop", "Keeps asking for input until it is acceptable."]],
+  k: ["count = 1\nwhile count <= 5:\n    print(count)\n    count += 1   prints 1 to 5.", "Forgetting count += 1 makes an infinite loop.", "A while loop may run zero times if the condition starts False.", "Any for loop with range can be rewritten as a while loop with a counter."],
+  e: [["Output? n = 10\nwhile n > 0:\n    print(n)\n    n -= 3", "10, 7, 4, 1"], ["Validation: keep asking until a number from 1 to 10 is entered", "num = int(input('1-10: '))\nwhile num < 1 or num > 10:\n    num = int(input('Try again: '))"], ["How many times does this run? x = 5\nwhile x < 5: x += 1", "Zero: the condition is False at the start"]],
+  r: ["Change the loop variable inside the loop.", "Check the first and last values: < or <=?", "Use while for 'until', for for 'exactly n times'."] });
+M("d8", 1, "Which loop suits 'keep asking until the password is correct'?", ["for loop", "while loop", "range()", "if statement"], 1, "The number of attempts isn't known in advance.");
+M("d8", 2, "n = 10\nwhile n > 0:\n    print(n)\n    n -= 3\nHow many numbers are printed?", ["3", "4", "10", "It never stops"], 1, "10, 7, 4, 1.");
+S("d8", 2, "x = 5\nwhile x < 5:\n    x += 1\nHow many times does the loop body run?", ["0", "zero"], "The condition is False from the start.");
+W("d8", 3, "exam", 4, "Write a Python program using a while loop that keeps asking the user to enter a number from 1 to 10 until they do, then prints 'Thank you'.", "num = int(input(...)) [1]; while num < 1 or num > 10: [1]; ask again inside the loop [1]; print('Thank you') after the loop [1].");
+F("d8", "What does a while loop need to stop?", "Something inside it that eventually makes the condition False.");
+F("d8", "Can a while loop run zero times?", "Yes, if the condition is False at the start.");
+F("d8", "Validation loop", "Keeps asking for input until it is acceptable.");
+
+N("d9", { s: "A for loop visits each item of a sequence in turn: the letters of a string, the numbers from range(), or the items of a list. Pair it with an accumulator to total or count, or with a 'best so far' variable to find the largest value. A loop inside a loop (nested loop) makes patterns and tables.",
+  d: [["List", "An ordered collection in square brackets, e.g. marks = [45, 78, 62]."], ["Nested loop", "A loop inside another loop: the inner loop runs fully for each outer repeat."], ["Best-so-far variable", "Holds the largest (or smallest) value found so far."]],
+  k: ["for m in [45, 78, 62]: print(m) prints each mark.", "Largest: big = marks[0]; for m in marks: if m > big: big = m.", "for i in range(3):\n    print('*' * (i + 1)) prints *, **, ***.", "Nested: for i in range(3): for j in range(2) runs the inner block 6 times."],
+  e: [["Count the letters 'a' in word", "count = 0\nfor ch in word:\n    if ch == 'a':\n        count += 1"], ["Average of a list of marks", "total = 0\nfor m in marks:\n    total += m\nprint(total / len(marks))"], ["How many stars? for i in range(3): for j in range(4): print('*')", "3 × 4 = 12"]],
+  r: ["Set accumulators before the loop.", "Indentation decides what repeats.", "Inner loops multiply the number of repeats."] });
+M("d9", 1, "for m in [45, 78, 62]: print(m) prints how many lines?", ["1", "3", "45", "185"], 1, "One line per item.");
+M("d9", 2, "for i in range(3):\n    for j in range(4):\n        print('*')\nHow many stars are printed?", ["7", "12", "3", "4"], 1, "The inner loop runs 4 times for each of 3 outer repeats.");
+S("d9", 2, "for i in range(3):\n    print('*' * (i + 1))\nHow many stars are on the last line?", ["3"], "i goes 0, 1, 2, so the last line has 3 stars.");
+W("d9", 3, "exam", 4, "marks = [45, 78, 62, 90, 55]\nWrite Python code using a for loop to find and print the highest mark (without using max()).", "big = marks[0] [1]; for m in marks: [1]; if m > big: big = m [1]; print(big) after the loop [1].");
+F("d9", "Find the largest without max()", "big = first item; loop; if item > big: big = item");
+F("d9", "Nested loop count", "Outer repeats × inner repeats.");
+F("d9", "List example", "marks = [45, 78, 62]");
+
+N("d10", { s: "range() is the usual partner of a for loop. Its three arguments work like a ruler: start where you begin, stop where you must end before, and step how far you jump. A negative step counts down, and len() of a range tells you how many values it makes.",
+  d: [["len(range(...))", "The number of values the range produces."], ["Negative step", "Counts down; start must be bigger than stop."], ["sum(range(...))", "Adds all the values in the range."]],
+  k: ["range(0, 20, 5) → 0, 5, 10, 15.", "range(3, 0, -1) → 3, 2, 1.", "len(range(10, 50, 10)) = 4 (10, 20, 30, 40).", "sum(range(1, 11)) = 55."],
+  e: [["List range(1, 20, 4)", "1, 5, 9, 13, 17"], ["Write a range that gives 9, 6, 3", "range(9, 0, -3)"], ["Print the even numbers from 2 to 20 inclusive", "for i in range(2, 21, 2): print(i)"]],
+  r: ["To include the stop number, go one past it: range(1, 11) for 1 to 10.", "Counting down needs a negative step.", "The step can't be 0."] });
+M("d10", 1, "range(0, 20, 5) produces…", ["0, 5, 10, 15, 20", "0, 5, 10, 15", "5, 10, 15, 20", "0, 4, 8, 12, 16"], 1, "20 is the stop, so it is not included.");
+M("d10", 2, "Which range gives 9, 6, 3?", ["range(9, 3, -3)", "range(9, 0, -3)", "range(3, 9, 3)", "range(9, 0, 3)"], 1, "Stop must be beyond 3 when counting down.");
+S("d10", 2, "What is sum(range(1, 11))?", ["55"], "1 + 2 + … + 10 = 55.");
+W("d10", 3, "struct", 3, "(a) List the numbers produced by range(1, 20, 4). [1]\n(b) Write a for loop that prints the even numbers from 2 to 20 inclusive. [2]", "(a) 1, 5, 9, 13, 17 [1]. (b) for i in range(2, 21, 2): [1] print(i) [1].");
+F("d10", "range(3, 0, -1)", "3, 2, 1");
+F("d10", "How do you include the stop number?", "Use one more than it: range(1, 11) gives 1 to 10.");
+F("d10", "len(range(10, 50, 10))", "4");
 })();
 
 /* Predefined flashcards: [topicId, front, back] */
@@ -5228,16 +6186,18 @@ var MONTH_START = RULES.start, MONTH_END = RULES.end;
 /* ----- TEE revision (built-in syllabus only). After the November exams every topic comes round again until the TEE.
    The study period now runs on past November; November's sessions and progress stay exactly as they were.
    When the TEE dates are known, move TEE.end (the timetable re-plans by itself, keeping everything finished). ----- */
-var TEE = RULES.custom ? null : { from: "2026-12-04", end: "2027-01-31" };
+var TEE = RULES.custom ? null : { from: "2026-12-04", end: "2027-01-31", v: 2 }; /* raise v to re-plan once on every device */
+function teeMark() { return TEE.end + "#" + TEE.v; }
 var NOV_END = MONTH_END;
 if (TEE) MONTH_END = TEE.end;
 function teeOn() { return !!TEE && today() >= TEE.from; }
-function teeStale() { return teeOn() && S && S.teeGen !== TEE.end; }
+function teeStale() { return teeOn() && S && S.teeGen !== teeMark(); }
 /* can this subject be studied on this date: before its November exam, or inside the TEE revision period */
 function subjOpen(sid, d) { var s = SUBJ[sid]; return !!s && (d < s.exam || (!!TEE && d >= TEE.from && d <= TEE.end)); }
 /* is this session still part of the plan ahead (TEE sessions are, even though the November exam is over) */
 function sessLive(x) { return !!x.tee || (!!SUBJ[x.subj] && !examDone(SUBJ[x.subj])); }
-var FLASH_CARDS = FLASH.map(function (f, i) { return TOPIC[f[0]] ? { id: "f" + i, t: f[0], front: f[1], back: f[2], subj: TOPIC[f[0]].subj } : null; }).filter(Boolean); /* cards of a language not taken are skipped; ids keep their position */
+var FLASH_CARDS = FLASH.map(function (f, i) { return TOPIC[f[0]] ? { id: "f" + i, t: f[0], front: f[1], back: f[2], subj: TOPIC[f[0]].subj } : null; }).filter(Boolean);
+if (!RULES.custom) TEE_FLASH.forEach(function (f) { if (TOPIC[f.t]) FLASH_CARDS.push({ id: f.id, t: f.t, front: f.front, back: f.back, subj: TOPIC[f.t].subj, tee: 1 }); }); else TEE_NOTES = {}; /* cards of a language not taken are skipped; ids keep their position */
 function tObj(t) { return (t.n && t.n.o) || "Understand and practise " + t.t + "."; }
 for (var _qi = QUIZ.length - 1; _qi >= 0; _qi--) if (!TOPIC[QUIZ[_qi].t]) QUIZ.splice(_qi, 1);
 QUIZ.forEach(function (q) { q.subj = TOPIC[q.t].subj; });
@@ -5618,7 +6578,7 @@ function teeTasks(sid) {
   return buildTasks(sid, null).filter(function (k) { return k.kind !== "final"; }).map(function (k) {
     var names = (k.tids || []).map(function (id) { return "“" + TOPIC[id].t + "”"; }).join(" and ");
     var o = { key: "tee:" + k.key, subj: k.subj, type: k.kind === "learn" ? "Revision" : k.type, kind: k.kind, tee: 1, topic: "TEE revision · " + k.topic, sub: k.sub, tids: k.tids, dur: k.dur, obj: k.obj, task: k.task, ex: k.ex || null };
-    if (k.kind === "learn") { o.obj = "Bring back " + (k.tids.length > 1 ? "these topics" : "this topic") + " for the TEE: " + o.obj; o.task = "Press Study: go back over " + names + " for the TEE. Re-read the notes (summary, definitions, key facts, worked examples), answer the quick-check questions (ones you got wrong before come first) and flip through the flashcards on the same screen."; }
+    if (k.kind === "learn") { o.obj = "Bring back " + (k.tids.length > 1 ? "these topics" : "this topic") + " for the TEE: " + o.obj; o.task = "Press Study: go back over " + names + " for the TEE with fresh material: new notes (a different explanation, new worked examples and traps to avoid), new quick-check questions and new flashcards, all on the same screen. November's notes are folded underneath if you want them."; }
     return o;
   });
 }
@@ -5678,7 +6638,7 @@ function generateTEE(opts) {
   S.sessions = keep.concat(placed).sort(sessSort);
   S.gen = { at: nowMs(), from: startDay, placed: placed.length, kept: keep.length, requeued: requeued, trimmed: 0, scale: 1, tee: true,
     unscheduled: left.map(function (x) { return { subj: x.subj, sub: x.sub, type: x.type, kind: x.kind, dur: x.dur }; }) };
-  S.teeGen = TEE.end;
+  S.teeGen = teeMark();
   save();
   return S.gen;
 }
@@ -6550,6 +7510,17 @@ function notesHTML(t) {
   if (n.r && n.r.length) h += '<div class="note-sec"><h4>Points to remember</h4><ul>' + n.r.map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("") + "</ul></div>";
   return h + rubricHTML(t);
 }
+/* the TEE revision notes for a topic: a different explanation, new examples and the usual traps */
+function teeNotesHTML(t) {
+  var n = TEE_NOTES[t.id]; if (!n) return "";
+  var h = '<div class="note-sec"><span class="chip tee-chip">New for the TEE</span></div><div class="note-sec"><h4>The idea in one go</h4><p>' + esc(n.s) + "</p></div>";
+  if (n.d && n.d.length) h += '<div class="note-sec"><h4>Words to know</h4><div class="deflist">' + n.d.map(function (d) { return "<div><b>" + esc(d[0]) + "</b><span>" + esc(d[1]) + "</span></div>"; }).join("") + "</div></div>";
+  if (n.k && n.k.length) h += '<div class="note-sec"><h4>Exam-ready facts</h4><ul>' + n.k.map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("") + "</ul></div>";
+  if (n.f && n.f.length) h += '<div class="note-sec"><h4>Formulas and patterns</h4><div class="stack-sm">' + n.f.map(function (f) { return '<div class="formula">' + esc(f) + "</div>"; }).join("") + "</div></div>";
+  if (n.e && n.e.length) h += '<div class="note-sec"><h4>New worked examples</h4><div class="stack-sm">' + n.e.map(function (e) { return '<div class="example"><div class="eq pre">' + esc(e[0]) + '</div><div class="ea pre">' + esc(e[1]) + "</div></div>"; }).join("") + "</div></div>";
+  if (n.r && n.r.length) h += '<div class="note-sec"><h4>Traps to avoid</h4><ul>' + n.r.map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("") + "</ul></div>";
+  return h;
+}
 /* GP topics also show how the matching question is written and marked (the same rubric as in Answer Notes) */
 var TOPIC_RUBRIC = { gp2: ["2"], gp3: ["3", "4"], gp4: ["5"], gp5: ["6"] };
 function rubricHTML(t) {
@@ -6574,6 +7545,8 @@ function studyTopics(x) {
 }
 function pickQs(x, topics) {
   var ids = topics.map(function (t) { return t.id; }), pool = QUIZ.filter(function (q) { return ids.indexOf(q.t) >= 0; });
+  if (x.tee && pool.some(function (q) { return q.tee; })) return pickQsTee(x, topics, pool);
+  if (!(TEE && x.date >= TEE.from)) pool = pool.filter(function (q) { return !q.tee; }); /* November sessions keep November questions */
   var weakFirst = function (a, b) { var sa = S.quiz.qstats[a.id], sb = S.quiz.qstats[b.id]; var ka = !sa ? 1 : sa.ok < sa.seen ? 0 : 2, kb = !sb ? 1 : sb.ok < sb.seen ? 0 : 2; return ka - kb || a.d - b.d; };
   if (x.kind === "learn" || x.kind === undefined) { var out = []; topics.forEach(function (t) { out = out.concat(pool.filter(function (q) { return q.t === t.id && (q.y === "mcq" || q.y === "short"); }).sort(x.tee ? weakFirst : function (a, b) { return a.d - b.d; }).slice(0, 3)); }); return out.map(function (q) { return q.id; }); }
   if (x.kind === "practice") {
@@ -6586,9 +7559,28 @@ function pickQs(x, topics) {
   if (x.kind === "revise") return shuffle(pool).sort(weakFirst).slice(0, 6).map(function (q) { return q.id; });
   return [];
 }
+/* TEE sessions: the new TEE questions first, then any November questions that were answered wrongly */
+function pickQsTee(x, topics, pool) {
+  var stat = function (q) { var s = S.quiz.qstats[q.id]; return !s ? 1 : s.ok < s.seen ? 0 : 2; };
+  var fresh = pool.filter(function (q) { return q.tee; }), old = pool.filter(function (q) { return !q.tee && stat(q) === 0; }), rest = pool.filter(function (q) { return !q.tee && stat(q) !== 0; });
+  var byD = function (a, b) { return stat(a) - stat(b) || a.d - b.d; };
+  if (x.kind === "learn" || x.kind === undefined) {
+    var out = [];
+    topics.forEach(function (t) { out = out.concat(fresh.filter(function (q) { return q.t === t.id && (q.y === "mcq" || q.y === "short"); }).sort(byD).slice(0, 3)); });
+    return out.concat(old.filter(function (q) { return q.y === "mcq" || q.y === "short"; }).slice(0, 2)).map(function (q) { return q.id; });
+  }
+  if (x.kind === "practice") {
+    var ex = practiceEx(x.subj, x.ex), types = (ex && ex.types) || [];
+    var ranked = fresh.slice().sort(function (a, b) { return (types.indexOf(a.y) >= 0 ? 0 : 1) - (types.indexOf(b.y) >= 0 ? 0 : 1) || b.d - a.d; });
+    return ranked.concat(old, shuffle(rest)).slice(0, (ex && ex.n) || 8).sort(function (a, b) { return a.d - b.d; }).map(function (q) { return q.id; });
+  }
+  if (x.kind === "revise") return shuffle(fresh).sort(function (a, b) { return stat(a) - stat(b); }).concat(old, shuffle(rest)).slice(0, 8).map(function (q) { return q.id; });
+  return [];
+}
 function pickCards(x, topics) {
   var ids = topics.map(function (t) { return t.id; }), cards = FLASH_CARDS.filter(function (c) { return ids.indexOf(c.t) >= 0; });
-  var rank = function (c) { var f = S.flash[c.id]; return !f ? 1 : f.lastRes === "revise" ? 0 : 2; };
+  if (!x.tee && !(TEE && x.date >= TEE.from)) cards = cards.filter(function (c) { return !c.tee; });
+  var rank = function (c) { var f = S.flash[c.id]; return (x.tee && !c.tee ? 3 : 0) + (!f ? 1 : f.lastRes === "revise" ? 0 : 2); };
   cards.sort(function (a, b) { return rank(a) - rank(b); });
   if (x.kind === "final") cards = cards.slice(0, 15);
   return cards.map(function (c) { return c.id; });
@@ -6639,7 +7631,7 @@ function studyPane(x, tps) {
   var f = UI.focus, tab = f.tab, s = SUBJ[x.subj];
   if (tab === "notes") {
     if (!tps.length) return empty("Pick a topic", "Choose a topic above to see its notes.");
-    return tps.map(function (t) { return '<div class="card" style="margin-top:14px"><div class="card-h"><h2>' + esc(t.t) + '</h2><button class="btn sm' + (S.revised[t.id] ? "" : " primary") + '" data-act="stRevised" data-tid="' + t.id + '">' + ic("check") + (S.revised[t.id] ? "Revised" : "Mark as revised") + '</button></div><div class="note-block">' + notesHTML(t) + "</div></div>"; }).join("") + (f.qs.length ? '<div class="row" style="justify-content:center;margin-top:16px"><button class="btn" data-act="stTab" data-t="questions">Now try the questions →</button></div>' : "");
+    return tps.map(function (t) { return '<div class="card" style="margin-top:14px"><div class="card-h"><h2>' + esc(t.t) + '</h2><button class="btn sm' + (S.revised[t.id] ? "" : " primary") + '" data-act="stRevised" data-tid="' + t.id + '">' + ic("check") + (S.revised[t.id] ? "Revised" : "Mark as revised") + '</button></div><div class="note-block">' + (x.tee && TEE_NOTES[t.id] ? teeNotesHTML(t) + '<details class="note-more"><summary>Show the November notes too</summary>' + notesHTML(t) + "</details>" : notesHTML(t)) + "</div></div>"; }).join("") + (f.qs.length ? '<div class="row" style="justify-content:center;margin-top:16px"><button class="btn" data-act="stTab" data-t="questions">Now try the questions →</button></div>' : "");
   }
   if (tab === "questions") {
     var exH = "";
@@ -6765,6 +7757,7 @@ function topicNotes(t) {
   var h = '<div class="acc topic-card' + (open ? " open" : "") + '" id="res-' + t.id + '"><button class="acc-h" data-act="resToggle" data-tid="' + t.id + '">' + ic("chev", "chev") + '<div class="grow"><h3>' + esc(t.t) + '</h3><span class="small muted">' + esc(tObj(t)) + "</span></div>" + (n && n.ai ? aiBadge() : "") + (rv ? '<span class="chip good">' + ic("check").replace("<svg ", '<svg style="width:12px;height:12px" ') + "Revised</span>" : "") + (note && note.text ? '<span class="chip">My notes</span>' : "") + '</button><div class="acc-b"><div class="note-block">';
   if (!open) return h + "</div></div></div>";
   h += notesHTML(t);
+  if (TEE_NOTES[t.id]) h += '<details class="note-more"' + (teeOn() ? " open" : "") + "><summary>TEE revision notes (new)</summary>" + teeNotesHTML(t) + "</details>";
   if (!n) return h + "</div></div></div>";
   h += '<div class="note-sec"><h4>My notes</h4><textarea class="input" id="note-' + t.id + '" placeholder="Write your own notes, mnemonics or questions for your teacher…">' + esc(note ? note.text : "") + '</textarea><div class="row wrap" style="margin-top:8px"><button class="btn sm primary" data-act="saveNote" data-tid="' + t.id + '">Save notes</button>' + (note && note.text ? '<button class="btn sm ghost" data-act="clearNote" data-tid="' + t.id + '">Clear</button><span class="tiny faint">Saved ' + new Date(note.at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) + "</span>" : "") + "</div></div>";
   h += '<div class="row wrap"><button class="btn sm ' + (rv ? "" : "primary") + '" data-act="toggleRevised" data-tid="' + t.id + '">' + ic("check") + (rv ? "Revised · undo" : "Mark as revised") + '</button><button class="btn sm" data-act="quizTopic" data-tid="' + t.id + '">Practise this topic</button><button class="btn sm" data-act="flashSubj" data-s="' + t.subj + '">Flashcards</button>' + (QUIZ.some(function (q) { return q.t === t.id; }) || (typeof GUIDE !== "undefined" && GUIDE[t.id]) ? '<button class="btn sm" data-act="pxOpen" data-k="ws" data-t="' + t.id + '">' + ic("eye") + 'Topic worksheet</button>' : "") + "</div>";
