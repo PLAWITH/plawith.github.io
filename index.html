@@ -5215,7 +5215,7 @@ function restRuleText() {
   return t || "no fixed rest days";
 }
 function periodText() {
-  var a = RULES.start.split("-"), b = RULES.end.split("-");
+  var a = MONTH_START.split("-"), b = MONTH_END.split("-");
   return (+a[2]) + " " + MON[+a[1] - 1] + (a[0] !== b[0] ? " " + a[0] : "") + " – " + (+b[2]) + " " + MON[+b[1] - 1] + " " + b[0];
 }
 
@@ -5225,6 +5225,18 @@ var TOPICS = []; var TOPIC = {};
 SUBJECTS.forEach(function (s) { s.units.forEach(function (u, ui) { u.topics.forEach(function (t) { t.subj = s.id; t.unit = u.name; t.ui = ui; TOPICS.push(t); TOPIC[t.id] = t; }); }); });
 var EXAM_ORDER = SUBJECTS.slice().sort(function (a, b) { return a.exam < b.exam ? -1 : 1; });
 var MONTH_START = RULES.start, MONTH_END = RULES.end;
+/* ----- TEE revision (built-in syllabus only). After the November exams every topic comes round again until the TEE.
+   The study period now runs on past November; November's sessions and progress stay exactly as they were.
+   When the TEE dates are known, move TEE.end (the timetable re-plans by itself, keeping everything finished). ----- */
+var TEE = RULES.custom ? null : { from: "2026-12-04", end: "2027-01-31" };
+var NOV_END = MONTH_END;
+if (TEE) MONTH_END = TEE.end;
+function teeOn() { return !!TEE && today() >= TEE.from; }
+function teeStale() { return teeOn() && S && S.teeGen !== TEE.end; }
+/* can this subject be studied on this date: before its November exam, or inside the TEE revision period */
+function subjOpen(sid, d) { var s = SUBJ[sid]; return !!s && (d < s.exam || (!!TEE && d >= TEE.from && d <= TEE.end)); }
+/* is this session still part of the plan ahead (TEE sessions are, even though the November exam is over) */
+function sessLive(x) { return !!x.tee || (!!SUBJ[x.subj] && !examDone(SUBJ[x.subj])); }
 var FLASH_CARDS = FLASH.map(function (f, i) { return TOPIC[f[0]] ? { id: "f" + i, t: f[0], front: f[1], back: f[2], subj: TOPIC[f[0]].subj } : null; }).filter(Boolean); /* cards of a language not taken are skipped; ids keep their position */
 function tObj(t) { return (t.n && t.n.o) || "Understand and practise " + t.t + "."; }
 for (var _qi = QUIZ.length - 1; _qi >= 0; _qi--) if (!TOPIC[QUIZ[_qi].t]) QUIZ.splice(_qi, 1);
@@ -5267,7 +5279,7 @@ function dayInfo(d) {
   return { date: d, dow: w, thu: thu, fest: fest, hol: hol, optional: optional, exam: ex, prep: prep, rest: rest, off: off, free: rest || off || hol, kind: kind, restWhy: restWhy, inMonth: inMonth(d) };
 }
 function isStudyDay(d) { return inMonth(d) && !dayInfo(d).free; }
-function canStudySubjectOn(sid, d) { return isStudyDay(d) && d < SUBJ[sid].exam; }
+function canStudySubjectOn(sid, d) { return isStudyDay(d) && subjOpen(sid, d); }
 function examEndMs(s) { return istInstant(s.exam, startT(s)) + (s.duration + (s.reading || 0)) * 60000; }
 function examStartMs(s) { return istInstant(s.exam, startT(s)); }
 function examDone(s) { return nowMs() >= examEndMs(s); }
@@ -5452,6 +5464,7 @@ function findSlot(win, occ, dur, from, brk) {
   return -1;
 }
 function generate(opts) {
+  if (teeOn()) return generateTEE(opts);
   opts = opts || {};
   var t0 = today(), nm = nowMin(), st = S.settings, brk = st.breakMin;
   var startDay = t0 < MONTH_START ? MONTH_START : t0;
@@ -5478,7 +5491,7 @@ function generate(opts) {
     });
   });
   /* daily capacity */
-  var days = []; for (var d = startDay; d <= MONTH_END; d = addDays(d, 1)) days.push(d);
+  var days = []; for (var d = startDay; d <= NOV_END; d = addDays(d, 1)) days.push(d);
   var W = {}, cap = {};
   days.forEach(function (d) {
     var w = dayWindow(d); if (!w) { cap[d] = 0; return; }
@@ -5489,7 +5502,7 @@ function generate(opts) {
     W[d] = { win: w, from: from }; cap[d] = Math.max(0, Math.min(w.cap - used, span));
   });
   var pre = {}, acc = 0; days.forEach(function (d) { pre[d] = acc; acc += cap[d]; }); var capTotal = acc;
-  function capBefore(D) { return D > MONTH_END ? capTotal : (pre[D] !== undefined ? pre[D] : 0); }
+  function capBefore(D) { return D > NOV_END ? capTotal : (pre[D] !== undefined ? pre[D] : 0); }
   /* feasibility: for every deadline, remaining demand due by then must fit in remaining capacity */
   function worstGap(list, consumed, field) {
     var dl = {}; list.forEach(function (k) { dl[k[field]] = (dl[k[field]] || 0) + k.dur; });
@@ -5544,7 +5557,7 @@ function generate(opts) {
   });
   /* Phase 2: learning and practice, filled forward with exam priority and deadline feasibility */
   var free = {}, pre2 = {}, acc2 = 0; days.forEach(function (d) { free[d] = Math.max(0, cap[d] - reserved[d]); pre2[d] = acc2; acc2 += free[d]; });
-  function fBefore(D) { return D > MONTH_END ? acc2 : (pre2[D] !== undefined ? pre2[D] : 0); }
+  function fBefore(D) { return D > NOV_END ? acc2 : (pre2[D] !== undefined ? pre2[D] : 0); }
   var remBy = function (sid) { return tasks.reduce(function (a, k) { return a + (k.subj === sid ? k.dur : 0); }, 0); };
   days.forEach(function (d) {
     if (!free[d]) return;
@@ -5600,6 +5613,75 @@ function generate(opts) {
   save();
   return S.gen;
 }
+/* ---------- TEE revision: every November topic again, all subjects taken in turn ---------- */
+function teeTasks(sid) {
+  return buildTasks(sid, null).filter(function (k) { return k.kind !== "final"; }).map(function (k) {
+    var names = (k.tids || []).map(function (id) { return "“" + TOPIC[id].t + "”"; }).join(" and ");
+    var o = { key: "tee:" + k.key, subj: k.subj, type: k.kind === "learn" ? "Revision" : k.type, kind: k.kind, tee: 1, topic: "TEE revision · " + k.topic, sub: k.sub, tids: k.tids, dur: k.dur, obj: k.obj, task: k.task, ex: k.ex || null };
+    if (k.kind === "learn") { o.obj = "Bring back " + (k.tids.length > 1 ? "these topics" : "this topic") + " for the TEE: " + o.obj; o.task = "Press Study: go back over " + names + " for the TEE. Re-read the notes (summary, definitions, key facts, worked examples), answer the quick-check questions (ones you got wrong before come first) and flip through the flashcards on the same screen."; }
+    return o;
+  });
+}
+function generateTEE(opts) {
+  var t0 = today(), nm = nowMin(), brk = S.settings.breakMin;
+  var startDay = t0 < TEE.from ? TEE.from : t0;
+  /* keep: everything before the TEE period (November history), finished, added and edited sessions; untouched past TEE sessions are re-queued */
+  var keep = [], requeued = 0;
+  S.sessions.forEach(function (x) {
+    if (x.date < TEE.from || x.done || x.manual || (x.edited && x.date >= startDay)) keep.push(x);
+    else if (x.date < startDay) requeued++;
+  });
+  var covered = {}; keep.forEach(function (x) { if (x.key) covered[x.key] = x.dur; });
+  var Q = {}, tot = {}, got = {};
+  EXAM_ORDER.forEach(function (s) {
+    var all = teeTasks(s.id); tot[s.id] = 0; got[s.id] = 0;
+    all.forEach(function (k) { tot[s.id] += k.dur; if (covered[k.key] != null) got[s.id] += k.dur; });
+    Q[s.id] = all.filter(function (k) { return covered[k.key] == null; });
+  });
+  var days = []; for (var d = startDay; d <= TEE.end; d = addDays(d, 1)) days.push(d);
+  var W = {}, dayTasks = {};
+  days.forEach(function (d) {
+    var w = dayWindow(d); if (!w) return;
+    var from = d === t0 ? Math.max(w.start, Math.ceil((nm + 5) / 15) * 15) : w.start;
+    var used = keep.filter(function (x) { return x.date === d; }).reduce(function (a, x) { return a + x.dur; }, 0);
+    var span = Math.max(0, w.end - from - (w.lunch && from < 13 * 60 ? 60 : 0)), cap = Math.max(0, Math.min(w.cap - used, span));
+    W[d] = { win: w, from: from }; dayTasks[d] = [];
+    /* fill the day: the subject furthest behind (by share of its revision done) goes next. A subject usually gets two sessions
+       back to back (topic, then practice), so a day has two or three subjects rather than a new one every 20 minutes. */
+    var n = {}, last = null, u = 0, kinds = 0;
+    for (var guard = 0; guard < 12; guard++) {
+      var best = null;
+      EXAM_ORDER.forEach(function (s, i) {
+        var k = Q[s.id][0], c = n[s.id] || 0; if (!k || u + k.dur > cap || c >= 2) return;
+        var sc = (tot[s.id] ? got[s.id] / tot[s.id] : 1) + (last === s.id && c === 1 ? -0.12 : 0) + (!c && kinds >= 2 ? 0.1 : 0) + i * 0.001;
+        if (!best || sc < best.sc) best = { s: s, k: k, sc: sc };
+      });
+      if (!best) break;
+      Q[best.s.id].shift(); dayTasks[d].push(best.k); u += best.k.dur; got[best.s.id] += best.k.dur;
+      if (!n[best.s.id]) kinds++; n[best.s.id] = (n[best.s.id] || 0) + 1; last = best.s.id;
+    }
+  });
+  var placed = [], left = [];
+  days.forEach(function (d) {
+    var list = dayTasks[d]; if (!list || !list.length) return;
+    var win = W[d].win, occ = intervalsFor(keep.filter(function (x) { return x.date === d; })), cursor = W[d].from;
+    list.forEach(function (K) {
+      var t = findSlot(win, occ, K.dur, cursor, brk);
+      if (t < 0) t = findSlot(win, occ, K.dur, W[d].from, brk);
+      if (t < 0) { left.push(K); return; }
+      placed.push({ id: uid("s"), key: K.key, subj: K.subj, type: K.type, kind: K.kind, tee: 1, topic: K.topic, sub: K.sub, tids: K.tids,
+        date: d, start: toHM(t), dur: K.dur, obj: K.obj, task: K.task, part: null, ex: K.ex || null, done: false, manual: false, edited: false });
+      occ.push([t, t + K.dur]); occ.sort(function (a, b) { return a[0] - b[0]; }); cursor = t + K.dur + brk;
+    });
+  });
+  EXAM_ORDER.forEach(function (s) { left = left.concat(Q[s.id]); });
+  S.sessions = keep.concat(placed).sort(sessSort);
+  S.gen = { at: nowMs(), from: startDay, placed: placed.length, kept: keep.length, requeued: requeued, trimmed: 0, scale: 1, tee: true,
+    unscheduled: left.map(function (x) { return { subj: x.subj, sub: x.sub, type: x.type, kind: x.kind, dur: x.dur }; }) };
+  S.teeGen = TEE.end;
+  save();
+  return S.gen;
+}
 /* ---------- optional holiday sessions: never required, never "missed" ---------- */
 function holidaySessions(days, all, brk) {
   var out = [], st = S.settings;
@@ -5643,7 +5725,7 @@ function validateSession(x) {
   var info = dayInfo(x.date);
   if (info.rest) return fmtD(x.date, true) + " is a study-free day (" + info.restWhy + "). Pick another date.";
   if (info.off) return fmtD(x.date, true) + " is your day off. Undo the day off in the planner first, or pick another date.";
-  if (x.date >= SUBJ[x.subj].exam) return "This date is on or after the " + SUBJ[x.subj].name + " examination (" + fmtD(SUBJ[x.subj].exam) + "). Pick an earlier date.";
+  if (!subjOpen(x.subj, x.date)) return TEE && x.date > TEE.end ? "Choose a date in your study period (" + periodText() + ")." : "This date is on or after the " + SUBJ[x.subj].name + " examination (" + fmtD(SUBJ[x.subj].exam) + "). Pick an earlier date.";
   if (!/^\d\d:\d\d$/.test(x.start)) return "Enter a valid start time.";
   if (!(x.dur >= 5 && x.dur <= 240)) return "Duration must be between 5 and 240 minutes.";
   if (toMin(x.start) + x.dur > 23 * 60 + 30) return "The session would end too late. Choose an earlier start time.";
@@ -5657,8 +5739,10 @@ function validateSession(x) {
 }
 function nextFreeSlot(x, fromDate) {
   var t0 = today(), d = fromDate && fromDate > t0 ? fromDate : t0;
-  for (; d < SUBJ[x.subj].exam && d <= MONTH_END; d = addDays(d, 1)) {
-    if (!isStudyDay(d)) continue;
+  /* a November session stays before its November exam; TEE and added sessions can go anywhere in the study period */
+  var lim = TEE && x.date && x.date < TEE.from && !x.manual ? SUBJ[x.subj].exam : null;
+  for (; d <= MONTH_END; d = addDays(d, 1)) {
+    if (!isStudyDay(d) || (lim ? d >= lim : !subjOpen(x.subj, d))) continue;
     var w = dayWindow(d); if (!w) continue;
     var from = d === t0 ? Math.max(w.start, Math.ceil((nowMin() + 5) / 15) * 15) : w.start;
     var others = sessionsOn(d).filter(function (o) { return o.id !== x.id; });
@@ -6154,9 +6238,9 @@ function buildShell() {
 function updateSide() {
   PAGES.forEach(function (p) { var b = $("#nav-" + p); if (b) b.classList.toggle("active", p === UI.page); });
   var n = upcomingExams()[0], el = $("#side-next");
-  var bs = $(".brand-s"); if (bs) bs.textContent = RULES.custom ? RULES.name : "November 2026 · IST";
+  var bs = $(".brand-s"); if (bs) bs.textContent = RULES.custom ? RULES.name : teeOn() ? "TEE revision · IST" : "November 2026 · IST";
   var sp = $("#side-prof"); if (sp) sp.innerHTML = '<button class="btn sm ghost" data-act="nav" data-page="preferences" style="padding:0 6px">' + (RULES.custom ? '<span class="emo">📄 </span>' + esc(RULES.name) + " · change" : '<span class="emo">📄 </span>Use your own syllabus') + "</button>";
-  el.innerHTML = n ? 'Next: <b>' + esc(n.name) + "</b><br>" + fmtD(n.exam) + " · " + relDay(n.exam) : "<b>All examinations completed</b>";
+  el.innerHTML = n ? 'Next: <b>' + esc(n.name) + "</b><br>" + fmtD(n.exam) + " · " + relDay(n.exam) : teeOn() ? "<b>TEE revision</b><br>Every topic again · until " + fmtD(TEE.end) : "<b>All examinations completed</b>";
   $("#theme-btn").innerHTML = ic(S.settings.theme === "dark" ? "sun" : "moon") + "<span>" + (S.settings.theme === "dark" ? "Paper mode" : "Chalkboard mode") + "</span>";
   $("#top-title").textContent = PAGE_T[UI.page];
 }
@@ -6206,8 +6290,16 @@ function pgDashboard() {
     var firstOpen = todays.filter(function (x) { return !x.done; })[0];
     h += '<div class="card hero span-8" style="--hero-tint:' + next.color + '40">' + doodle("rocket", 150, "hero-art") + '<div class="hero-body"><div class="eyebrow">' + (inProg ? "Examination in progress" : "Next examination") + '</div><div class="row wrap" style="margin-top:6px;gap:12px"><h1 class="big">' + esc(next.name) + "</h1>" + statusChip("preparing") + '</div><p class="muted" style="margin-top:4px">' + fmtD(next.exam, true) + " " + next.exam.slice(0, 4) + " · " + examTimeText(next) + " · " + next.marks + " marks · " + next.duration + " min" + (next.reading ? " + reading time" : "") + "</p>";
     h += '<div class="countdown" data-cd="' + examStartMs(next) + '">' + cdUnits(examStartMs(next) - nowMs()) + "</div>";
-    var nextUp = S.sessions.filter(function (x) { return !x.done && !x.optional && x.date > t && !examDone(SUBJ[x.subj]); }).sort(sessSort)[0];
+    var nextUp = S.sessions.filter(function (x) { return !x.done && !x.optional && x.date > t && sessLive(x); }).sort(sessSort)[0];
     h += '<div class="row wrap">' + (info.hol ? (firstOpen ? '<button class="btn primary lg" data-act="focus" data-id="' + firstOpen.id + '">' + ic("play") + "Start an optional session</button>" : '<button class="btn lg" disabled>' + ic("leaf") + "Holiday: nothing required</button>") : info.rest ? '<button class="btn lg" disabled>' + ic("leaf") + "Rest day: no study today</button>" : info.off ? '<button class="btn lg" disabled>' + ic("leaf") + "Day off today</button>" + (nextUp ? '<button class="btn primary lg" data-act="focus" data-id="' + nextUp.id + '">' + ic("play") + "Preview " + esc(fmtD(nextUp.date)) + "'s first session</button>" : "") : firstOpen ? '<button class="btn primary lg" data-act="focus" data-id="' + firstOpen.id + '">' + ic("play") + "Start today's study session</button>" : todays.length ? '<button class="btn lg" disabled>' + ic("check") + "All of today's sessions are done</button>" : '<button class="btn primary lg" data-act="nav" data-page="planner">' + ic("planner") + "Plan today's study</button>") + '<button class="btn lg" data-act="nav" data-page="planner">Open planner</button></div></div></div>';
+  } else if (teeOn()) {
+    var teeAll = S.sessions.filter(function (x) { return x.tee && !x.optional; }), teeDone = teeAll.filter(function (x) { return x.done; }).length;
+    var tOpen = todays.filter(function (x) { return !x.done; })[0], tNext = S.sessions.filter(function (x) { return x.tee && !x.done && x.date > t; }).sort(sessSort)[0];
+    var tLast = teeAll.map(function (x) { return x.date; }).sort().pop();
+    h += '<div class="card hero span-8">' + doodle("star", 150, "hero-art") + '<div class="hero-body"><div class="eyebrow">TEE revision · until ' + esc(fmtD(TEE.end, true)) + " " + TEE.end.slice(0, 4) + '</div><h1 style="margin-top:6px">Every topic, one more time</h1>' +
+      '<p class="muted" style="margin-top:6px">All ' + TOPICS.length + " topics from November come round again: notes, quick checks and flashcards, with practice in between. " + teeDone + " of " + teeAll.length + " revision sessions done" + (tLast && !teeDone ? ", the last one on " + esc(fmtD(tLast)) : "") + ".</p>";
+    var preview = tNext ? '<button class="btn primary lg" data-act="focus" data-id="' + tNext.id + '">' + ic("play") + "Preview " + esc(fmtD(tNext.date)) + "'s first session</button>" : "";
+    h += '<div class="row wrap">' + (info.rest ? '<button class="btn lg" disabled>' + ic("leaf") + "Rest day: no study today</button>" + preview : info.off ? '<button class="btn lg" disabled>' + ic("leaf") + "Day off today</button>" + preview : tOpen ? '<button class="btn primary lg" data-act="focus" data-id="' + tOpen.id + '">' + ic("play") + "Start today's study session</button>" : todays.length ? '<button class="btn lg" disabled>' + ic("check") + "All of today's sessions are done</button>" : preview) + '<button class="btn lg" data-act="nav" data-page="planner">Open planner</button></div></div></div>';
   } else {
     h += '<div class="card hero span-8">' + doodle("star", 150, "hero-art") + '<div class="hero-body"><div class="eyebrow">' + esc(RULES.name) + '</div><h1 style="margin-top:6px">All examinations completed</h1><p class="muted" style="margin-top:6px">Every exam on the timetable is finished. Your progress and history stay saved here.</p></div></div>';
   }
@@ -6286,8 +6378,8 @@ function pgPlanner() {
   var v = UI.planView;
   var right = '<div class="seg" role="tablist">' + ["month", "week", "day"].map(function (k) { return '<button data-act="planView" data-v="' + k + '" class="' + (v === k ? "on" : "") + '">' + k[0].toUpperCase() + k.slice(1) + "</button>"; }).join("") + '</div><button class="btn" data-act="addSess">' + ic("plus") + 'Add session</button><button class="btn" data-act="regen">' + ic("refresh") + "Regenerate remaining</button>";
   var h = head("Study Planner", periodText() + " · " + S.sessions.filter(function (x) { return !x.optional; }).length + " sessions · never more than " + fmtDur(DAILY_MAX) + " a day · " + restRuleText(), right);
-  var missed = S.sessions.filter(isMissed);
-  if (S.gen && S.gen.unscheduled && S.gen.unscheduled.length) h += '<div class="notice warn" style="margin-bottom:12px"><div><b>' + S.gen.unscheduled.length + " task" + (S.gen.unscheduled.length > 1 ? "s" : "") + " could not fit before their exams</b> with your current daily workload: " + esc(S.gen.unscheduled.slice(0, 6).map(function (u) { return SUBJ[u.subj].short + " – " + u.sub; }).join("; ")) + (S.gen.unscheduled.length > 6 ? "…" : "") + '. Increase your study minutes in Preferences, then regenerate.</div></div>';
+  var missed = S.sessions.filter(function (x) { return isMissed(x) && sessLive(x); });
+  if (S.gen && S.gen.unscheduled && S.gen.unscheduled.length) h += '<div class="notice warn" style="margin-bottom:12px"><div><b>' + S.gen.unscheduled.length + " task" + (S.gen.unscheduled.length > 1 ? "s" : "") + (S.gen.tee && TEE ? " could not fit before " + fmtD(TEE.end) : " could not fit before their exams") + "</b> with your current daily workload: " + esc(S.gen.unscheduled.slice(0, 6).map(function (u) { return SUBJ[u.subj].short + " – " + u.sub; }).join("; ")) + (S.gen.unscheduled.length > 6 ? "…" : "") + '. Increase your study minutes in Preferences, then regenerate.</div></div>';
   if (S.gen && S.gen.scale && S.gen.scale < 0.99) h += '<div class="notice" style="margin-bottom:12px">To fit everything into your chosen workload, learning and practice sessions were shortened slightly (about ' + Math.round((1 - S.gen.scale) * 100) + "%).</div>";
   if (missed.length) h += '<div class="notice bad" style="margin-bottom:12px"><div class="grow"><b>' + missed.length + " missed session" + (missed.length > 1 ? "s" : "") + ".</b> Move them to the next free study time (never a Thursday or holiday).</div><button class=\"btn sm\" data-act=\"reschedAll\">Reschedule all missed</button></div>";
   h += legend();
@@ -6392,7 +6484,7 @@ function reschedule(x, quiet) {
 }
 /* edit / add modal */
 function editModal(x, isNew) {
-  var subs = SUBJECTS.filter(function (s) { return s.exam > today() || (x && x.subj === s.id); });
+  var subs = SUBJECTS.filter(function (s) { return s.exam > today() || teeOn() || (x && x.subj === s.id); });
   if (!subs.length) { toast("All examinations are complete, so there is nothing left to schedule.", "info"); return; }
   var cur = x || { subj: (upcomingExams()[0] || SUBJECTS[0]).id, date: UI.selDate || today(), start: "17:00", dur: S.settings.sessionLen, type: "Learning", kind: "learn", done: false };
   var h = '<div class="modal-h"><h2>' + (isNew ? "Add a study session" : "Edit session") + '</h2><button class="btn ghost icon-btn" data-act="closeModal" aria-label="Close">' + ic("x") + "</button></div>";
@@ -6483,7 +6575,7 @@ function studyTopics(x) {
 function pickQs(x, topics) {
   var ids = topics.map(function (t) { return t.id; }), pool = QUIZ.filter(function (q) { return ids.indexOf(q.t) >= 0; });
   var weakFirst = function (a, b) { var sa = S.quiz.qstats[a.id], sb = S.quiz.qstats[b.id]; var ka = !sa ? 1 : sa.ok < sa.seen ? 0 : 2, kb = !sb ? 1 : sb.ok < sb.seen ? 0 : 2; return ka - kb || a.d - b.d; };
-  if (x.kind === "learn" || x.kind === undefined) { var out = []; topics.forEach(function (t) { out = out.concat(pool.filter(function (q) { return q.t === t.id && (q.y === "mcq" || q.y === "short"); }).sort(function (a, b) { return a.d - b.d; }).slice(0, 3)); }); return out.map(function (q) { return q.id; }); }
+  if (x.kind === "learn" || x.kind === undefined) { var out = []; topics.forEach(function (t) { out = out.concat(pool.filter(function (q) { return q.t === t.id && (q.y === "mcq" || q.y === "short"); }).sort(x.tee ? weakFirst : function (a, b) { return a.d - b.d; }).slice(0, 3)); }); return out.map(function (q) { return q.id; }); }
   if (x.kind === "practice") {
     var ex = practiceEx(x.subj, x.ex), seed = 0; String(x.id + (x.ex || "")).split("").forEach(function (ch) { seed = (seed * 31 + ch.charCodeAt(0)) >>> 0; });
     var rnd = function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
@@ -6605,7 +6697,7 @@ function saveStudyQuiz() {
 }
 function nextFocus() {
   var t = today(), cur = UI.focus && findSess(UI.focus.id);
-  var pool = S.sessions.filter(function (x) { return !x.done && x.date >= t && (!cur || x.id !== cur.id) && !dayInfo(x.date).rest && (!x.optional || x.date === t) && !examDone(SUBJ[x.subj]); }).sort(sessSort);
+  var pool = S.sessions.filter(function (x) { return !x.done && x.date >= t && (!cur || x.id !== cur.id) && !dayInfo(x.date).rest && (!x.optional || x.date === t) && sessLive(x); }).sort(sessSort);
   if (cur) pool = pool.filter(function (x) { return x.date > cur.date || (x.date === cur.date && x.start > cur.start); }).concat(pool.filter(function (x) { return !(x.date > cur.date || (x.date === cur.date && x.start > cur.start)); }));
   if (pool.length) openFocus(pool[0].id); else { closeFocus(); toast("No more sessions waiting.", "good"); render(); }
 }
@@ -6910,7 +7002,7 @@ var ACT = {
   editSess: function (el) { var x = findSess(el.getAttribute("data-id")); if (x) editModal(x, false); },
   delSess: function (el) { var x = findSess(el.getAttribute("data-id")); if (!x) return; confirmBox("Delete this session?", "“" + x.sub + "” on " + fmtD(x.date) + " will be removed.", "Delete", function () { S.sessions = S.sessions.filter(function (o) { return o.id !== x.id; }); save(); toast("Session deleted.", "info"); render(); }, true); },
   resched: function (el) { var x = findSess(el.getAttribute("data-id")); if (x && reschedule(x)) render(); },
-  reschedAll: function () { var m = S.sessions.filter(isMissed), ok = 0; m.forEach(function (x) { if (reschedule(x, true)) ok++; }); toast(ok + " of " + m.length + " missed sessions rescheduled" + (ok < m.length ? "; the rest have no free time before their exam." : "."), ok === m.length ? "good" : "info"); render(); },
+  reschedAll: function () { var m = S.sessions.filter(function (x) { return isMissed(x) && sessLive(x); }), ok = 0; m.forEach(function (x) { if (reschedule(x, true)) ok++; }); toast(ok + " of " + m.length + " missed sessions rescheduled" + (ok < m.length ? "; the rest have no free time before their exam." : "."), ok === m.length ? "good" : "info"); render(); },
   holOn: function () { S.settings.holidayStudy = true; save(); generate(); render(); toast("Holiday sessions switched on. They're optional and never count as missed.", "good"); },
   regen: function () { confirmBox("Regenerate the remaining timetable?", "Sessions from today onwards are rebuilt using your current preferences and progress.\n\nKept: completed sessions, sessions you added, sessions you edited or moved.\nRe-planned: missed sessions and anything not yet done.\nSkipped: learning for topics already marked Completed.\n\nNothing is ever placed on a rest day (" + restRuleText() + "), your days off, or on/after a subject's exam.", "Regenerate", function () { var g = generate(); toast("Timetable updated: " + g.placed + " sessions planned" + (g.unscheduled.length ? ", " + g.unscheduled.length + " could not fit" : "") + ".", g.unscheduled.length ? "info" : "good"); render(); }); },
   sylToggle: function (el) { var s = el.getAttribute("data-s"); UI.sylOpen[s] = !UI.sylOpen[s]; render(); },
@@ -7051,7 +7143,7 @@ function reminders() {
   if (dayInfo(d).free) return;
   var nm = nowMin();
   sessionsOn(d).forEach(function (x) {
-    if (x.done || notified[x.id] || examDone(SUBJ[x.subj])) return;
+    if (x.done || notified[x.id] || !sessLive(x)) return;
     var st = toMin(x.start); if (nm >= st - n.lead && nm < st) {
       notified[x.id] = 1;
       var msg = "Starts at " + fmt12(x.start) + ": " + SUBJ[x.subj].short + " – " + x.sub;
@@ -7062,7 +7154,7 @@ function reminders() {
 }
 function boot() {
   load(); applyAI(); applyTheme(); buildShell();
-  if (!S.gen) generate();
+  if (!S.gen || teeStale()) generate();
   var p = (location.hash || "").replace("#", ""); UI.page = PAGES.indexOf(p) >= 0 ? p : "dashboard";
   render();
   try { pipMount(); } catch (e) { console.error(e); }
@@ -7356,7 +7448,7 @@ function pipHandle(raw) {
   /* start studying */
   if (/\b(start (studying|study|session)|study now|let'?s study|next session|begin)\b/.test(s) || s === "study") {
     if (restMsg) return pipSay(restMsg);
-    var nx = S.sessions.filter(function (x) { return !x.done && x.date >= today() && !examDone(SUBJ[x.subj]) && !dayInfo(x.date).free; }).sort(sessSort)[0];
+    var nx = S.sessions.filter(function (x) { return !x.done && x.date >= today() && sessLive(x) && !dayInfo(x.date).free; }).sort(sessSort)[0];
     if (!nx) return pipSay("There are no sessions left to study. 🎉");
     closeModal(); openFocus(nx.id); pipSay("Opening <b>" + esc(nx.sub) + "</b> (" + esc(SUBJ[nx.subj].short) + ", " + fmtD(nx.date) + "). The notes, questions and flashcards are all there."); return;
   }
@@ -7902,7 +7994,7 @@ function applyLocal(id, mj, fromLj, obj) {
   Object.keys(S).forEach(function (k) { if (!(k in m)) delete S[k]; });
   Object.keys(m).forEach(function (k) { S[k] = m[k]; });
   if (!RULES.custom && typeof LANGS !== "undefined" && LANGS[S.settings.lang] && S.settings.lang !== LANG_ACTIVE) { try { localStorage.setItem("ecc.lang", S.settings.lang); localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) { } location.reload(); return; }
-  if (!S.gen) generate(); else if (extra) save(); else { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) { } }
+  if (!S.gen || teeStale()) generate(); else if (extra) save(); else { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) { } }
   syncRender();
 }
 function syncRender() {
