@@ -1534,6 +1534,10 @@ details.note-more { margin-top: 14px; border-top: 1px dashed var(--line-2); padd
 details.note-more > summary { cursor: pointer; font-weight: 600; color: var(--muted); padding: 4px 0; }
 details.note-more[open] > summary { margin-bottom: 6px; }
 .tee-chip { font-weight: 600; }
+details.wb-item { border: 1px solid var(--line-2); border-radius: 10px; padding: 8px 12px; margin-top: 8px; background: var(--panel-hi, transparent); }
+details.wb-item > summary { cursor: pointer; }
+details.wb-item .wb-body { margin-top: 8px; }
+details.wb-item ul { margin: 6px 0 0 18px; }
 </style>
 <script>
 /* before the first paint: pick the look for the opening animation (device settings only) */
@@ -2447,6 +2451,24 @@ k: ["Include: your address, date, 'Dear Riya,' opening, paragraphs, friendly clo
 f: [],
 e: [["Opening for a letter to a cousin after a holiday", "Dear Kabir, I can't believe a whole month has passed since we were splashing around at Grandma's—how have you been?"]],
 r: ["Friendly ≠ disorganised: still use paragraphs.", "Match the details asked for in the task bullet points."] } }
+] },
+{ name: "Book reviews and news reports", topics: [
+{ id: "e5", t: "Book review writing", w: 2, n: {
+o: "Write an engaging book review that gives the key details, a short spoiler-free summary, your opinion with reasons and a recommendation.",
+s: "A book review tells readers what a book is about and whether it is worth their time. Start with the basic details (title, author, genre), give a short summary of the story without revealing the ending, comment on the characters, themes and writing style, weigh up strengths and weaknesses, and finish with a recommendation and a rating for a particular kind of reader.",
+d: [["Genre", "The type of book: adventure, fantasy, mystery, realistic fiction, historical fiction, biography."], ["Spoiler", "A detail that gives away the ending or a big twist. Leave it out."], ["Theme", "A big idea the book explores, e.g. friendship, courage, greed."], ["Protagonist", "The main character."], ["Narrator", "The voice telling the story: first person ('I') or third person ('he', 'she')."]],
+k: ["Structure: title and author → hook → basic details → summary (no spoilers) → characters and themes → style → strengths and weaknesses → recommendation and rating.", "Write the summary in the present tense: 'Stanley is sent to a camp where…'", "Back up every opinion with a reason and an example; 'it was good' earns nothing.", "Name the audience: 'Perfect for readers aged 11 to 14 who enjoy mysteries.'", "Exam length is usually 150 to 200 words; keep the summary to about a third."],
+f: ["Review plan: Details → Plot (no spoilers) → Characters & themes → Style → Verdict & rating"],
+e: [["Hook opening for a review of 'Wonder'", "What would it feel like to start a new school knowing everyone will stare at your face? R.J. Palacio's 'Wonder' answers that question with warmth and humour."], ["Turning a plain opinion into a reasoned one", "Plain: 'The characters were nice.' Better: 'Auggie's jokes make him feel real, so we laugh with him rather than pity him.'"], ["Verdict line", "Rating: 4/5. A moving, funny read for anyone aged ten and up who has ever felt like an outsider."]],
+r: ["Don't retell the whole story: the summary is only one part.", "Never give away the ending.", "Put the title in quotation marks and give the author's full name once."] } },
+{ id: "e6", t: "News report writing", w: 2, n: {
+o: "Write a factual news report with a headline, byline, dateline, a lead paragraph answering the 5 Ws and H, supporting details, quotations and a closing paragraph.",
+s: "A news report tells readers what happened, clearly and without opinions. The most important facts come first (the 'inverted pyramid'): the lead paragraph answers who, what, when, where, why and how; the next paragraphs add details and quotations from eyewitnesses and officials; the last paragraph gives the current situation or what happens next. Write in the past tense, in the third person and in a formal tone.",
+d: [["Headline", "A short, eye-catching title, often in the present tense without small words: 'Fire Destroys Park Play Area'."], ["Byline", "The reporter's name under the headline: 'By Riya Sharma, Staff Reporter'."], ["Dateline", "The place and date at the start of the first paragraph: 'PUNE, 7 December:'"], ["Lead paragraph", "The first paragraph, answering the 5 Ws and H in one or two sentences."], ["Inverted pyramid", "Most important information first, least important last."]],
+k: ["Layout: headline → byline → dateline and lead paragraph → two or three body paragraphs → closing paragraph.", "Quote people with their name and role: '…,' said fire officer Anil Mehta.", "Past tense, third person, no 'I think' and no feelings of your own.", "Numbers and times make it believable: time, number of people, damage.", "Exam length is usually about 150 words. Use the facts given; any detail you add must be realistic."],
+f: ["5 Ws and H: Who? What? When? Where? Why? How?", "Report = Headline + Byline + Dateline + Lead + Body + Conclusion"],
+e: [["Headline, byline and dateline for a park fire", "FIRE DESTROYS PLAY AREA AT GANDHI PARK\nBy Aman Verma, Staff Reporter\nYOUR CITY, 7 December:"], ["Lead paragraph", "A fire broke out in Gandhi Park, Sector 9, at about 4.30 p.m. yesterday, destroying the children's play area and burning around fifteen trees. Nobody was injured."], ["Adding a quotation", "'We saw smoke near the swings and moved everyone out at once,' said park guard Ramesh Kumar."]],
+r: ["No opinions of your own: report what other people said.", "Keep the headline short, with no full stop.", "The byline and dateline carry marks: don't forget them."] } }
 ] }
 ] },
 
@@ -4089,6 +4111,148 @@ F("d10", "range(3, 0, -1)", "3, 2, 1");
 F("d10", "How do you include the stop number?", "Use one more than it: range(1, 11) gives 1 to 10.");
 F("d10", "len(range(10, 50, 10))", "4");
 })();
+
+/* ===== English: book review and news report writing — practice banks =====
+   WRITE_BOOKS: book fact files to review. WRITE_NEWS: made-up events to report. Each one is also a written
+   question in the Quiz Centre (ids wb-… and wn-…), so it can be answered there and marked. All events are invented. */
+var WRITE_BOOKS = [
+  { id: "wb-wonder", title: "Wonder", author: "R.J. Palacio", year: 2012, genre: "Realistic fiction",
+    setting: "New York City today; Beecher Prep, a middle school",
+    people: "August 'Auggie' Pullman, 10, born with a rare facial difference; Via, his older sister; Jack Will and Summer, his new friends; Julian, a bully; Mr Tushman, the principal; Mr Browne, the English teacher",
+    plot: "Auggie has had 27 operations and has always been taught at home. Now he starts fifth grade at Beecher Prep, where pupils stare and some are cruel. Julian turns the class against him, and on Halloween Auggie overhears something from a friend that hurts deeply. The story is told in turn by Auggie, Via, Summer, Jack and others, so we see the same events from different sides.",
+    themes: "Kindness ('choose kind'), courage, friendship, accepting people who look different",
+    end: "Auggie and Jack make up, the class comes round to Auggie, and at the end-of-year ceremony he receives a medal for his courage.",
+    extra: "Made into a film in 2017. Each part is narrated by a different character.",
+    model: "WONDER by R.J. Palacio — a review\n\nWhat would it feel like to walk into a new school knowing everyone will stare at your face? R.J. Palacio's 'Wonder' (2012) answers that question with warmth and humour.\n\nAuggie Pullman, ten years old, was born with a facial difference and has always been taught at home. When he starts fifth grade at Beecher Prep, some classmates welcome him, while others, led by the spiteful Julian, make his life miserable. A painful discovery on Halloween tests his closest friendship.\n\nThe book's greatest strength is its structure. Chapters are narrated by Auggie, his sister Via and his friends, so we understand why people act as they do. Auggie's jokes stop the story from ever feeling sorry for itself. If there is a weakness, it is that the adults are almost too perfect.\n\nRating: 4.5/5. I would recommend 'Wonder' to readers aged ten and above, especially anyone who has ever felt like an outsider. It will make you want to choose kind." },
+  { id: "wb-charlie", title: "Charlie and the Chocolate Factory", author: "Roald Dahl", year: 1964, genre: "Fantasy / humour",
+    setting: "A small, cold house in a town; Willy Wonka's secret chocolate factory",
+    people: "Charlie Bucket, a poor but good-hearted boy; Grandpa Joe; Willy Wonka, the eccentric chocolate maker; Augustus Gloop, Veruca Salt, Violet Beauregarde and Mike Teavee, the other ticket winners; the Oompa-Loompas, Wonka's workers",
+    plot: "Charlie's family is so poor they live mainly on cabbage soup. Willy Wonka announces that five Golden Tickets are hidden in his chocolate bars, and the finders will tour his mysterious factory. Charlie finds the last ticket and goes with Grandpa Joe. Inside are a chocolate river and fantastic inventing rooms, and one by one the other children's greed, rudeness and showing off lead to funny disasters, each followed by a song from the Oompa-Loompas.",
+    themes: "Greed against goodness, the importance of family, poverty, imagination",
+    end: "Charlie is the last child left, and Wonka gives him the whole factory; his family moves in.",
+    extra: "Dahl's playful made-up words and the Oompa-Loompa songs are famous. Followed by 'Charlie and the Great Glass Elevator'." },
+  { id: "wb-holes", title: "Holes", author: "Louis Sachar", year: 1998, genre: "Adventure / mystery",
+    setting: "Camp Green Lake, a dried-up lake in the Texas desert, with flashbacks to Latvia and to Green Lake over 100 years earlier",
+    people: "Stanley Yelnats, an unlucky boy; Hector 'Zero' Zeroni, a quiet boy at the camp; the Warden, who runs the camp; Mr Sir and Mr Pendanski, staff; Kate Barlow, an outlaw in the past",
+    plot: "Stanley is wrongly convicted of stealing a famous baseball player's trainers and sent to Camp Green Lake, where every boy must dig one hole, five feet deep and five feet wide, every day in the burning heat. The camp claims digging builds character, but Stanley realises the Warden is searching for something. Alongside his story run two others: his great-great-grandfather's in Latvia, which started the family 'curse', and the story of a teacher who became the outlaw Kissin' Kate Barlow.",
+    themes: "Fate and luck, friendship, injustice and prejudice, how the past shapes the present",
+    end: "Stanley and Zero escape, survive in the desert, return to dig up a buried treasure that turns out to belong to Stanley's family, and the curse is broken.",
+    extra: "Won the Newbery Medal (1999). The three stories link up like a puzzle at the end." },
+  { id: "wb-jungle", title: "The Jungle Book", author: "Rudyard Kipling", year: 1894, genre: "Adventure / fable (short stories)",
+    setting: "The jungles of central India (the Seeonee hills) and other places in some stories",
+    people: "Mowgli, a human boy raised by wolves; Father and Mother Wolf; Akela, leader of the wolf pack; Baloo, the bear who teaches him; Bagheera, the black panther; Shere Khan, the tiger; Kaa, the python",
+    plot: "A human baby escapes from the tiger Shere Khan and is adopted by a wolf family, who call him Mowgli, 'little frog'. Baloo teaches him the Law of the Jungle and Bagheera protects him. As Mowgli grows, Shere Khan turns young wolves against him, and Mowgli must defend himself with the 'Red Flower', fire. The book also includes other stories, such as 'Rikki-Tikki-Tavi', about a brave mongoose who protects a family from two cobras.",
+    themes: "Belonging and identity, rules and loyalty, the clash between humans and the wild",
+    end: "Mowgli defeats Shere Khan, but is rejected by both the wolves and the villagers, and finally goes his own way.",
+    extra: "Written more than 125 years ago, so its language feels old-fashioned; made into many films and cartoons." },
+  { id: "wb-swami", title: "Swami and Friends", author: "R.K. Narayan", year: 1935, genre: "Humorous fiction / school story",
+    setting: "Malgudi, an imaginary small town in South India, around 1930 during British rule",
+    people: "Swaminathan (Swami), a ten-year-old schoolboy; Mani, his tough friend; Rajam, the confident son of the police superintendent; Swami's father, mother and granny; his teachers",
+    plot: "Swami would rather do almost anything than homework. He swings between loyalty to the bold Mani and admiration for the new boy Rajam. Carried away by a crowd during a protest against British rule, he joins in smashing school windows and gets into serious trouble. With his friends he sets up the Malgudi Cricket Club, but a strict new headmaster and a quarrel among the friends push Swami to run away just before the big match.",
+    themes: "Childhood, friendship, school life, fear and imagination, India under British rule",
+    end: "Swami is found and brought home but misses the match; Rajam's family leaves Malgudi, and the friends part sadly at the railway station.",
+    extra: "Narayan's first novel; Malgudi is also the setting of 'Malgudi Days'. Gentle, funny and true to how children think." },
+  { id: "wb-room", title: "The Room on the Roof", author: "Ruskin Bond", year: 1956, genre: "Coming-of-age fiction",
+    setting: "Dehra (Dehradun) and its bazaar, in the 1950s",
+    people: "Rusty, a sixteen-year-old orphan; Mr Harrison, his strict guardian; Somi, Ranbir and Suri, his new friends; Kishen, the boy he tutors; Mr and Mrs (Meena) Kapoor, Kishen's parents",
+    plot: "Rusty lives under strict rules: his guardian forbids him to mix with people in the Indian bazaar. One day he meets Somi, Ranbir and Suri, is drenched in colour during Holi, and discovers a lively world of friendship. After a fight with his guardian he leaves home with nothing, and becomes an English tutor to Kishen, living in a small room on the roof of the Kapoors' house, where he finally feels he belongs.",
+    themes: "Freedom, belonging, friendship, growing up and loss",
+    end: "A tragedy hits the Kapoor family, Kishen runs away, and Rusty goes looking for him; their friendship decides what Rusty does next.",
+    extra: "Ruskin Bond wrote it when he was just seventeen; it won the John Llewellyn Rhys Prize." },
+  { id: "wb-anne", title: "The Diary of a Young Girl", author: "Anne Frank", year: 1947, genre: "Diary / autobiography (non-fiction)",
+    setting: "The 'Secret Annex', hidden rooms behind an office in Amsterdam, the Netherlands, 1942–1944, during the Second World War",
+    people: "Anne Frank, a Jewish teenager; her sister Margot and parents Otto and Edith; the van Pels family (called van Daan in the diary), including Peter; Fritz Pfeffer (called Dussel); the helpers who brought food, such as Miep Gies",
+    plot: "Anne receives a diary for her thirteenth birthday in June 1942. Weeks later, her family goes into hiding to escape the Nazis, who are persecuting Jews. For two years eight people live in cramped rooms, silent during working hours and never going outside. Anne writes to her diary as if to a friend, 'Kitty', about fear, arguments, boredom, her changing feelings and her hope of becoming a writer.",
+    themes: "Hope, fear, growing up, prejudice, courage",
+    end: "The diary stops in August 1944, when the group was betrayed and arrested; Anne died in a concentration camp in 1945. Her father, the only survivor, published the diary.",
+    extra: "It is a real diary, so review it with respect: comment on Anne's voice and what the book teaches, not on 'plot twists'." },
+  { id: "wb-matilda", title: "Matilda", author: "Roald Dahl", year: 1988, genre: "Fantasy / humour",
+    setting: "An English village; Crunchem Hall Primary School",
+    people: "Matilda Wormwood, a brilliant five-year-old; her selfish parents; Miss Honey, her kind teacher; Miss Trunchbull, the terrifying headmistress; Lavender and Bruce Bogtrotter, classmates",
+    plot: "Matilda could read by the age of three and gets through the whole children's section of the library, but her parents think books are a waste of time. At school, gentle Miss Honey realises how gifted Matilda is, while the headmistress Miss Trunchbull bullies children horribly. Matilda discovers she can move objects with her eyes and decides to use her power to fight back.",
+    themes: "The power of reading, standing up to bullies, justice, kindness against cruelty",
+    end: "Matilda scares the Trunchbull away, Miss Honey gets back her home, and Matilda goes to live with Miss Honey.",
+    extra: "Funny and a little dark; Quentin Blake's illustrations are part of the fun." }
+];
+var WRITE_NEWS = [
+  { id: "wn-park-fire", head: "A fire broke out at your local park",
+    facts: ["Where: Gandhi Park, Sector 9, your city", "When: Sunday, 6 December, about 4.30 p.m.", "What: fire in dry leaves near the children's play area; spread to the swings and slide", "Cause: thought to be a cigarette thrown into the leaves (being checked)", "Response: 2 fire engines from the Sector 4 fire station; fire out in about 40 minutes", "Damage: play equipment melted, about 15 trees burnt; around 60 visitors moved out safely; no one hurt", "Park guard Ramesh Kumar: 'We saw smoke near the swings and moved everyone out at once.'", "Fire officer Anil Mehta: 'Dry leaves let the fire spread fast. People must not throw cigarettes in parks.'", "Next: park closed for two weeks while the play area is rebuilt"],
+    model: "FIRE DESTROYS PLAY AREA AT GANDHI PARK\nBy Aman Verma, Staff Reporter\n\nYOUR CITY, 7 December: A fire broke out in Gandhi Park, Sector 9, at about 4.30 p.m. yesterday, destroying the children's play area and burning around fifteen trees. Nobody was injured.\n\nThe fire started in a heap of dry leaves near the swings and quickly spread to the play equipment. Park guard Ramesh Kumar said, 'We saw smoke near the swings and moved everyone out at once.' About sixty visitors left the park safely.\n\nTwo fire engines from the Sector 4 fire station reached the spot and put out the blaze in about forty minutes. Fire officer Anil Mehta said the fire is thought to have been caused by a cigarette. 'Dry leaves let the fire spread fast. People must not throw cigarettes in parks,' he warned.\n\nThe park will remain closed for two weeks while the play area is rebuilt." },
+  { id: "wn-science-fair", head: "Students from your school won a state science fair",
+    facts: ["Who: Aarav Mehta, Diya Nair and Kabir Singh, Class 9", "What: first prize at the State Science Exhibition, from 140 schools", "Project: a low-cost water filter made of sand, charcoal and coconut husk, costing under ₹200", "When/where: results announced on Saturday, 12 December, at the State Science Centre", "Prize: a trophy and ₹25,000", "Diya Nair: 'We wanted something any village family could build at home.'", "Principal Mrs Sunita Rao: 'They worked on it every lunch break for three months.'", "Next: the team will represent the state at the national exhibition in February"] },
+  { id: "wn-flood", head: "Heavy rain flooded parts of your city",
+    facts: ["When: overnight, Monday 7 December into Tuesday morning", "What: 120 mm of rain in six hours; three low-lying colonies waterlogged, water knee-deep in places", "Effects: schools in the area closed for a day; long traffic jams on the main road; two trees fell on parked cars", "No one hurt", "Municipal corporation: 15 pumps used to drain the water", "Resident Meena Joshi: 'The water came into our ground floor within an hour.'", "Weather office: more light rain expected over the next two days; residents asked to avoid underpasses"] },
+  { id: "wn-leopard", head: "A leopard was spotted in a housing society",
+    facts: ["Where: Green Valley Housing Society, on the edge of the forest", "When: seen on CCTV at about 5 a.m. on Thursday, 10 December", "What: a young leopard walked past Block C and into the society garden", "Response: forest department team set up a cage; residents asked to stay indoors after dark and keep pets inside", "Outcome: leopard trapped unhurt the next morning and released deep in the forest", "Security guard Mohan Lal: 'At first I thought it was a big dog.'", "Forest officer Kavita Rawat: 'Leopards come in looking for water and stray animals. Don't crowd or chase them.'"] },
+  { id: "wn-lake-cleanup", head: "Students cleaned up a lake in your city",
+    facts: ["Who: 250 students from five schools, with the NGO Clean Waters (an invented group) and the municipal corporation", "When: Saturday, 5 December, 7 a.m. to 11 a.m.", "Where: Lotus Lake", "What: about 300 kg of rubbish collected, mostly plastic bottles and bags", "The mayor gave certificates to the volunteers", "Student Ishaan Gupta: 'I didn't believe how many bottles were in the reeds until I pulled them out.'", "Next: dustbins to be placed every 100 metres; a cleanup every month"] },
+  { id: "wn-bus-skid", head: "A school bus skidded on a wet road",
+    facts: ["When: Wednesday, 9 December, about 7.50 a.m.", "Where: near the Ring Road flyover", "What: the bus skidded after rain and hit the road divider", "Who: 32 students on board; four had minor cuts and bruises, treated at City Hospital and sent home", "Driver said the road was slippery; police have started an inquiry", "Parent Rajiv Malhotra: 'We were terrified until the school called to say the children were safe.'", "Next: the school will check all its buses; parents asked for speed limits near the flyover"] },
+  { id: "wn-power-cut", head: "A power cut hit your city for eight hours",
+    facts: ["When: Tuesday, 8 December, from 10 a.m. to 6 p.m.", "Why: a transformer exploded at the Sector 12 substation", "Effect: 20 colonies without electricity; water supply stopped as pumps could not run; shops lost business", "Hospitals switched to generators; no patients affected", "Electricity board engineer P.K. Das: 'The transformer was old and overloaded. A new one has been installed.'", "Shopkeeper Farida Khan: 'My freezer stopped and I had to throw away all the ice cream.'", "Next: the electricity board promises to check all old transformers this month"] },
+  { id: "wn-marathon", head: "A charity marathon was held in your city",
+    facts: ["Event: 'Run for Smiles', a 10 km run, Sunday, 13 December, starting 6 a.m. at the stadium", "About 2,000 runners took part, aged 10 to 72", "Raised ₹5 lakh for a new children's ward at the district hospital", "Winners: Priya Sharma (41 minutes) and Arjun Thakur (36 minutes)", "Oldest runner, 72-year-old Harbhajan Singh: 'I run every morning. Today I ran for the children.'", "Organiser: 'We hope to make it a yearly event.'"] },
+  { id: "wn-lost-child", head: "A lost child was found at a fair",
+    facts: ["When: Saturday, 12 December, about 7 p.m.", "Where: the winter fair at the exhibition ground", "Who: a six-year-old girl, Anaya, separated from her parents near the food stalls", "What happened: her parents went to the police help desk; an announcement was made", "Volunteers found her near the giant wheel within 30 minutes; she was safe", "Mother Pooja Saini: 'Those were the longest thirty minutes of my life.'", "Police advice: teach children their parents' phone number; agree a meeting point at crowded places"] },
+  { id: "wn-library", head: "Your city's central library reopened after renovation",
+    facts: ["When: Monday, 14 December", "Where: City Central Library, near the clock tower", "New features: 20,000 new books, a quiet study hall with 100 seats, free Wi-Fi, a children's reading corner and a digital section", "Opened by the District Collector", "Open 8 a.m. to 8 p.m.; membership free for students", "Librarian Asha Menon: 'We want every student in the city to have a quiet place to study.'", "Student Rohan Verma: 'Now I don't have to travel 10 km to find a good reference book.'"] }
+];
+(function () {
+var c = {}, fc = {};
+function id(t) { c[t] = (c[t] || 0) + 1; return "tq-" + t + "-" + c[t]; }
+function M(t, d, q, o, a, x) { QUIZ.push({ id: id(t), tee: 1, t: t, y: "mcq", d: d, q: q, o: o, a: a, x: x }); }
+function S(t, d, q, a, x) { QUIZ.push({ id: id(t), tee: 1, t: t, y: "short", d: d, q: q, a: a, x: x }); }
+function F(t, a, b) { fc[t] = (fc[t] || 0) + 1; TEE_FLASH.push({ id: "tf-" + t + "-" + fc[t], t: t, front: a, back: b }); }
+M("e5", 1, "Which of these should a book review NOT include?", ["The title and author", "A short summary of the plot", "The ending and the big twist", "A recommendation"], 2, "Never spoil the ending for the reader.");
+M("e5", 1, "In a book review, the plot summary is usually written in the…", ["present tense", "future tense", "second person", "form of questions"], 0, "'Stanley is sent to a camp where…'");
+M("e5", 2, "Which is the best-supported opinion?", ["The book was good.", "I liked it a lot.", "The short chapters and cliffhangers kept me turning the pages late into the night.", "Everyone should read it."], 2, "It gives a reason and an example.");
+M("e5", 2, "In 'Holes', which of these is a theme?", ["Camp Green Lake", "Stanley Yelnats", "Fate and friendship", "Texas"], 2, "A theme is a big idea, not a place or a person.");
+S("e5", 1, "What do we call a detail that gives away a book's ending?", ["spoiler", "a spoiler"], "Leave spoilers out of a review.");
+S("e5", 2, "What word means the type of book, such as fantasy or mystery?", ["genre"], "Genre = type of book.");
+M("e6", 1, "Which part of a news report gives the place and date?", ["Headline", "Byline", "Dateline", "Caption"], 2, "e.g. 'PUNE, 7 December:'");
+M("e6", 1, "A news report is mainly written in the…", ["future tense, first person", "past tense, third person", "present tense, second person", "past tense, first person"], 1, "It reports what happened to other people.");
+M("e6", 2, "Which is the best headline?", ["There was a big fire in the park yesterday and it was very scary.", "Fire Guts Park Play Area", "I saw a fire", "A report about a fire"], 1, "Short, punchy, no opinion.");
+M("e6", 2, "The 'inverted pyramid' means…", ["the least important facts come first", "the most important facts come first", "quotations come first", "the headline goes at the end"], 1, "Readers get the key facts straight away.");
+S("e6", 1, "What is the line with the reporter's name, under the headline, called?", ["byline", "the byline"], "e.g. 'By Riya Sharma, Staff Reporter'.");
+S("e6", 2, "The lead paragraph answers the 5 Ws and which other question word?", ["how", "h"], "Who, what, when, where, why and how.");
+F("e5", "Book review plan", "Details → plot (no spoilers) → characters and themes → style → verdict and rating.");
+F("e5", "How long should the plot summary be?", "About a third of the review: enough to interest the reader, never the ending.");
+F("e5", "Make an opinion convincing", "Give a reason and an example from the book.");
+F("e6", "Parts of a news report", "Headline, byline, dateline, lead paragraph, body (details and quotes), conclusion.");
+F("e6", "The 5 Ws and H", "Who, what, when, where, why, how.");
+F("e6", "Tense and person of a news report", "Past tense, third person, formal, no opinions.");
+var BOOK_GUIDE = "Format [2]: title, author and genre given; clear paragraphs. Content [5]: spoiler-free summary; comment on characters and themes; comment on style; strengths/weaknesses with reasons and examples; recommendation and rating for a named audience. Language [3]: engaging opening, varied vocabulary, present tense for the plot, accurate spelling and punctuation.";
+var NEWS_GUIDE = "Format [3]: headline (short, no opinion); byline; dateline (place, date). Content [4]: lead paragraph answers who, what, when, where, why and how; body adds details in order of importance; at least one quotation with name and role; closing paragraph on what happens next. Language [3]: past tense, third person, formal and objective, accurate spelling and punctuation.";
+WRITE_BOOKS.forEach(function (b) {
+  QUIZ.push({ id: b.id, tee: 1, t: "e5", y: "exam", d: 3, m: 10,
+    q: "Write a review of '" + b.title + "' by " + b.author + " for your school magazine (150–200 words). Use the book facts below and do not give away the ending.\n\nBook facts\n• Published: " + b.year + " · Genre: " + b.genre + "\n• Setting: " + b.setting + "\n• Main characters: " + b.people + "\n• Story so far: " + b.plot + "\n• Themes: " + b.themes + (b.extra ? "\n• Good to know: " + b.extra : ""),
+    x: BOOK_GUIDE + (b.model ? "\n\nModel answer:\n" + b.model : "") });
+});
+WRITE_NEWS.forEach(function (e) {
+  QUIZ.push({ id: e.id, tee: 1, t: "e6", y: "exam", d: 3, m: 10,
+    q: e.head + ". You are a reporter for The City Times. Write a news report of about 150 words using these facts.\n\nFacts\n• " + e.facts.join("\n• "),
+    x: NEWS_GUIDE + (e.model ? "\n\nModel answer:\n" + e.model : "") });
+});
+})();
+/* the practice bank shown under the notes for book reviews and news reports */
+function writeBankHTML(t) {
+  if (!t || (t.id !== "e5" && t.id !== "e6") || RULES.custom) return "";
+  var inFocus = !!UI.focus, book = t.id === "e5", L = book ? WRITE_BOOKS : WRITE_NEWS;
+  var h = '<div class="note-sec wbank"><h4>' + (book ? "Practise: books to review" : "Practise: events to report") + "</h4><p class=\"small muted\">" +
+    (book ? "Pick a book, read its fact file, then write a 150–200 word review. Don't give away the ending (it's shown only so you know the story)."
+          : "These events are made up for practice. Pick one, read the facts, then write a news report of about 150 words.") +
+    (inFocus ? " Write it in your notebook, then check it against the marking guide." : " Press Write it to answer in the Quiz Centre, where you can mark it with the marking guide (or have Pip mark it if you've added a key).") + "</p>";
+  L.forEach(function (b) {
+    h += '<details class="wb-item"><summary>' + (book ? "<b>" + esc(b.title) + "</b> · " + esc(b.author) + " (" + b.year + ") · " + esc(b.genre) : "<b>" + esc(b.head) + "</b>") + "</summary><div class=\"wb-body\">";
+    if (book) h += '<div class="deflist">' + [["Setting", b.setting], ["Characters", b.people], ["Story", b.plot], ["Themes", b.themes], ["Ending (for you only)", b.end], ["Good to know", b.extra]].filter(function (r) { return r[1]; }).map(function (r) { return "<div><b>" + r[0] + "</b><span>" + esc(r[1]) + "</span></div>"; }).join("") + "</div>";
+    else h += "<ul>" + b.facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>";
+    h += '<details class="note-more"><summary>Marking guide</summary><p class="small">' + esc(QBY[b.id] ? QBY[b.id].x.split("\n\nModel answer:")[0] : "") + "</p></details>";
+    if (b.model) h += '<details class="note-more"><summary>Model answer</summary><div class="pre small">' + esc(b.model) + "</div></details>";
+    if (!inFocus) h += '<div class="row" style="margin-top:10px"><button class="btn sm primary" data-act="writeTask" data-qid="' + b.id + '">' + ic("play") + "Write it</button></div>";
+    h += "</div></details>";
+  });
+  return h + "</div>";
+}
 
 /* Predefined flashcards: [topicId, front, back] */
 var FLASH = [
@@ -6186,7 +6350,7 @@ var MONTH_START = RULES.start, MONTH_END = RULES.end;
 /* ----- TEE revision (built-in syllabus only). After the November exams every topic comes round again until the TEE.
    The study period now runs on past November; November's sessions and progress stay exactly as they were.
    When the TEE dates are known, move TEE.end (the timetable re-plans by itself, keeping everything finished). ----- */
-var TEE = RULES.custom ? null : { from: "2026-12-04", end: "2027-01-31", v: 2 }; /* raise v to re-plan once on every device */
+var TEE = RULES.custom ? null : { from: "2026-12-04", end: "2027-01-31", v: 4 }; /* raise v to re-plan once on every device */
 function teeMark() { return TEE.end + "#" + TEE.v; }
 var NOV_END = MONTH_END;
 if (TEE) MONTH_END = TEE.end;
@@ -6575,6 +6739,22 @@ function generate(opts) {
 }
 /* ---------- TEE revision: every November topic again, all subjects taken in turn ---------- */
 function teeTasks(sid) {
+  var L = teeTasksRaw(sid);
+  if (sid === "eng" && TOPIC.e5 && TOPIC.e6) L = teeMediaTasks().concat(L.filter(function (k) { return k.kind === "revise" || !(k.tids || []).some(function (id) { return id === "e5" || id === "e6"; }); }));
+  return L;
+}
+/* book reviews and news reports are being taught now, so they come first in English: learn each, then write twice */
+function teeMediaTasks() {
+  var Ln = S.settings.sessionLen, W = Math.max(30, round5(Ln * 1.2)), out = [];
+  var learn = function (id) { var t = TOPIC[id]; return { key: "tee:eng:N:" + id, subj: "eng", type: "Learning", kind: "learn", tee: 1, topic: "TEE · Book reviews and news reports", sub: t.t, tids: [id], dur: round5(Ln),
+    obj: tObj(t), task: "Press Study: read the notes on " + t.t.toLowerCase() + " (layout, what to include, examples, traps), answer the quick-check questions, flip the flashcards, and look through the practice bank under the notes.", ex: null }; };
+  var write = function (id, n) { var book = id === "e5"; return { key: "tee:eng:W:" + id + ":" + n, subj: "eng", type: "Practice", kind: "practice", tee: 1, topic: "TEE · Book reviews and news reports", sub: book ? "Write a book review (" + n + ")" : "Write a news report (" + n + ")", tids: [id], dur: W, ex: "write",
+    obj: book ? "Write a full 150–200 word book review with details, a spoiler-free summary, reasoned opinions and a rating." : "Write a full 150-word news report with headline, byline, dateline, a 5 Ws lead, quotations and a closing paragraph.",
+    task: "Press Study: open the Questions tab and pick one " + (book ? "book" : "event") + " (more are in the practice bank on the Notes tab). Plan for 5 minutes, write for 20 minutes in your notebook or the answer box, then mark it with the marking guide" + (n > 1 ? ". Choose a different one from last time." : ".") }; };
+  out.push(learn("e5"), learn("e6"), write("e5", 1), write("e6", 1), write("e5", 2), write("e6", 2));
+  return out;
+}
+function teeTasksRaw(sid) {
   return buildTasks(sid, null).filter(function (k) { return k.kind !== "final"; }).map(function (k) {
     var names = (k.tids || []).map(function (id) { return "“" + TOPIC[id].t + "”"; }).join(" and ");
     var o = { key: "tee:" + k.key, subj: k.subj, type: k.kind === "learn" ? "Revision" : k.type, kind: k.kind, tee: 1, topic: "TEE revision · " + k.topic, sub: k.sub, tids: k.tids, dur: k.dur, obj: k.obj, task: k.task, ex: k.ex || null };
@@ -6599,13 +6779,13 @@ function generateTEE(opts) {
     Q[s.id] = all.filter(function (k) { return covered[k.key] == null; });
   });
   var days = []; for (var d = startDay; d <= TEE.end; d = addDays(d, 1)) days.push(d);
-  var W = {}, dayTasks = {};
+  var placed = [];
   days.forEach(function (d) {
     var w = dayWindow(d); if (!w) return;
     var from = d === t0 ? Math.max(w.start, Math.ceil((nm + 5) / 15) * 15) : w.start;
     var used = keep.filter(function (x) { return x.date === d; }).reduce(function (a, x) { return a + x.dur; }, 0);
     var span = Math.max(0, w.end - from - (w.lunch && from < 13 * 60 ? 60 : 0)), cap = Math.max(0, Math.min(w.cap - used, span));
-    W[d] = { win: w, from: from }; dayTasks[d] = [];
+    var occ = intervalsFor(keep.filter(function (x) { return x.date === d; })), cursor = from;
     /* fill the day: the subject furthest behind (by share of its revision done) goes next. A subject usually gets two sessions
        back to back (topic, then practice), so a day has two or three subjects rather than a new one every 20 minutes. */
     var n = {}, last = null, u = 0, kinds = 0;
@@ -6617,23 +6797,17 @@ function generateTEE(opts) {
         if (!best || sc < best.sc) best = { s: s, k: k, sc: sc };
       });
       if (!best) break;
-      Q[best.s.id].shift(); dayTasks[d].push(best.k); u += best.k.dur; got[best.s.id] += best.k.dur;
+      /* place it straight away; if there is no room left in today's window, it goes back to the front of its queue for another day */
+      var tm = findSlot(w, occ, best.k.dur, cursor, brk); if (tm < 0) tm = findSlot(w, occ, best.k.dur, from, brk);
+      if (tm < 0) { cap = u; continue; }
+      var K = best.k; Q[best.s.id].shift(); u += K.dur; got[best.s.id] += K.dur;
+      placed.push({ id: uid("s"), key: K.key, subj: K.subj, type: K.type, kind: K.kind, tee: 1, topic: K.topic, sub: K.sub, tids: K.tids,
+        date: d, start: toHM(tm), dur: K.dur, obj: K.obj, task: K.task, part: null, ex: K.ex || null, done: false, manual: false, edited: false });
+      occ.push([tm, tm + K.dur]); occ.sort(function (a, b) { return a[0] - b[0]; }); cursor = tm + K.dur + brk;
       if (!n[best.s.id]) kinds++; n[best.s.id] = (n[best.s.id] || 0) + 1; last = best.s.id;
     }
   });
-  var placed = [], left = [];
-  days.forEach(function (d) {
-    var list = dayTasks[d]; if (!list || !list.length) return;
-    var win = W[d].win, occ = intervalsFor(keep.filter(function (x) { return x.date === d; })), cursor = W[d].from;
-    list.forEach(function (K) {
-      var t = findSlot(win, occ, K.dur, cursor, brk);
-      if (t < 0) t = findSlot(win, occ, K.dur, W[d].from, brk);
-      if (t < 0) { left.push(K); return; }
-      placed.push({ id: uid("s"), key: K.key, subj: K.subj, type: K.type, kind: K.kind, tee: 1, topic: K.topic, sub: K.sub, tids: K.tids,
-        date: d, start: toHM(t), dur: K.dur, obj: K.obj, task: K.task, part: null, ex: K.ex || null, done: false, manual: false, edited: false });
-      occ.push([t, t + K.dur]); occ.sort(function (a, b) { return a[0] - b[0]; }); cursor = t + K.dur + brk;
-    });
-  });
+  var left = [];
   EXAM_ORDER.forEach(function (s) { left = left.concat(Q[s.id]); });
   S.sessions = keep.concat(placed).sort(sessSort);
   S.gen = { at: nowMs(), from: startDay, placed: placed.length, kept: keep.length, requeued: requeued, trimmed: 0, scale: 1, tee: true,
@@ -7508,7 +7682,7 @@ function notesHTML(t) {
   if (n.f && n.f.length) h += '<div class="note-sec"><h4>Formulas and patterns</h4><div class="stack-sm">' + n.f.map(function (f) { return '<div class="formula">' + esc(f) + "</div>"; }).join("") + "</div></div>";
   if (n.e && n.e.length) h += '<div class="note-sec"><h4>Worked examples</h4><div class="stack-sm">' + n.e.map(function (e) { return '<div class="example"><div class="eq pre">' + esc(e[0]) + '</div><div class="ea">' + esc(e[1]) + "</div></div>"; }).join("") + "</div></div>";
   if (n.r && n.r.length) h += '<div class="note-sec"><h4>Points to remember</h4><ul>' + n.r.map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("") + "</ul></div>";
-  return h + rubricHTML(t);
+  return h + rubricHTML(t) + writeBankHTML(t);
 }
 /* the TEE revision notes for a topic: a different explanation, new examples and the usual traps */
 function teeNotesHTML(t) {
@@ -8005,6 +8179,7 @@ var ACT = {
   saveNote: function (el) { var t = el.getAttribute("data-tid"), v = $("#note-" + t).value; S.notes[t] = { text: v, at: nowMs() }; if (!v.trim()) delete S.notes[t]; save(); toast("Notes saved.", "good"); render(); },
   clearNote: function (el) { var t = el.getAttribute("data-tid"); confirmBox("Clear your notes?", "Your personal notes for this topic will be deleted.", "Clear", function () { delete S.notes[t]; save(); render(); }, true); },
   toggleRevised: function (el) { var t = el.getAttribute("data-tid"); if (S.revised[t]) delete S.revised[t]; else { S.revised[t] = nowMs(); logActivity(1); } save(); render(); },
+  writeTask: function (el) { var id = el.getAttribute("data-qid"); if (!QBY[id]) return; UI.quiz = { phase: "setup", cfg: quizCfgDefault() }; UI.quiz.cfg.subj = "eng"; UI.quiz.cfg.topic = QBY[id].t; go("quiz"); startQuiz([id]); },
   quizTopic: function (el) { var t = TOPIC[el.getAttribute("data-tid")]; UI.quiz = { phase: "setup", cfg: quizCfgDefault() }; UI.quiz.cfg.subj = t.subj; UI.quiz.cfg.topic = t.id; UI.quiz.cfg.len = 0; go("quiz"); },
   flashSubj: function (el) { UI.fc = fcBuild(el.getAttribute("data-s"), "all", false); go("flashcards"); },
   quizStart: function () { if (freshOn()) freshStartQuiz(); else builtInQuizStart(); },
