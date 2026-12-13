@@ -6330,6 +6330,10 @@ function startT(s) { return s.start || EXAM_TIMES.start; }
 function reportT(s) { return s.report || (RULES.custom ? null : EXAM_TIMES.report); }
 function examTimeText(s) { var r = reportT(s); return (r ? "Report " + fmt12(r) + " · " : "") + "Starts " + fmt12(startT(s)); }
 function restRuleText() {
+  var altT = TEE && TEE.alt && today() <= TEE.end ? "; from " + fmtD(TEE.alt) + " you study every second day" : "";
+  return restRuleText0() + altT;
+}
+function restRuleText0() {
   var w = RULES.restWeekdays.map(function (i) { return DOWL[i] + "s"; }), hol = Object.keys(FESTIVALS).map(function (d) { return fmtD(d); });
   var hs = hol.length > 2 ? hol.length + " holidays" : hol.join(", "), opt = !!(S && S.settings && S.settings.holidayStudy === true);
   var t = w.length ? w.join(" and ") + " are always free" + (PREP_LEAVE.some(function (d) { return RULES.restWeekdays.indexOf(dow(d)) >= 0; }) ? " (except " + DOWL[RULES.restWeekdays[0]] + "s on preparatory leave)" : "") : "";
@@ -6350,7 +6354,7 @@ var MONTH_START = RULES.start, MONTH_END = RULES.end;
 /* ----- TEE revision (built-in syllabus only). After the November exams every topic comes round again until the TEE.
    The study period now runs on past November; November's sessions and progress stay exactly as they were.
    When the TEE dates are known, move TEE.end (the timetable re-plans by itself, keeping everything finished). ----- */
-var TEE = RULES.custom ? null : { from: "2026-12-04", end: "2027-01-31", v: 4 }; /* raise v to re-plan once on every device */
+var TEE = RULES.custom ? null : { from: "2026-12-04", end: "2027-01-31", v: 5, alt: "2026-12-14" }; /* raise v to re-plan once on every device */
 function teeMark() { return TEE.end + "#" + TEE.v; }
 var NOV_END = MONTH_END;
 if (TEE) MONTH_END = TEE.end;
@@ -6393,14 +6397,29 @@ function monthDays() { var out = [], d = MONTH_START; while (d <= MONTH_END) { o
 
 /* ---------- day rules ---------- */
 function examOn(d) { for (var i = 0; i < SUBJECTS.length; i++) if (SUBJECTS[i].exam === d) return SUBJECTS[i]; return null; }
+/* every second day (from TEE.alt): the day after a study day is a break day. Thursdays and holidays already free a day,
+   so the day after one is a study day again. Fixed rest days only, so a day off the student takes never shifts the pattern. */
+var ALT_MEMO = null;
+function altBreak(d) {
+  if (!TEE || !TEE.alt || d < TEE.alt || d > TEE.end) return false;
+  if (!ALT_MEMO) {
+    ALT_MEMO = {}; var prev = false;
+    for (var x = TEE.alt; x <= TEE.end; x = addDays(x, 1)) {
+      var fixed = RULES.restWeekdays.indexOf(dow(x)) >= 0 || !!FESTIVALS[x];
+      var br = !fixed && prev; ALT_MEMO[x] = br; prev = !fixed && !br;
+    }
+  }
+  return !!ALT_MEMO[d];
+}
 function dayInfo(d) {
   var w = dow(d), fest = FESTIVALS[d] || null, ex = examOn(d), prep = PREP_LEAVE.indexOf(d) >= 0, thu = RULES.restWeekdays.indexOf(w) >= 0 && !prep; /* preparatory leave days are study days even on a rest weekday */
   /* holidays: nothing required, optional sessions allowed. Rest weekdays (Thursdays) stay completely study-free. */
-  var rest = thu, hol = !!fest && !thu, off = !rest && !!(S && S.skipDays && S.skipDays.indexOf(d) >= 0);
+  var alt = !thu && !fest && !ex && !prep && altBreak(d);
+  var rest = thu || alt, hol = !!fest && !thu, off = !rest && !!(S && S.skipDays && S.skipDays.indexOf(d) >= 0);
   var optional = hol && !off && !!(S && S.settings && S.settings.holidayStudy === true);
   var kind = rest ? "rest" : hol ? "holiday" : ex ? "exam" : prep ? "prep" : (w === 0 || w === 6) ? "weekend" : "school";
-  var restWhy = fest ? fest : thu ? DOWL[w] + " rest day" : "";
-  return { date: d, dow: w, thu: thu, fest: fest, hol: hol, optional: optional, exam: ex, prep: prep, rest: rest, off: off, free: rest || off || hol, kind: kind, restWhy: restWhy, inMonth: inMonth(d) };
+  var restWhy = fest ? fest : thu ? DOWL[w] + " rest day" : alt ? "break day: you study every second day" : "";
+  return { date: d, dow: w, thu: thu, alt: alt, fest: fest, hol: hol, optional: optional, exam: ex, prep: prep, rest: rest, off: off, free: rest || off || hol, kind: kind, restWhy: restWhy, inMonth: inMonth(d) };
 }
 function isStudyDay(d) { return inMonth(d) && !dayInfo(d).free; }
 function canStudySubjectOn(sid, d) { return isStudyDay(d) && subjOpen(sid, d); }
@@ -6780,8 +6799,21 @@ function generateTEE(opts) {
   });
   var days = []; for (var d = startDay; d <= TEE.end; d = addDays(d, 1)) days.push(d);
   var placed = [];
+  /* spread evenly to the end of the period: each study day takes about (work left) / (study days left), never more than its usual cap */
+  var dayOpen = function (d) { var w = dayWindow(d); if (!w) return false; return d !== t0 || Math.max(w.start, Math.ceil((nm + 5) / 15) * 15) + 20 <= w.end; };
+  var openLeft = days.filter(dayOpen).length;
+  /* if the work left is more than the study days can hold, sessions get shorter (never under 15 minutes) instead of being dropped */
+  var room = 0, need = 0, scale = 1;
+  days.forEach(function (d) { if (!dayOpen(d)) return; var w = dayWindow(d), used = keep.filter(function (x) { return x.date === d; }).reduce(function (a, x) { return a + x.dur; }, 0); room += Math.max(0, w.cap - used); });
+  EXAM_ORDER.forEach(function (s) { Q[s.id].forEach(function (k) { need += k.dur; }); });
+  if (need > room * 0.9 && need > 0) {
+    scale = Math.max(0.45, room * 0.88 / need);
+    EXAM_ORDER.forEach(function (s) { Q[s.id] = Q[s.id].map(function (k) { var c = {}; for (var f in k) c[f] = k[f]; c.dur = Math.max(15, Math.round(k.dur * scale / 5) * 5); return c; }); });
+  }
   days.forEach(function (d) {
     var w = dayWindow(d); if (!w) return;
+    var isOpen = dayOpen(d), workLeft = 0; EXAM_ORDER.forEach(function (s) { Q[s.id].forEach(function (k) { workLeft += k.dur; }); });
+    var target = isOpen && openLeft > 0 ? Math.ceil(workLeft / openLeft) : 0; if (isOpen) openLeft--;
     var from = d === t0 ? Math.max(w.start, Math.ceil((nm + 5) / 15) * 15) : w.start;
     var used = keep.filter(function (x) { return x.date === d; }).reduce(function (a, x) { return a + x.dur; }, 0);
     var span = Math.max(0, w.end - from - (w.lunch && from < 13 * 60 ? 60 : 0)), cap = Math.max(0, Math.min(w.cap - used, span));
@@ -6797,6 +6829,7 @@ function generateTEE(opts) {
         if (!best || sc < best.sc) best = { s: s, k: k, sc: sc };
       });
       if (!best) break;
+      if (target && u >= target) break;
       /* place it straight away; if there is no room left in today's window, it goes back to the front of its queue for another day */
       var tm = findSlot(w, occ, best.k.dur, cursor, brk); if (tm < 0) tm = findSlot(w, occ, best.k.dur, from, brk);
       if (tm < 0) { cap = u; continue; }
@@ -6810,7 +6843,7 @@ function generateTEE(opts) {
   var left = [];
   EXAM_ORDER.forEach(function (s) { left = left.concat(Q[s.id]); });
   S.sessions = keep.concat(placed).sort(sessSort);
-  S.gen = { at: nowMs(), from: startDay, placed: placed.length, kept: keep.length, requeued: requeued, trimmed: 0, scale: 1, tee: true,
+  S.gen = { at: nowMs(), from: startDay, placed: placed.length, kept: keep.length, requeued: requeued, trimmed: 0, scale: scale, tee: true,
     unscheduled: left.map(function (x) { return { subj: x.subj, sub: x.sub, type: x.type, kind: x.kind, dur: x.dur }; }) };
   S.teeGen = teeMark();
   save();
@@ -7407,6 +7440,8 @@ function holidayBanner(info, d) {
   return '<div class="rest-banner hol">' + doodle("diya", 72, "wiggle") + '<div class="stack-sm"><h2>' + esc(title) + '</h2><p class="muted">' + esc(text) + "</p>" + (info.optional ? "" : '<button class="btn sm" data-act="holOn" style="justify-self:start">' + ic("plus") + "Turn on holiday sessions</button>") + "</div></div>";
 }
 function restBanner(info, extra) {
+  if (info.alt) { var nx = addDays(info.date, 1); for (var i = 0; i < 6 && dayInfo(nx).free; i++) nx = addDays(nx, 1);
+    return '<div class="rest-banner">' + doodle("kite", 72, "wiggle") + '<div class="stack-sm"><h2>Break day</h2><p class="muted">' + esc("You study every second day, so nothing is planned for " + (info.date === today() ? "today" : fmtD(info.date, true)) + ". Next study day: " + fmtD(nx, true) + ". Want to get ahead anyway? Open a session from the Study Planner.") + (extra ? " " + esc(extra) : "") + "</p></div></div>"; }
   var title = info.fest ? (RULES.custom ? info.fest + ": holiday" : "Happy " + info.fest + "!") : DOWL[info.dow] + " is a rest day";
   var text = info.fest ? "Today is completely study-free. Enjoy the day!" : "Every " + DOWL[info.dow] + " is completely study-free: no sessions, revision, homework, quizzes or flashcards.";
   return '<div class="rest-banner">' + doodle(info.fest ? "diya" : "kite", 72, "wiggle") + '<div class="stack-sm"><h2>' + esc(title) + '</h2><p class="muted">' + esc(text) + (extra ? " " + esc(extra) : "") + "</p></div></div>";
@@ -7425,7 +7460,7 @@ function pgDashboard() {
     h += '<div class="card hero span-8" style="--hero-tint:' + next.color + '40">' + doodle("rocket", 150, "hero-art") + '<div class="hero-body"><div class="eyebrow">' + (inProg ? "Examination in progress" : "Next examination") + '</div><div class="row wrap" style="margin-top:6px;gap:12px"><h1 class="big">' + esc(next.name) + "</h1>" + statusChip("preparing") + '</div><p class="muted" style="margin-top:4px">' + fmtD(next.exam, true) + " " + next.exam.slice(0, 4) + " · " + examTimeText(next) + " · " + next.marks + " marks · " + next.duration + " min" + (next.reading ? " + reading time" : "") + "</p>";
     h += '<div class="countdown" data-cd="' + examStartMs(next) + '">' + cdUnits(examStartMs(next) - nowMs()) + "</div>";
     var nextUp = S.sessions.filter(function (x) { return !x.done && !x.optional && x.date > t && sessLive(x); }).sort(sessSort)[0];
-    h += '<div class="row wrap">' + (info.hol ? (firstOpen ? '<button class="btn primary lg" data-act="focus" data-id="' + firstOpen.id + '">' + ic("play") + "Start an optional session</button>" : '<button class="btn lg" disabled>' + ic("leaf") + "Holiday: nothing required</button>") : info.rest ? '<button class="btn lg" disabled>' + ic("leaf") + "Rest day: no study today</button>" : info.off ? '<button class="btn lg" disabled>' + ic("leaf") + "Day off today</button>" + (nextUp ? '<button class="btn primary lg" data-act="focus" data-id="' + nextUp.id + '">' + ic("play") + "Preview " + esc(fmtD(nextUp.date)) + "'s first session</button>" : "") : firstOpen ? '<button class="btn primary lg" data-act="focus" data-id="' + firstOpen.id + '">' + ic("play") + "Start today's study session</button>" : todays.length ? '<button class="btn lg" disabled>' + ic("check") + "All of today's sessions are done</button>" : '<button class="btn primary lg" data-act="nav" data-page="planner">' + ic("planner") + "Plan today's study</button>") + '<button class="btn lg" data-act="nav" data-page="planner">Open planner</button></div></div></div>';
+    h += '<div class="row wrap">' + (info.hol ? (firstOpen ? '<button class="btn primary lg" data-act="focus" data-id="' + firstOpen.id + '">' + ic("play") + "Start an optional session</button>" : '<button class="btn lg" disabled>' + ic("leaf") + "Holiday: nothing required</button>") : info.rest ? '<button class="btn lg" disabled>' + ic("leaf") + (info.alt ? "Break day: no study today" : "Rest day: no study today") + "</button>" : info.off ? '<button class="btn lg" disabled>' + ic("leaf") + "Day off today</button>" + (nextUp ? '<button class="btn primary lg" data-act="focus" data-id="' + nextUp.id + '">' + ic("play") + "Preview " + esc(fmtD(nextUp.date)) + "'s first session</button>" : "") : firstOpen ? '<button class="btn primary lg" data-act="focus" data-id="' + firstOpen.id + '">' + ic("play") + "Start today's study session</button>" : todays.length ? '<button class="btn lg" disabled>' + ic("check") + "All of today's sessions are done</button>" : '<button class="btn primary lg" data-act="nav" data-page="planner">' + ic("planner") + "Plan today's study</button>") + '<button class="btn lg" data-act="nav" data-page="planner">Open planner</button></div></div></div>';
   } else if (teeOn()) {
     var teeAll = S.sessions.filter(function (x) { return x.tee && !x.optional; }), teeDone = teeAll.filter(function (x) { return x.done; }).length;
     var tOpen = todays.filter(function (x) { return !x.done; })[0], tNext = S.sessions.filter(function (x) { return x.tee && !x.done && x.date > t; }).sort(sessSort)[0];
@@ -7433,7 +7468,7 @@ function pgDashboard() {
     h += '<div class="card hero span-8">' + doodle("star", 150, "hero-art") + '<div class="hero-body"><div class="eyebrow">TEE revision · until ' + esc(fmtD(TEE.end, true)) + " " + TEE.end.slice(0, 4) + '</div><h1 style="margin-top:6px">Every topic, one more time</h1>' +
       '<p class="muted" style="margin-top:6px">All ' + TOPICS.length + " topics from November come round again: notes, quick checks and flashcards, with practice in between. " + teeDone + " of " + teeAll.length + " revision sessions done" + (tLast && !teeDone ? ", the last one on " + esc(fmtD(tLast)) : "") + ".</p>";
     var preview = tNext ? '<button class="btn primary lg" data-act="focus" data-id="' + tNext.id + '">' + ic("play") + "Preview " + esc(fmtD(tNext.date)) + "'s first session</button>" : "";
-    h += '<div class="row wrap">' + (info.rest ? '<button class="btn lg" disabled>' + ic("leaf") + "Rest day: no study today</button>" + preview : info.off ? '<button class="btn lg" disabled>' + ic("leaf") + "Day off today</button>" + preview : tOpen ? '<button class="btn primary lg" data-act="focus" data-id="' + tOpen.id + '">' + ic("play") + "Start today's study session</button>" : todays.length ? '<button class="btn lg" disabled>' + ic("check") + "All of today's sessions are done</button>" : preview) + '<button class="btn lg" data-act="nav" data-page="planner">Open planner</button></div></div></div>';
+    h += '<div class="row wrap">' + (info.rest ? '<button class="btn lg" disabled>' + ic("leaf") + (info.alt ? "Break day: no study today" : "Rest day: no study today") + "</button>" + preview : info.off ? '<button class="btn lg" disabled>' + ic("leaf") + "Day off today</button>" + preview : tOpen ? '<button class="btn primary lg" data-act="focus" data-id="' + tOpen.id + '">' + ic("play") + "Start today's study session</button>" : todays.length ? '<button class="btn lg" disabled>' + ic("check") + "All of today's sessions are done</button>" : preview) + '<button class="btn lg" data-act="nav" data-page="planner">Open planner</button></div></div></div>';
   } else {
     h += '<div class="card hero span-8">' + doodle("star", 150, "hero-art") + '<div class="hero-body"><div class="eyebrow">' + esc(RULES.name) + '</div><h1 style="margin-top:6px">All examinations completed</h1><p class="muted" style="margin-top:6px">Every exam on the timetable is finished. Your progress and history stay saved here.</p></div></div>';
   }
@@ -7496,7 +7531,7 @@ function sessRow(x, compact) {
 /* ---------- session actions ---------- */
 function findSess(id) { return S.sessions.filter(function (x) { return x.id === id; })[0]; }
 function setDone(x, done, actual) {
-  if (done && dayInfo(today()).rest && x.date === today()) { toast("Today is a rest day. Sessions can't be completed on study-free days.", "bad"); return false; }
+  if (done && dayInfo(today()).rest && !dayInfo(today()).alt && x.date === today()) { toast("Today is a rest day. Sessions can't be completed on study-free days.", "bad"); return false; }
   x.done = done; x.doneAt = done ? nowMs() : null; if (actual) x.actual = actual;
   if (done) {
     logActivity(x.actual || x.dur, x.date <= today() ? today() : x.date);
@@ -7768,7 +7803,7 @@ function studyTabs(x) {
 function openFocus(id) {
   var x = findSess(id); if (!x) return;
   var info = dayInfo(today());
-  if (info.rest) { toast("Today is a study-free day (" + info.restWhy + "). See you tomorrow!", "bad"); return; }
+  if (info.rest && !info.alt) { toast("Today is a study-free day (" + info.restWhy + "). See you tomorrow!", "bad"); return; }
   UI.focus = { id: id, left: x.dur * 60, elapsed: 0, running: false, last: null, tab: studyTabs(x)[0][0], ans: {}, ci: 0, flip: false, known: 0, revise: 0, pick: null };
   refreshFocusMaterials();
   drawFocus(true);
@@ -8378,7 +8413,7 @@ function pipMount() {
   /* phone keyboards (word suggestions) can report Enter mid-word: send on key release instead */
   inp.addEventListener("keyup", function (e) { if (!isEnter(e)) return; e.stopPropagation(); if (Date.now() - lastSend > 500) { lastSend = Date.now(); pipSend(); } });
   setTimeout(function () { var b = $("#pip-btn"); if (b) b.classList.remove("walk-in"); }, 1700);
-  if (!PIP.greeted) { PIP.greeted = true; setTimeout(function () { pipHi(dayInfo(today()).hol ? "Happy " + dayInfo(today()).fest + "! 🪔" : dayInfo(today()).rest ? "It's a rest day! 🎈" : dayInfo(today()).off ? "Day off today! ☀️" : "Hi! Need help? Tap me"); }, 1900); }
+  if (!PIP.greeted) { PIP.greeted = true; setTimeout(function () { pipHi(dayInfo(today()).hol ? "Happy " + dayInfo(today()).fest + "! 🪔" : dayInfo(today()).alt ? "Break day today! 🎈" : dayInfo(today()).rest ? "It's a rest day! 🎈" : dayInfo(today()).off ? "Day off today! ☀️" : "Hi! Need help? Tap me"); }, 1900); }
   if (!PIP.msgs.length) pipSay(pipWelcome());
   pipDraw();
 }
