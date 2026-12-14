@@ -8430,7 +8430,7 @@ function pipDraw() {
   log.scrollTop = log.scrollHeight;
   $("#pip-chips").innerHTML = PIP_CHIPS.map(function (c) { return '<button class="chip pip-chip" data-act="pipDo" data-cmd="' + esc(c[1]) + '">' + esc(c[0]) + "</button>"; }).join("");
   var p = $("#pip-panel"); if (p) p.hidden = !PIP.open;
-  var md = $("#pip-mode"); if (md) md.innerHTML = pipAIOn() ? (window.ECC_GROQ && typeof groqPipPicker === "function" && groqCfg() ? "· AI " + groqPipPicker() : "· AI helper (" + AI_NAME + ")") : S.settings.pipAI === false ? "· simple commands" : AI.status === "connecting" ? "· connecting…" : window.ECC_GROQ ? '· simple commands <button class="btn sm" data-act="nav" data-page="preferences" style="height:24px;font-size:13px;padding:0 8px">Add Groq key</button>' : '· simple commands (AI off) <button class="btn sm" data-act="aiRetry" style="height:24px;font-size:13px;padding:0 8px">Retry AI</button>';
+  var md = $("#pip-mode"); if (md) md.innerHTML = pipAIOn() ? (window.ECC_GROQ && groqCfg() && groqCfg().keyless ? "· Free AI" : window.ECC_GROQ && typeof groqPipPicker === "function" && groqCfg() ? "· AI " + groqPipPicker() : "· AI helper (" + AI_NAME + ")") : S.settings.pipAI === false ? "· simple commands" : AI.status === "connecting" ? "· connecting…" : window.ECC_GROQ ? '· simple commands <button class="btn sm" data-act="nav" data-page="preferences" style="height:24px;font-size:13px;padding:0 8px">Add Groq key</button>' : '· simple commands (AI off) <button class="btn sm" data-act="aiRetry" style="height:24px;font-size:13px;padding:0 8px">Retry AI</button>';
   var inp = $("#pip-in"); if (inp) inp.placeholder = pipAIOn() ? "Ask me anything, or tell me what to do" : "Try: 15% of 80, 45 to binary, quiz me on surds";
   var b = $("#pip-btn"); if (b) b.classList.toggle("talking", PIP.open);
 }
@@ -8572,11 +8572,12 @@ function pipHandle(raw) {
   var restMsg = info.rest ? "It's " + (info.fest || DOWL[info.dow]) + ", a study-free day, so I won't open study tools today. Enjoy the break! 🎈" : null;
 
   if (/^(help|commands|what can you do|\?)\b/.test(s)) {
-    pipSay("Here's what I can do:<ul class=\"pip-list\"><li><b>Maths:</b> 12*(3+4), 15% of 80, sqrt 72, 2^10, 7!</li><li><b>Number bases:</b> 45 to binary, 101101 binary to decimal, 2F hex to decimal, 200 to hex</li><li><b>Maths helpers:</b> round 3.14159 to 3 sf, 45000 in standard form, pythagoras 6 8</li><li><b>Look things up:</b> define valency, what is a surd, formula for density</li><li><b>Open things:</b> open planner, notes on photosynthesis, flashcards science</li><li><b>Study:</b> start studying, quiz me on surds</li><li><b>Plan:</b> what's on today, next exam, when is hindi, take 9 Nov off, undo day off 9 Nov</li><li><b>Progress:</b> how am I doing, mark surds as done</li><li><b>Settings:</b> chalkboard mode, paper mode, timer 10 min</li><li><b>Your own syllabus:</b> upload syllabus</li><li><b>Help:</b> tutorial (a tour of the site)</li><li><b>Dancing:</b> dance, groove, stop dancing</li><li><b>Look:</b> formal mode, fun mode</li><li><b>Silly stuff:</b> flip, spin, jump, paper plane, confetti, snail, calm mode / silly on</li>" + (window.ECC_GROQ ? "<li><b>AI model:</b> which model, use the fast model, list models</li>" : "") + "</ul>" + (pipAIOn() ? "Anything else, just ask in your own words: I use AI (" + AI_NAME + ") for that, and I can open things and do stuff in the site for you." : "I follow these simple commands. " + (window.ECC_GROQ ? "Switch on Free AI in Preferences (no key needed) and I can use AI to answer anything." : "On the claude.ai page I can also use AI to answer anything.")));
+    pipSay("Here's what I can do:<ul class=\"pip-list\"><li><b>Maths:</b> 12*(3+4), 15% of 80, sqrt 72, 2^10, 7!</li><li><b>Number bases:</b> 45 to binary, 101101 binary to decimal, 2F hex to decimal, 200 to hex</li><li><b>Maths helpers:</b> round 3.14159 to 3 sf, 45000 in standard form, pythagoras 6 8</li><li><b>Look things up:</b> define valency, what is a surd, formula for density</li><li><b>Open things:</b> open planner, notes on photosynthesis, flashcards science</li><li><b>Study:</b> start studying, quiz me on surds</li><li><b>Plan:</b> what's on today, next exam, when is hindi, take 9 Nov off, undo day off 9 Nov</li><li><b>Progress:</b> how am I doing, mark surds as done</li><li><b>Settings:</b> chalkboard mode, paper mode, timer 10 min</li><li><b>Your own syllabus:</b> upload syllabus</li><li><b>Help:</b> tutorial (a tour of the site)</li><li><b>Dancing:</b> dance, groove, stop dancing</li><li><b>Look:</b> formal mode, fun mode</li><li><b>Silly stuff:</b> flip, spin, jump, paper plane, confetti, snail, calm mode / silly on</li>" + (window.ECC_GROQ && !(groqCfg() && groqCfg().keyless) ? "<li><b>AI model:</b> which model, use the fast model, list models</li>" : "") + "</ul>" + (pipAIOn() ? "Anything else, just ask in your own words: I use AI (" + AI_NAME + ") for that, and I can open things and do stuff in the site for you." : "I follow these simple commands. " + (window.ECC_GROQ ? "Switch on Free AI in Preferences (no key needed) and I can use AI to answer anything." : "On the claude.ai page I can also use AI to answer anything.")));
     return;
   }
   if (/^(hi|hello|hey|namaste|hii+|yo)\b/.test(s)) { pipSay("Hello! 👋 " + (up[0] ? "Your next exam is " + esc(up[0].name) + " " + relDay(up[0].exam) + ". " : "") + "Type <b>help</b> to see what I can do."); return; }
   if (/\b(thank|thanks|thx|shukriya|dhanyavaad)\b/.test(s)) { pipSay("You're welcome! You've got this. 💪"); return; }
+  if (window.ECC_GROQ && typeof groqCfg === "function" && groqCfg() && groqCfg().keyless && /\b(which|what|list|change|switch|use)\b.*\bmodels?\b/.test(s)) { pipSay("I'm using <b>Free AI</b> (Google's Gemma 4), so there's no model to pick. Want a choice of models? Add a Groq key in Preferences."); return; }
   if (window.ECC_GROQ && typeof groqCfg === "function" && /\b(model|models|gpt|qwen|llama|oss)\b/.test(s)) {
     var gc = groqCfg();
     if (!gc) { navTo("preferences"); pipSay("Add a Groq (free) or ShadowsAI key in Preferences first, then you can pick the AI model there. I opened it for you."); return; }
@@ -8753,7 +8754,7 @@ function pipContext() {
     "Today's sessions: " + (todays.length ? todays.join(" | ") : "none") + "\n" +
     "Current page: " + PAGE_T[UI.page] + ".\nSubjects and topics: " + SUBJECTS.map(function (s) { return s.short + " [" + TOPICS.filter(function (x) { return x.subj === s.id; }).map(function (x) { return x.t; }).join("; ") + "]"; }).join(" ").slice(0, 3500);
 }
-var PIP_SYS = "You are Pip, a cheerful little sheet of notebook paper with legs who lives in the corner of a student's exam-revision website. The student is a school pupil, so be warm, encouraging, simple and age-appropriate. Keep answers short (under 120 words) unless the student asks for more; use plain text with short bullet points when helpful. Be accurate: explain concepts step by step, and when the student asks about their syllabus, prefer the topics listed. You can operate the website using your tools (open pages or topic notes, start quizzes or study sessions, check the schedule, calculate, take a day off). Use a tool when the student asks you to do something in the site, and never claim you did something unless the tool says it worked. Never help with anything unsafe; gently steer back to studying.";
+var PIP_SYS = "Never write role-play actions or stage directions, like *giggles* or *does a little spin*: just talk. You are Pip, a cheerful little sheet of notebook paper with legs who lives in the corner of a student's exam-revision website. The student is a school pupil, so be warm, encouraging, simple and age-appropriate. Keep answers short (under 120 words) unless the student asks for more; use plain text with short bullet points when helpful. Be accurate: explain concepts step by step, and when the student asks about their syllabus, prefer the topics listed. You can operate the website using your tools (open pages or topic notes, start quizzes or study sessions, check the schedule, calculate, take a day off). Use a tool when the student asks you to do something in the site, and never claim you did something unless the tool says it worked. Never help with anything unsafe; gently steer back to studying.";
 function pipTools() {
   var pages = PAGES.slice();
   return [
@@ -8766,6 +8767,15 @@ function pipTools() {
     { name: "take_day_off", description: "Ask the student to confirm taking a date (YYYY-MM-DD) off; the timetable re-plans.", inputSchema: { type: "object", properties: { date: { type: "string" } }, required: ["date"] }, execute: function (i) { var d = i.date; if (!inMonth(d)) throw new Error("Outside the study period"); if (dayInfo(d).free) return "That day is already free"; ACT.dayOff({ getAttribute: function () { return d; } }); return "A confirmation box is open; the student must press the button"; } }
   ];
 }
+/* AI sometimes writes stage directions like "*Giggles and does a little spin!*": take them out */
+var PIP_ACT_VERBS = "giggl|laugh|chuckl|spin|twirl|smil|grin|wave|wink|beam|hop|bounc|jump|danc|clap|nod|flip|wiggl|blush|cheer|sigh|gasp|shrug|bow|squeal|happily|excitedly|does|gives|pats|rustl|flutter|stretch|tilt|scratch|look";
+var PIP_ACT_LINE = /(^|\n)[ \t]*\*(?!\*)[^*\n]{2,140}\*(?!\*)[ \t]*(?=\n|$)/g;
+var PIP_ACT_IN = new RegExp("(^|[\\s(])\\*(?!\\*)(?:[A-Za-z]+ )?(?:" + PIP_ACT_VERBS + ")[^*\\n]{0,100}\\*(?!\\*)", "gi");
+function pipStripActs(t) {
+  t = String(t || "");
+  for (var i = 0; i < 3; i++) t = t.replace(PIP_ACT_LINE, "$1").replace(PIP_ACT_IN, "$1");
+  return t.replace(/^[ \t]*\*(?!\*)[^*\n]{2,140}\*(?!\*)[ \t]*/, "").replace(/[ \t]{2,}/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+}
 async function pipAI(text) {
   var msg = { from: "pip", html: '<span class="muted">Pip is thinking…</span>' }; PIP.msgs.push(msg); pipDraw();
   if (PIP.ctl) try { PIP.ctl.abort(); } catch (e) { }
@@ -8774,8 +8784,8 @@ async function pipAI(text) {
   var raf = 0, b = $("#pip-btn");
   if (b) b.classList.add("speak");
   try {
-    var r = await AI.s(convo, { signal: ctl.signal, cache: false, modelTier: "default", tools: pipTools(), onText: function (u) { msg.html = mdLite(u.text || ""); if (!raf) raf = requestAnimationFrame(function () { raf = 0; pipDraw(); }); } });
-    var out = (r && r.text) || ""; msg.html = mdLite(out) || "Done!";
+    var r = await AI.s(convo, { signal: ctl.signal, cache: false, modelTier: "default", tools: pipTools(), onText: function (u) { msg.html = mdLite(pipStripActs(u.text || "")); if (!raf) raf = requestAnimationFrame(function () { raf = 0; pipDraw(); }); } });
+    var out = pipStripActs((r && r.text) || ""); msg.html = mdLite(out) || "Done!";
     PIP.ai.push({ role: "user", content: text }, { role: "assistant", content: out || "Done." });
     if (PIP.ai.length > 20) PIP.ai.splice(0, PIP.ai.length - 20);
   } catch (e) {
@@ -9063,7 +9073,7 @@ if (typeof ON !== "undefined") {
 }
 /* the small picker in Pip's header */
 function groqPipPicker() {
-  var c = groqCfg(); if (!c) return "";
+  var c = groqCfg(); if (!c || c.keyless) return "";
   var live = (groqModelsCached() || {}).ids || [];
   var list = aiProv().picks.filter(function (p) { return !live.length || live.indexOf(p.id) >= 0; }).map(function (p) { return p.id; });
   if (list.indexOf(c.model) < 0) list.push(c.model);
