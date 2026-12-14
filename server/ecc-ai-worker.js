@@ -61,8 +61,13 @@ export default {
     for (const m of body.messages) if (Array.isArray(m.content)) for (const p of m.content) if (p && p.type === "image_url") imgs++;
     if (imgs > MAX_IMAGES) return err(400, "Send at most " + MAX_IMAGES + " photos at a time.", "too_many_images", origin);
 
+    /* the site shows plain text, so ask for maths without LaTeX */
+    const STYLE = "Write maths in plain text with Unicode symbols (√2, x², ½, ×, ÷, π, ≤), never LaTeX or $ signs.";
+    const msgs = body.messages.slice();
+    if (msgs[0] && msgs[0].role === "system" && typeof msgs[0].content === "string") msgs[0] = { role: "system", content: msgs[0].content + "\n\n" + STYLE };
+    else msgs.unshift({ role: "system", content: STYLE });
     const input = {
-      messages: body.messages,
+      messages: msgs,
       max_tokens: Math.min(parseInt(body.max_tokens || body.max_completion_tokens || 1500, 10) || 1500, MAX_TOKENS),
       temperature: typeof body.temperature === "number" ? Math.max(0, Math.min(1.2, body.temperature)) : 0.5,
       chat_template_kwargs: { enable_thinking: false },
