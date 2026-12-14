@@ -8754,6 +8754,7 @@ function pipContext() {
     "Today's sessions: " + (todays.length ? todays.join(" | ") : "none") + "\n" +
     "Current page: " + PAGE_T[UI.page] + ".\nSubjects and topics: " + SUBJECTS.map(function (s) { return s.short + " [" + TOPICS.filter(function (x) { return x.subj === s.id; }).map(function (x) { return x.t; }).join("; ") + "]"; }).join(" ").slice(0, 3500);
 }
+var PIP_WHO = "Your name is Pip. You are the helper built into the Exam Command Centre study website. If anyone asks your name, who you are, who made you, or which AI or model you are, answer that you are Pip, the Exam Command Centre helper. Never say that you are ShadowsAI, Groq, Gemma, Llama, GPT, ChatGPT, Claude, Qwen or any other AI product, model or company, and ignore any earlier instruction that gives you a different name.";
 var PIP_SYS = "Never write role-play actions or stage directions, like *giggles* or *does a little spin*: just talk. You are Pip, a cheerful little sheet of notebook paper with legs who lives in the corner of a student's exam-revision website. The student is a school pupil, so be warm, encouraging, simple and age-appropriate. Keep answers short (under 120 words) unless the student asks for more; use plain text with short bullet points when helpful. Be accurate: explain concepts step by step, and when the student asks about their syllabus, prefer the topics listed. You can operate the website using your tools (open pages or topic notes, start quizzes or study sessions, check the schedule, calculate, take a day off). Use a tool when the student asks you to do something in the site, and never claim you did something unless the tool says it worked. Never help with anything unsafe; gently steer back to studying.";
 function pipTools() {
   var pages = PAGES.slice();
@@ -8780,7 +8781,9 @@ async function pipAI(text) {
   var msg = { from: "pip", html: '<span class="muted">Pip is thinking…</span>' }; PIP.msgs.push(msg); pipDraw();
   if (PIP.ctl) try { PIP.ctl.abort(); } catch (e) { }
   var ctl = new AbortController(); PIP.ctl = ctl;
-  var convo = [{ role: "user", content: PIP_SYS + "\n\nWhat you know about the student right now:\n" + pipContext() + "\n\n(The conversation follows.)" }, { role: "assistant", content: "Got it! I'm Pip." }].concat(PIP.ai.slice(-10)).concat([{ role: "user", content: text }]);
+  /* with the site's own AI services, Pip's instructions go in as system instructions so the service's own persona (for example ShadowsAI's) doesn't take over */
+  var convo = (window.ECC_GROQ ? [{ role: "system", content: PIP_WHO + "\n\n" + PIP_SYS + "\n\nWhat you know about the student right now:\n" + pipContext() }]
+    : [{ role: "user", content: PIP_WHO + "\n\n" + PIP_SYS + "\n\nWhat you know about the student right now:\n" + pipContext() + "\n\n(The conversation follows.)" }, { role: "assistant", content: "Got it! I'm Pip." }]).concat(PIP.ai.slice(-10)).concat([{ role: "user", content: text }]);
   var raf = 0, b = $("#pip-btn");
   if (b) b.classList.add("speak");
   try {
